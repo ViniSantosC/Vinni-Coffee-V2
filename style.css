@@ -1,0 +1,166 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+main {
+  display: flex;
+  min-width: 100vh;
+}
+.direita {
+  width: 50%;
+  min-height: 100vh;
+  padding: 48px 64px;
+  background-color: #fbf9f6;
+}
+.esquerda {
+  width: 50%;
+  min-height: 100vh;
+  padding: 148px 164px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(34, 18, 9, 0.9) 0%,
+      rgba(48, 26, 14, 0.65) 55%,
+      rgba(34, 18, 9, 0.3) 100%
+    ),
+    url("./img/coffee_image.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  p {
+    font-family: "Poppins", serif;
+    font-size: 1.2rem;
+    margin: 1rem auto;
+  }
+}
+.ult {
+  font-family: "Clicker Script", cursive;
+  color: #af7636;
+  font-size: 3rem;
+  font-weight: 400;
+}
+.logo {
+  font-family: "Clicker Script", cursive;
+  font-size: 4rem;
+  font-weight: 400;
+}
+.titulo {
+  font-family: "Playfair Display", serif;
+  font-size: 5rem;
+}
+
+.t1 {
+  font-family: "Poppins", serif;
+  color: #eab054;
+  font-weight: 600;
+  letter-spacing: 4px;
+  font-size: 1rem;
+  margin: 10rem auto 0 auto;
+}
+.t2 {
+  font-family: "Playfair Display", serif;
+  color: #2c1610;
+  font-size: 3.5rem;
+}
+.t3 {
+  font-family: "Poppins", serif;
+  color: #bcb9c0;
+  font-weight: 500;
+  letter-spacing: 2px;
+  font-size: 1rem;
+}
+.flex {
+  display: flex;
+}
+.caixa {
+  border: 1px solid #efeae4;
+  margin: 1rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  box-shadow:
+    0 4px 12px rgba(43, 29, 20, 0.03),
+    0 12px 28px rgba(43, 29, 20, 0.06);
+  transition:
+    transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  a {
+    font-family: "poppins";
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #c68b38;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease, gap 0.2s ease;
+  }
+
+  img {
+    width: 80px;
+    padding: 1rem;
+    border-radius: 1rem;
+    background-color: #ebbb59;
+    box-shadow: 0 6px 14px rgba(244, 183, 64, 0.35);
+    transition:
+      transform 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+
+}
+.caixa:hover a {
+  color: #9e681c;
+  gap: 10px;
+}
+  .caixa:hover {
+    transform: translateY(-6px);
+    border-color: #e2b878;
+    box-shadow:
+      0 12px 24px rgba(43, 29, 20, 0.06),
+      0 20px 40px rgba(198, 139, 56, 0.14);
+  }
+
+  .caixa:hover .caixa:hover img {
+    transform: scale(1.06) rotate(-3deg);
+    background-color: #eda926;
+  }
+
+
+.t4,
+.t5,
+.t6 {
+  font-family: "poppins", Courier, monospace;
+  margin: 1rem auto;
+}
+.t4 {
+  color: #2c1610;
+}
+.t5 {
+  color: #78767a;
+  font-size: 1.2rem;
+}
+.t6 {
+  color: #78767a;
+  font-size: 1.2rem;
+  a {
+   color: #2b1d14;
+  font-weight: 600;
+  font-family: 'poppins';
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  }
+}
+.t6:hover a {
+  color: #c68b38;
+  border-bottom-color: #c68b38;
+}
