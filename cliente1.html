@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vinni-Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" href="img/xicara-de-cafe (2).png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="cliente1.css" />
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+        ::view-transition-old(root) {
+            animation: sairPagina 0.3s ease-out forwards;
+        }
+        ::view-transition-new(root) {
+            animation: entrarPagina 0.35s ease-out forwards;
+        }
+        @keyframes sairPagina {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-8px); }
+        }
+        @keyframes entrarPagina {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="flex">
+        <h2 class="logo">VinniCoffee</h2>
+        <a href="cliente1.html">Inicio</a><a href="cliente2.html">Explorar</a><a href="">Pedidos</a>
+      </div>
+      <div class="flex">
+        <p>Olá, Vinicius</p>
+        <h1>VS</h1>
+      </div>
+    </header>
+    <main>
+        <div class="pesquisa"><p>SEXTA-FEIRA, 28 DE NOVEMBRO</p>
+            <h1>Bom dia, Vinicius.</h1>
+            <input type="text" id="pesquisa" placeholder="Buscar cafeterias,cafés ou sabores...">
+        </div>
+        <h2 class="sub">ESCOLHA SEU RITUAL</h2>
+        <div class="flex2"> <h1 class="titulo">Explorer por categoria</h1><a href="">Ver todas</a></div>
+        <div class="categorias"><div class="categoria"><img src="img/xicara-de-cafe (3).png" alt=""><h2>quente</h2></div><div class="categoria"><img src="img/floco-de-neve.png" alt=""><h2>gelado</h2></div><div class="categoria"><img src="img/restaurante.png" alt=""><h2>comida</h2></div></div>
+        <h2 class="sub">PERTO DE VOCÊ</h2>
+        <div class="flex2"><h1 class="titulo">Cafeterias em destaque</h1><a href="">Filtar por distancia</a></div>
+       <div class="destaques"><div class="destaque"><img src="img/Rectangle 9.png" alt=""><div><p class="p1">aberta</p><h2 class="p2">Casa Orfeu</h2><p class="p3"><span>4.5</span> 18-25 min</p><p class="p4">cafe especial * R$4,99</p></div></div><div class="destaque"><img src="img/Rectangle 9.png" alt=""><div><p class="p1">aberta</p><h2 class="p2">Casa Orfeu</h2><p class="p3"><span>4.5</span> 18-25 min</p><p class="p4">cafe especial * R$4,99</p></div></div><div class="destaque"><img src="img/Rectangle 9.png" alt=""><div><p class="p1">aberta</p><h2 class="p2">Casa Orfeu</h2><p class="p3"><span>4.5</span> 18-25 min</p><p class="p4">cafe especial * R$4,99</p></div></div></div>
+    </main>
+    <footer></footer>
+  </body>
+</html>

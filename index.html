@@ -12,6 +12,25 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css">
+     <style>
+        @view-transition {
+            navigation: auto;
+        }
+        ::view-transition-old(root) {
+            animation: sairPagina 0.3s ease-out forwards;
+        }
+        ::view-transition-new(root) {
+            animation: entrarPagina 0.35s ease-out forwards;
+        }
+        @keyframes sairPagina {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-8px); }
+        }
+        @keyframes entrarPagina {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body>
     <main>
@@ -31,8 +50,8 @@ cafeterias e bons momentos perto de você.</p>
           <h1 class="t2">Como você quer entrar?</h1>
           <p class="t3">Escolha seu caminho para continuar.</p>
           <div class="flex">
-            <div class="caixa"><img src="img/cliente.png" alt=""><h2 class="t4">Entrar como cliente</h2><p class="t5"> Descubra cafeterias, explore cardápios e faça seu pedido.</p> <a href="">Explorar cafeterias <div>→</div></a></div>
-            <div class="caixa"><img src="img/empresa.png" alt=""><h2 class="t4">Entrar como loja</h2><p class="t5">Cadastre seu Negocio, gerencie produtos e receba pedidos.</p> <a href="">Acessar painel <div>→</div></a></div>
+            <button type="button" onclick="window.location.href = 'cliente1.html'"><div class="caixa"><img src="img/cliente.png" alt=""><h2 class="t4">Entrar como cliente</h2><p class="t5"> Descubra cafeterias, explore cardápios e faça seu pedido.</p> <a href="">Explorar cafeterias <p>→</p></a></div></button>
+            <button type="button" onclick="window.location.href = 'cliente1.html'"><div class="caixa"><img src="img/empresa.png" alt=""><h2 class="t4">Entrar como loja</h2><p class="t5">Cadastre seu Negocio, gerencie produtos e receba pedidos.</p> <a href="">Acessar painel <p>→</p></a></div></button>
           </div>
           <p class="t6">Ainda não tem conta? <a href=""> Criar uma conta</a></p>
         </div>
