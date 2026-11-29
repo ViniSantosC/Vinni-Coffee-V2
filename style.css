@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,6 +8,10 @@ main {
   display: flex;
  width: 100%;
   min-width: 0;
+}
+button{
+  background-color: transparent;
+  border: none;
 }
 .direita {
   width: 50%;

@@ -1,0 +1,53 @@
+
+@view-transition {
+    navigation: auto;
+}
+
+
+::view-transition-old(root) {
+    animation: sairPagina 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+
+::view-transition-new(root) {
+    animation: entrarPagina 0.45s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes sairPagina {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes entrarPagina {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes surgirConteudo {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+main, section, .pesquisa, .lojas, .destaques, .categorias {
+    animation: surgirConteudo 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
