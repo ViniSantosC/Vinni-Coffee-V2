@@ -22,7 +22,7 @@ header{
 }
 main {
     padding: 2rem 4rem;
-}/* Cabeçalho e Avatar */
+}
 .flex {
     display: flex;
     gap: 1rem;
@@ -39,7 +39,7 @@ main {
         align-items: center;
         justify-content: center;
         width: 44px;
-        height: 44px; /* Garante um círculo perfeito */
+        height: 44px; 
         font-family: "Poppins", sans-serif;
         color: #2c1610;
         font-size: 1.1rem;
@@ -56,11 +56,11 @@ main {
     color: #2c1610;
 }
 
-/* Cabeçalho da seção */
+
 .flex1 {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end; /* Alinha a tag de cidade com a base do título */
+    align-items: flex-end; 
     margin-bottom: 1.5rem;
 }
 
@@ -80,9 +80,9 @@ main {
     margin-top: 0.25rem;
 }
 
-/* Tag de localização (*São Paulo, SP) */
+
 .t3 {
-    background-color: #f7f0e6; /* Creme suave combinando com a paleta */
+    background-color: #f7f0e6; 
     border: 1px solid rgba(44, 22, 16, 0.12);
     padding: 0.5rem 1rem;
     height: fit-content;
@@ -93,7 +93,7 @@ main {
     color: #64524c;
 }
 
-/* Botões de Filtro */
+
 .flex2 {
     margin: 1.5rem 0 2rem 0;
     display: flex;
@@ -226,4 +226,315 @@ main {
     color: #2c1610;
     font-size: 1.2rem;
     font-weight: 700;
+}
+
+/* =========================================
+   AJUSTES GERAIS RESPONSIVOS
+   ========================================= */
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+header {
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+header > .flex:first-child {
+  min-width: 0;
+}
+
+header > .flex:last-child {
+  flex-shrink: 0;
+}
+/* =========================================
+   CLIENTE 2 — TABLETS
+   ========================================= */
+
+@media (max-width: 1000px) {
+  main {
+    padding: 2rem 2.5rem;
+  }
+
+  header {
+    padding: 1rem 1.5rem;
+  }
+
+  header a {
+    font-size: 1rem;
+    margin: 0 0.5rem;
+  }
+
+  .logo {
+    font-size: 2.5rem;
+  }
+
+  .t2 {
+    font-size: 2.4rem;
+  }
+
+  .lojas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .loja {
+    min-width: 0;
+  }
+
+  .loja:last-child {
+    grid-column: span 2;
+  }
+}
+
+
+/* =========================================
+   CLIENTE 2 — TABLETS PEQUENOS
+   ========================================= */
+
+@media (max-width: 768px) {
+  header {
+    padding: 1rem 1.25rem;
+    align-items: center;
+  }
+
+  header > .flex:first-child {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  header > .flex:first-child .logo {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0.4rem;
+  }
+
+  header > .flex:first-child a {
+    font-size: 0.9rem;
+    margin: 0 0.45rem;
+  }
+
+  header > .flex:last-child {
+    width: 100%;
+    justify-content: center;
+  }
+
+  main {
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .t1 {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    line-height: 1.5;
+  }
+
+  .flex1 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .t2 {
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  .t3 {
+    font-size: 0.78rem;
+  }
+
+  .flex2 {
+    gap: 0.65rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .flex2 button {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .lojas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .loja:last-child {
+    grid-column: auto;
+  }
+
+  .loja img {
+    height: 180px;
+  }
+
+  .loja > div,
+  .loja > p {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex3 {
+    padding-top: 0.85rem;
+    padding-bottom: 1rem;
+  }
+
+  .p {
+    font-size: 1.05rem;
+  }
+
+  .p1 {
+    font-size: 0.85rem;
+  }
+
+  .p2 {
+    font-size: 0.8rem;
+  }
+
+  .p3 {
+    font-size: 0.75rem;
+  }
+
+  .p4 {
+    font-size: 1rem;
+  }
+}
+
+
+/* =========================================
+   CLIENTE 2 — CELULARES
+   ========================================= */
+
+@media (max-width: 480px) {
+  header {
+    padding: 0.8rem 1rem;
+  }
+
+  .logo {
+    font-size: 2.35rem;
+  }
+
+  header > .flex:first-child a {
+    font-size: 0.78rem;
+    margin: 0 0.25rem;
+  }
+
+  header > .flex:last-child p {
+    font-size: 0.8rem;
+  }
+
+  header > .flex:last-child h1 {
+    font-size: 1.1rem;
+    width: 38px;
+    height: 38px;
+  }
+
+  main {
+    padding: 1rem 1rem 2.5rem;
+  }
+
+  .t1 {
+    font-size: 0.62rem;
+    letter-spacing: 1.3px;
+  }
+
+  .t2 {
+    font-size: 1.75rem;
+  }
+
+  .t3 {
+    font-size: 0.72rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .flex2 {
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .flex2 button {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.72rem;
+  }
+
+  .loja img {
+    height: 155px;
+  }
+
+  .loja > div,
+  .loja > p {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .p {
+    font-size: 0.95rem;
+  }
+
+  .p1 {
+    font-size: 0.75rem;
+  }
+
+  .p2 {
+    font-size: 0.72rem;
+  }
+
+  .p3 {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.65rem;
+  }
+
+  .p4 {
+    font-size: 0.9rem;
+  }
+}
+
+
+/* =========================================
+   CLIENTE 2 — CELULARES PEQUENOS
+   ========================================= */
+
+@media (max-width: 360px) {
+  header > .flex:first-child a {
+    font-size: 0.7rem;
+  }
+
+  .logo {
+    font-size: 2.1rem;
+  }
+
+  .t2 {
+    font-size: 1.55rem;
+  }
+
+  .flex2 button {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.68rem;
+  }
+
+  .loja img {
+    height: 140px;
+  }
+
+  .p2 {
+    font-size: 0.68rem;
+  }
+
+  .p4 {
+    font-size: 0.82rem;
+  }
 }
