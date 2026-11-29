@@ -33,11 +33,16 @@ main {
         color: #78767a;
     }
 
-    h1{
-        font-family: 'poppins';
+    h1 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px; 
+        font-family: "Poppins", sans-serif;
         color: #2c1610;
-        font-size: 2rem;
-        padding: 1rem;
+        font-size: 1.1rem;
+        font-weight: 600;
         border-radius: 50%;
         background-color: #f0bc68;
     }
@@ -541,7 +546,7 @@ header > .flex:last-child {
     font-size: 0.8rem;
   }
 
-  header > .flex:last-child h1 {
+header > .flex:last-child h1 {
     font-size: 1.1rem;
     width: 38px;
     height: 38px;
