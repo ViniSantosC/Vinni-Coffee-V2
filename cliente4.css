@@ -277,3 +277,353 @@ input:focus {
   text-align: center;
   margin: 1.15rem 0 0 0;
 }
+
+/* =========================================
+   CLIENTE 4 — TABLETS
+   ========================================= */
+
+@media (max-width: 1000px) {
+  header {
+    padding: 1rem 2rem;
+  }
+
+  header a {
+    font-size: 1rem;
+    margin: 0 0.5rem;
+  }
+
+  .logo {
+    font-size: 2.5rem;
+  }
+
+  main {
+    padding: 2rem 2.5rem;
+    width: 100%;
+  }
+
+  .p2 {
+    font-size: 2.7rem;
+  }
+
+  .flex3 {
+    gap: 1.5rem;
+  }
+
+  .esquerda {
+    width: 58%;
+    padding: 1.75rem;
+  }
+
+  .direita {
+    width: 42%;
+    padding: 1.75rem;
+  }
+
+  .flex4 {
+    gap: 1rem;
+  }
+
+  .flex4 img {
+    width: 82px;
+    height: 82px;
+  }
+
+  .p3,
+  .p5 {
+    font-size: 1.05rem;
+  }
+
+  .p4 {
+    font-size: 0.85rem;
+  }
+
+  .buttonq {
+    gap: 1rem;
+    padding: 0.3rem 0.8rem;
+  }
+
+  .p7 {
+    font-size: 1.9rem;
+  }
+
+  .flex5 p {
+    font-size: 0.95rem;
+  }
+}
+
+
+/* =========================================
+   CLIENTE 4 — TABLETS PEQUENOS
+   ========================================= */
+
+@media (max-width: 768px) {
+  header {
+    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  header > .flex:first-child {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  header > .flex:first-child .logo {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0.4rem;
+  }
+
+  header > .flex:first-child a {
+    font-size: 0.88rem;
+    margin: 0 0.4rem;
+  }
+
+  header > .flex:last-child {
+    width: 100%;
+    justify-content: center;
+  }
+
+  main {
+    width: 100%;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .p1 {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+  }
+
+  .p2 {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .flex3 {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .esquerda,
+  .direita {
+    width: 100%;
+    padding: 1.5rem;
+  }
+
+  .flex2 {
+    padding: 1rem 0;
+  }
+
+  .flex4 img {
+    width: 86px;
+    height: 86px;
+  }
+
+  .p3 {
+    font-size: 1rem;
+  }
+
+  .p4 {
+    font-size: 0.8rem;
+  }
+
+  .p5 {
+    font-size: 1rem;
+  }
+
+  .p6 {
+    font-size: 1rem;
+  }
+
+  .buttonq {
+    gap: 1.1rem;
+    font-size: 1rem;
+  }
+
+  .p7 {
+    font-size: 1.8rem;
+  }
+
+  .flex5 p {
+    font-size: 0.9rem;
+  }
+
+  .flex5 h2 {
+    font-size: 1.2rem;
+  }
+
+  .buttonp {
+    font-size: 1rem;
+  }
+
+  .p8 {
+    font-size: 0.85rem;
+  }
+}
+
+
+/* =========================================
+   CLIENTE 4 — CELULARES
+   ========================================= */
+
+@media (max-width: 480px) {
+  header {
+    padding: 0.8rem 1rem;
+  }
+
+  .logo {
+    font-size: 2.3rem;
+  }
+
+  header > .flex:first-child a {
+    font-size: 0.75rem;
+    margin: 0 0.22rem;
+  }
+
+  header > .flex:last-child p {
+    font-size: 0.8rem;
+  }
+
+  header > .flex:last-child h1 {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  main {
+    padding: 1rem 1rem 2.5rem;
+  }
+
+  .p1 {
+    font-size: 0.62rem;
+    letter-spacing: 1.3px;
+  }
+
+  .p2 {
+    font-size: 1.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .esquerda,
+  .direita {
+    padding: 1.1rem;
+    border-radius: 1.1rem;
+  }
+
+  .flex2 {
+    gap: 0.65rem;
+    padding: 0.85rem 0;
+  }
+
+  .flex4 {
+    gap: 0.7rem;
+  }
+
+  .flex4 img {
+    width: 67px;
+    height: 67px;
+    border-radius: 0.75rem;
+  }
+
+  .p3 {
+    font-size: 0.8rem;
+  }
+
+  .p4 {
+    font-size: 0.68rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .p5 {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .buttonq {
+    gap: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .buttonq button {
+    font-size: 1.15rem;
+  }
+
+  .p6 {
+    font-size: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .esquerda input {
+    padding: 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .p7 {
+    font-size: 1.45rem;
+  }
+
+  .flex5 p {
+    font-size: 0.78rem;
+  }
+
+  .flex5 h2 {
+    font-size: 1rem;
+  }
+
+  .buttonp {
+    font-size: 0.9rem;
+    padding: 1rem;
+  }
+
+  .p8 {
+    font-size: 0.72rem;
+  }
+}
+
+
+/* =========================================
+   CLIENTE 4 — CELULARES PEQUENOS
+   ========================================= */
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 2.1rem;
+  }
+
+  header > .flex:first-child a {
+    font-size: 0.68rem;
+  }
+
+  .p2 {
+    font-size: 1.6rem;
+  }
+
+  .flex4 img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .p3 {
+    font-size: 0.72rem;
+  }
+
+  .p4 {
+    font-size: 0.6rem;
+  }
+
+  .p5 {
+    font-size: 0.72rem;
+  }
+
+  .buttonq {
+    gap: 0.5rem;
+    padding: 0.15rem 0.45rem;
+  }
+
+  .p7 {
+    font-size: 1.3rem;
+  }
+}
