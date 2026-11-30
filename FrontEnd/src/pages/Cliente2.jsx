@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom'
+import Header from '../components/Header'
+const stores = [1, 2, 3]
+export default function Cliente2() { return <><Header /><main><h2 className="t1">12 LOJAS ABERTAS AGORA</h2><div className="flex1"><h1 className="t2">Encontre seu proximo favorito</h1><h2 className="t3">*São Paulo, SP</h2></div><div className="flex2"><button className="buttons">Todas</button><button>Café especial</button><button>Brunch</button><button>Doces</button></div><div className="lojas">{stores.map((item) => <Link to="/cliente3" className="loja" key={item}><img src="/img/Rectangle 13.png" alt="" /><div className="flex3"><h2 className="p">Casa orfeu</h2><p className="p1">4.9</p></div><p className="p2">Cafes especias * Centro</p><div className="flex3"><p className="p3">18-25 min</p><p className="p4">R$4,99</p></div></Link>)}</div></main></> }
