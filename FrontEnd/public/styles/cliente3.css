@@ -1,0 +1,700 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #efeae4;
+
+  a {
+    text-decoration: none;
+    font-family: "poppins";
+    color: #2c1610;
+    font-size: 1.2rem;
+    margin: 0 1rem;
+  }
+}
+main {
+  padding: 2rem 4rem;
+}
+.flex {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  p {
+    font-family: "Poppins", sans-serif;
+    color: #78767a;
+    font-size: 0.95rem;
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-family: "Poppins", sans-serif;
+    color: #2c1610;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50%;
+    background-color: #f0bc68;
+  }
+}
+
+.logo {
+  font-family: "Clicker Script", cursive;
+  font-size: 3rem;
+  font-weight: 400;
+  color: #2c1610;
+}
+
+.top {
+  width: 100%;
+  padding: 2.5rem 3rem;
+  border-radius: 1.5rem;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(34, 18, 9, 0.92) 0%,
+      rgba(48, 26, 14, 0.7) 55%,
+      rgba(34, 18, 9, 0.35) 100%
+    ),
+    url("/img/Rectangle 14.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 10px 25px rgba(44, 22, 16, 0.15);
+}
+
+.p1 {
+  font-family: "Poppins", sans-serif;
+  color: #eab054;
+  font-weight: 600;
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.p2 {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  color: #ffffff;
+  margin: 0.5rem 0;
+}
+
+.p3 {
+  font-family: "Poppins", sans-serif;
+  color: #e0dcd8;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.p4 {
+  font-family: "Poppins", sans-serif;
+  color: #cbbba8;
+  font-size: 0.9rem;
+  margin: 0.75rem 0 0 0;
+}
+
+.flex2 {
+  display: flex;
+  gap: 0.75rem;
+  margin: 2rem 0 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.flex2 button {
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  border-radius: 2rem;
+  background-color: #f7f0e6;
+  color: #2c1610;
+  border: 1px solid rgba(44, 22, 16, 0.12);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.flex2 button:hover,
+.flex2 button:first-child {
+  background-color: #eab054;
+  border-color: #eab054;
+  font-weight: 600;
+}
+
+
+.esquerda {
+  width: 62%;
+}
+
+.direita {
+  width: 34%;
+  background-color: #fbf8f3;
+  padding: 1.75rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(44, 22, 16, 0.08);
+  height: fit-content;
+  position: sticky;
+  top: 2rem;
+}
+.esquerda > .flex3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(44, 22, 16, 0.08);
+  border-radius: 1.25rem;
+}
+main > .flex3 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.flex3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(44, 22, 16, 0.08);
+  border-radius: 1.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flex3:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(44, 22, 16, 0.06);
+}
+
+.flex3 img {
+  width: 95px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 0.85rem;
+  margin-right: 1.25rem;
+}
+
+.p5 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: #2c1610;
+  margin: 0 0 0.25rem 0;
+}
+
+.p6 {
+  font-family: "Poppins", sans-serif;
+  color: #8c7b75;
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.p7 {
+  color: #2c1610;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.buttonad {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  color: #2c1610;
+  background-color: #eab054;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.buttonad:hover {
+  background-color: #df9f38;
+}
+
+
+.p8 {
+  color: #2c1610;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.p9 {
+  font-family: "Poppins", sans-serif;
+  color: #8c7b75;
+  font-size: 0.85rem;
+  margin: 0.2rem 0 1.25rem 0;
+}
+
+.itens {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(44, 22, 16, 0.08);
+  gap: 0.75rem;
+}
+
+.itens img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.p10 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #2c1610;
+  margin: 0;
+}
+
+.p11 {
+  font-family: "Poppins", sans-serif;
+  color: #8c7b75;
+  font-size: 0.85rem;
+  margin: 0.2rem 0 0 0;
+}
+
+.p12 {
+  color: #2c1610;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.flex4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.flex4 h2 {
+  color: #2c1610;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.buttont {
+  font-size: 1.05rem;
+  font-weight: 600;
+  background-color: #2c1610;
+  padding: 0.9rem 1.5rem;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  color: #ffffff;
+  display: block;
+  margin: 1.25rem 0 0 0;
+  border-radius: 0.85rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.buttont:hover {
+  background-color: #46241b;
+}
+
+/* =========================================
+   CLIENTE 3 — TABLETS
+   ========================================= */
+
+@media (max-width: 1000px) {
+  header {
+    padding: 1rem 2rem;
+  }
+
+  header a {
+    font-size: 1rem;
+    margin: 0 0.5rem;
+  }
+
+  .logo {
+    font-size: 2.5rem;
+  }
+
+  main {
+    padding: 2rem 2.5rem;
+  }
+
+  .top {
+    padding: 2.5rem;
+  }
+
+  main > .flex3 {
+    gap: 1.5rem;
+  }
+
+  .esquerda {
+    width: 58%;
+  }
+
+  .direita {
+    width: 40%;
+    padding: 1.25rem;
+  }
+
+  .flex3 img {
+    width: 76px;
+    height: 76px;
+  }
+
+  .p5 {
+    font-size: 1rem;
+  }
+
+  .p6 {
+    font-size: 0.8rem;
+  }
+
+  .buttonad {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.78rem;
+  }
+}
+
+
+/* =========================================
+   CLIENTE 3 — TABLETS PEQUENOS
+   ========================================= */
+
+@media (max-width: 768px) {
+  header {
+    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  header > .flex:first-child {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  header > .flex:first-child .logo {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0.4rem;
+  }
+
+  header > .flex:first-child a {
+    font-size: 0.88rem;
+    margin: 0 0.4rem;
+  }
+
+  header > .flex:last-child {
+    width: 100%;
+    justify-content: center;
+  }
+
+  main {
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .top {
+    min-height: 210px;
+    padding: 2rem 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .p1 {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+  }
+
+  .p2 {
+    font-size: 2.3rem;
+  }
+
+  .p3 {
+    font-size: 0.85rem;
+  }
+
+  .p4 {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  main > .flex3 {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .esquerda,
+  .direita {
+    width: 100%;
+  }
+
+  .direita {
+    position: static;
+    padding: 1.5rem;
+  }
+
+  .esquerda > .flex3 {
+    padding: 0.85rem;
+  }
+
+  .flex2 {
+    gap: 0.5rem;
+    margin: 1.25rem 0 1rem;
+  }
+
+  .flex2 button {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  .flex3 img {
+    width: 78px;
+    height: 78px;
+    margin-right: 0.8rem;
+  }
+
+  .p5 {
+    font-size: 0.95rem;
+  }
+
+  .p6 {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .p7 {
+    font-size: 0.95rem;
+  }
+
+  .buttonad {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.72rem;
+  }
+
+  .p8 {
+    font-size: 1.2rem;
+  }
+
+  .p9 {
+    font-size: 0.75rem;
+  }
+
+  .itens {
+    gap: 0.5rem;
+  }
+
+  .itens img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .p10 {
+    font-size: 0.8rem;
+  }
+
+  .p11,
+  .p12 {
+    font-size: 0.72rem;
+  }
+
+  .flex4 h2 {
+    font-size: 1rem;
+  }
+
+  .buttont {
+    font-size: 0.9rem;
+  }
+}
+
+
+/* =========================================
+   CLIENTE 3 — CELULARES
+   ========================================= */
+
+@media (max-width: 480px) {
+  header {
+    padding: 0.8rem 1rem;
+  }
+
+  .logo {
+    font-size: 2.3rem;
+  }
+
+  header > .flex:first-child a {
+    font-size: 0.75rem;
+    margin: 0 0.22rem;
+  }
+
+  header > .flex:last-child p {
+    font-size: 0.8rem;
+  }
+
+  header > .flex:last-child h1 {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  main {
+    padding: 1rem 1rem 2.5rem;
+  }
+
+  .top {
+    min-height: 190px;
+    padding: 1.5rem 1.1rem;
+  }
+
+  .p1 {
+    font-size: 0.62rem;
+    letter-spacing: 1.2px;
+  }
+
+  .p2 {
+    font-size: 1.85rem;
+  }
+
+  .p3 {
+    font-size: 0.75rem;
+  }
+
+  .p4 {
+    font-size: 0.66rem;
+  }
+
+  .flex2 {
+    flex-wrap: wrap;
+  }
+
+  .flex2 button {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.68rem;
+  }
+
+  .esquerda > .flex3 {
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.7rem;
+  }
+
+  .flex3 img {
+    width: 62px;
+    height: 62px;
+    margin-right: 0.55rem;
+  }
+
+  .p5 {
+    font-size: 0.78rem;
+  }
+
+  .p6 {
+    font-size: 0.65rem;
+  }
+
+  .p7 {
+    font-size: 0.82rem;
+  }
+
+  .buttonad {
+    font-size: 0.62rem;
+    padding: 0.5rem;
+  }
+
+  .direita {
+    padding: 1.1rem;
+  }
+
+  .p8 {
+    font-size: 1.05rem;
+  }
+
+  .p10 {
+    font-size: 0.72rem;
+  }
+
+  .p11,
+  .p12 {
+    font-size: 0.65rem;
+  }
+
+  .itens img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .flex4 h2 {
+    font-size: 0.9rem;
+  }
+}
+
+
+/* =========================================
+   CLIENTE 3 — CELULARES PEQUENOS
+   ========================================= */
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 2.1rem;
+  }
+
+  header > .flex:first-child a {
+    font-size: 0.68rem;
+  }
+
+  .p2 {
+    font-size: 1.6rem;
+  }
+
+  .flex2 button {
+    padding: 0.45rem 0.52rem;
+    font-size: 0.62rem;
+  }
+
+  .flex3 img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .p5 {
+    font-size: 0.7rem;
+  }
+
+  .p6 {
+    font-size: 0.58rem;
+  }
+
+  .buttonad {
+    font-size: 0.56rem;
+    padding: 0.42rem;
+  }
+}
