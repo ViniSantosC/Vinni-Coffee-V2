@@ -8,7 +8,10 @@ body {
   background-color: #fcfaf7;
 }
 
-
+a {
+  text-decoration: none;
+  color: inherit;
+}
 header {
   display: flex;
   justify-content: space-between;
