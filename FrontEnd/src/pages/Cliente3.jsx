@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 
 const products = Array.from({ length: 3 }, (_, i) => i + 1);
@@ -24,6 +25,8 @@ const itemCascata = {
 };
 
 export default function Cliente3() {
+  const navigate = useNavigate();
+
   return (
     <>
       <Header />
@@ -96,6 +99,7 @@ export default function Cliente3() {
                 <motion.button
                   type="button"
                   className="buttonad"
+                  onClick={() => navigate("/cliente4")}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.94 }}
                 >
@@ -139,6 +143,7 @@ export default function Cliente3() {
             <motion.button
               type="button"
               className="buttont"
+              onClick={() => navigate("/cliente4")}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
             >

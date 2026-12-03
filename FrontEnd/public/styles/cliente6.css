@@ -17,7 +17,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 4rem;
+  padding: 1.25rem 4rem;
   background-color: #ffffff;
   border-bottom: 1px solid #efeae4;
 }
@@ -335,4 +335,61 @@ main {
 .etapa-item.ativa .etapa-titulo {
   color: #2c1610;
   font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  header > .flex:first-child {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  header > .flex:first-child .logo {
+    width: 100%;
+    text-align: center;
+  }
+
+  header > .flex:first-child a:not(.logo) {
+    font-size: 0.88rem;
+    margin: 0 0.4rem;
+  }
+
+  header > .flex:last-child {
+    width: 100%;
+    justify-content: center;
+  }
+
+  main {
+    width: 100%;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .p2 { font-size: 2.2rem; }
+  .mapa-container { height: min(42vw, 300px); min-height: 210px; }
+  .etapas-container { padding: 0 0.5rem; }
+  .linha-progresso-fundo { left: 2rem; right: 2rem; }
+  .etapa-titulo { font-size: 0.7rem; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  header { padding: 0.8rem 1rem; }
+  header > .flex:first-child a:not(.logo) { font-size: 0.75rem; margin: 0 0.22rem; }
+  main { padding: 1rem 1rem 2.5rem; }
+  .p1 { font-size: 0.62rem; letter-spacing: 1.3px; }
+  .p2 { font-size: 1.85rem; margin-bottom: 1.25rem; }
+  .mapa-container { height: 220px; min-height: 0; }
+  .card-endereco { padding: 6px 9px; }
+  .card-endereco strong { font-size: 0.68rem; }
+  .card-endereco span { font-size: 0.58rem; }
+  .etapas-container { margin-top: 1.5rem; padding: 0; }
+  .etapa-circulo { width: 34px; height: 34px; font-size: 14px; }
+  .etapa-titulo { max-width: 72px; font-size: 0.62rem; line-height: 1.2; }
+  .linha-progresso-fundo { top: 17px; left: 1.1rem; right: 1.1rem; }
 }

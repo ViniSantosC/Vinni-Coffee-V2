@@ -40,7 +40,7 @@ export default function Home() {
             </span>
           </button>
 
-          <button type="button" onClick={() => navigate("/loja")}>
+          <button type="button" onClick={() => navigate("/loja1")}>
             <span className="caixa">
               <img src="/img/empresa.png" alt="" aria-hidden="true" />
               <span className="t4">Entrar como loja</span>
