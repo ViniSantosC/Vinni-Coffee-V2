@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 
 const products = Array.from({ length: 3 }, (_, i) => i + 1);
@@ -24,6 +25,8 @@ const itemCarrinho = {
 };
 
 export default function Cliente4() {
+  const navigate = useNavigate();
+
   return (
     <>
       <Header />
@@ -102,6 +105,7 @@ export default function Cliente4() {
             <motion.button
               type="button"
               className="buttonp"
+              onClick={() => navigate("/cliente5")}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
             >

@@ -25,7 +25,7 @@ export default function Cadastro() {
     if (tipoConta === "cliente") {
       navigate("/cliente1");
     } else {
-      navigate("/loja");
+      navigate("/loja1");
     }
   }
 

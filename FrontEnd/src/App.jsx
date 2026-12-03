@@ -25,22 +25,61 @@ const styles = {
   "/loja1": "loja1.css",
 };
 
-function switchStyle(pathname) {
+// Controle para evitar que um clique antigo sobrescreva um clique mais recente
+let currentRequestId = 0;
 
+function switchStyle(pathname) {
   const cleanPath = pathname.toLowerCase().replace(/\/$/, "") || "/";
   const targetFile = styles[cleanPath] || "style.css";
 
-  
-  document
-    .querySelectorAll("link[data-route-css]")
-    .forEach((el) => el.remove());
+  // Se o CSS correto já estiver ativo e for o único, não faz nada
+  const allActive = Array.from(
+    document.querySelectorAll("link[data-route-css]"),
+  );
+  if (allActive.length === 1 && allActive[0].dataset.routeCss === targetFile) {
+    return;
+  }
 
+  const requestId = ++currentRequestId;
 
   const link = document.createElement("link");
   link.rel = "stylesheet";
   link.href = `/styles/${targetFile}`;
   link.dataset.routeCss = targetFile;
+
+  const cleanupOldLinks = () => {
+    // Se o usuário já clicou em outra rota depois desta, descarta este link
+    if (requestId !== currentRequestId) {
+      link.remove();
+      return;
+    }
+
+    // Remove todos os outros links, mantendo apenas o atual
+    document.querySelectorAll("link[data-route-css]").forEach((el) => {
+      if (el !== link) el.remove();
+    });
+  };
+
+  link.onload = cleanupOldLinks;
+  link.onerror = cleanupOldLinks;
+
   document.head.appendChild(link);
+}
+
+// Pré-carrega todos os CSS em segundo plano para ficarem instantâneos no cache
+function preloadAllStyles() {
+  Object.values(styles).forEach((file) => {
+    const existingPreload = document.querySelector(
+      `link[rel="preload"][href="/styles/${file}"]`,
+    );
+    if (!existingPreload) {
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "style";
+      preload.href = `/styles/${file}`;
+      document.head.appendChild(preload);
+    }
+  });
 }
 
 function AnimatedLayout() {
@@ -49,7 +88,7 @@ function AnimatedLayout() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
       style={{ width: "100%" }}
     >
       <Outlet />
@@ -60,9 +99,9 @@ function AnimatedLayout() {
 export default function App() {
   const location = useLocation();
 
- 
   useEffect(() => {
-    switchStyle(location.pathname);
+    switchStyle(window.location.pathname);
+    preloadAllStyles();
   }, []);
 
   return (

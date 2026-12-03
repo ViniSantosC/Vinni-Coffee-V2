@@ -5,5 +5,21 @@
 @keyframes sairPagina { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-8px); } }
 @keyframes entrarPagina { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 html, body, #root { min-height: 100%; }
-body { margin: 0; }
+body { margin: 0; overflow-x: hidden; }
+img { max-width: 100%; }
 button, input { font: inherit; }
+
+.avatar-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #f0bc68;
+  color: #2c1610;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}

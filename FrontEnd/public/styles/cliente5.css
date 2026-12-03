@@ -16,7 +16,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 4rem;
+  padding: 1.25rem 4rem;
   background-color: #ffffff;
   border-bottom: 1px solid #efeae4;
 }

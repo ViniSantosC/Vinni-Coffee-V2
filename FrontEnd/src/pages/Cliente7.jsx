@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 
 export default function PerfilCliente() {
+  const navigate = useNavigate();
   const [abaAtiva, setAbaAtiva] = useState("dados");
   const [salvo, setSalvo] = useState(false);
 
@@ -135,6 +137,7 @@ export default function PerfilCliente() {
             <motion.button
               type="button"
               className="btn-sair"
+              onClick={() => navigate("/")}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
             >
@@ -320,6 +323,7 @@ export default function PerfilCliente() {
                       <motion.button
                         type="button"
                         className="btn-ver-loja"
+                        onClick={() => navigate("/cliente3")}
                         whileHover={{ scale: 1.04 }}
                         whileTap={{ scale: 0.96 }}
                       >
@@ -340,6 +344,7 @@ export default function PerfilCliente() {
                       <motion.button
                         type="button"
                         className="btn-ver-loja"
+                        onClick={() => navigate("/cliente3")}
                         whileHover={{ scale: 1.04 }}
                         whileTap={{ scale: 0.96 }}
                       >
