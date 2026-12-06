@@ -27,7 +27,7 @@ export default function Home() {
         <p className="t3">Escolha seu caminho para continuar.</p>
 
         <div className="flex">
-          <button type="button" onClick={() => navigate("/cliente1")}>
+          <button type="button" onClick={() => navigate("/login")}>
             <span className="caixa">
               <img src="/img/cliente.png" alt="" aria-hidden="true" />
               <span className="t4">Entrar como cliente</span>
@@ -40,7 +40,7 @@ export default function Home() {
             </span>
           </button>
 
-          <button type="button" onClick={() => navigate("/loja1")}>
+          <button type="button" onClick={() => navigate("/login")}>
             <span className="caixa">
               <img src="/img/empresa.png" alt="" aria-hidden="true" />
               <span className="t4">Entrar como loja</span>
@@ -55,7 +55,7 @@ export default function Home() {
         </div>
 
         <p className="t6">
-          Ainda não tem conta? <Link to="/login">Criar uma conta</Link>
+          Ainda não tem conta? <Link to="/cadastro">Criar uma conta</Link>
         </p>
       </div>
     </main>

@@ -1,0 +1,541 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+}
+
+/* =========================================
+   COLUNAS PRINCIPAIS
+   ========================================= */
+
+.esquerda {
+  width: 50%;
+  min-height: 100vh;
+  padding: 148px 164px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(34, 18, 9, 0.9) 0%,
+      rgba(48, 26, 14, 0.65) 55%,
+      rgba(34, 18, 9, 0.3) 100%
+    ),
+    url("/img/coffee_image.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  p {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.2rem;
+    margin: 1rem 0;
+  }
+}
+
+.direita {
+  width: 50%;
+  min-height: 100vh;
+  padding: 48px 64px;
+  background-color: #fbf9f6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* =========================================
+   TIPOGRAFIA
+   ========================================= */
+
+.logo {
+  font-family: "Clicker Script", cursive;
+  font-size: 4rem;
+  font-weight: 400;
+}
+
+.titulo {
+  font-family: "Playfair Display", serif;
+  font-size: 5rem;
+  line-height: 1.08;
+}
+
+.ult {
+  font-family: "Clicker Script", cursive;
+  color: #af7636;
+  font-size: 3rem;
+  font-weight: 400;
+}
+
+.t1 {
+  font-family: "Poppins", sans-serif;
+  color: #eab054;
+  font-weight: 600;
+  letter-spacing: 4px;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+.t2 {
+  font-family: "Playfair Display", serif;
+  color: #2c1610;
+  font-size: 3.5rem;
+}
+
+.t3 {
+  font-family: "Poppins", sans-serif;
+  color: #77757a;
+  font-weight: 500;
+  letter-spacing: 2px;
+  font-size: 1rem;
+}
+
+/* =========================================
+   CARTÕES DE SELEÇÃO (CLIENTE / LOJA)
+   ========================================= */
+
+.flex {
+  display: flex;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.caixa {
+  flex: 1;
+  position: relative;
+  border: 1.5px solid #efeae4;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  padding-right: 2.5rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  background-color: #ffffff;
+  box-shadow:
+    0 4px 12px rgba(43, 29, 20, 0.03),
+    0 12px 28px rgba(43, 29, 20, 0.06);
+  transition:
+    transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+
+  a,
+  .home-link {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #c68b38;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease, gap 0.2s ease;
+  }
+
+  img {
+    width: 80px;
+    height: 80px;
+    padding: 1rem;
+    border-radius: 1rem;
+    background-color: #ebbb59;
+    box-shadow: 0 6px 14px rgba(244, 183, 64, 0.35);
+    transition:
+      transform 0.3s ease,
+      background-color 0.3s ease;
+  }
+}
+
+.caixa:hover {
+  transform: translateY(-6px);
+  border-color: #e2b878;
+  box-shadow:
+    0 12px 24px rgba(43, 29, 20, 0.06),
+    0 20px 40px rgba(198, 139, 56, 0.14);
+}
+
+.caixa:hover a,
+.caixa:hover .home-link {
+  color: #9e681c;
+  gap: 10px;
+}
+
+.caixa:hover img {
+  transform: scale(1.06) rotate(-3deg);
+  background-color: #eda926;
+}
+
+.caixa:has(.input-bola:checked) {
+  border-color: #c68b38;
+  background-color: #fdfaf5;
+  box-shadow:
+    0 12px 24px rgba(43, 29, 20, 0.06),
+    0 20px 40px rgba(198, 139, 56, 0.18);
+}
+
+.input-bola {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d6ccc2;
+  border-radius: 50%;
+  cursor: pointer;
+  margin: 0;
+  transition: all 0.25s ease;
+  background-color: #ffffff;
+}
+
+.caixa:hover .input-bola {
+  border-color: #c68b38;
+}
+
+.input-bola:checked {
+  border-color: #c68b38;
+  background-color: #c68b38;
+  box-shadow: inset 0 0 0 3px #ffffff;
+}
+
+.t4,
+.t5,
+.t6 {
+  font-family: "Poppins", sans-serif;
+}
+
+.t4 {
+  color: #2c1610;
+  margin-bottom: 0.35rem;
+}
+
+.t5 {
+  color: #78767a;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.t6 {
+  color: #78767a;
+  font-size: 1rem;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+/* =========================================
+   FORMULÁRIO E BOTÃO PRINCIPAL
+   ========================================= */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.formulario .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.formulario label:not(.caixa) {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #2c1e16;
+}
+
+.formulario .campo input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #e0d6cc;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #2c1e16;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formulario .campo input::placeholder {
+  color: #9e9185;
+}
+
+.formulario .campo input:focus {
+  border-color: #c68b38;
+  box-shadow: 0 0 0 3px rgba(198, 139, 56, 0.15);
+}
+
+.formulario .termos {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #6e6259;
+  margin: 0.25rem 0;
+}
+
+.formulario a,
+.t6 a {
+  color: #c68b38;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.formulario a:hover,
+.t6 a:hover {
+  color: #a87126;
+  border-bottom-color: #a87126;
+}
+
+
+
+#nome,
+#email,
+#senha,
+#confirmar-senha {
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 25px 25px;
+  padding-left: 55px;
+}
+
+#nome {
+  background-image: url("../img/icon\ pessoa.png");
+}
+
+#email {
+  background-image: url("../img/icon\ carta.png");
+}
+
+
+#senha,
+#confirmar-senha {
+  background-image: url("../img/icon\ cadedo.png");
+}
+
+.buttonp {
+  width: 100%;
+  padding: 0.95rem;
+  margin-top: 0.5rem;
+  border: none;
+  border-radius: 10px;
+  background-color: #f3b54a;
+  color: #1f140e;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.buttonp:hover {
+  background-color: #e5a435;
+  transform: translateY(-1px);
+}
+
+.buttonp:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   TABLETS E TELAS MÉDIAS
+   ========================================= */
+
+@media (max-width: 1100px) {
+  .esquerda {
+    padding: 100px 70px;
+  }
+
+  .direita {
+    padding: 48px 38px;
+  }
+
+  .logo {
+    font-size: 3.3rem;
+  }
+
+  .titulo {
+    font-size: 4rem;
+  }
+
+  .ult {
+    font-size: 2.4rem;
+  }
+
+  .t1 {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+  }
+
+  .t2 {
+    font-size: 2.7rem;
+  }
+
+  .t3 {
+    font-size: 0.9rem;
+  }
+
+  .flex {
+    gap: 12px;
+  }
+
+  .caixa {
+    padding: 0.85rem;
+    padding-right: 2.2rem;
+  }
+
+  .caixa img {
+    width: 65px;
+    height: 65px;
+    padding: 0.75rem;
+  }
+
+  .t4 {
+    font-size: 1.1rem;
+  }
+
+  .t5 {
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================
+   TABLETS PEQUENOS E CELULARES
+   ========================================= */
+
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .esquerda,
+  .direita {
+    width: 100%;
+  }
+
+  .esquerda {
+    min-height: 400px;
+    height: auto;
+    padding: 38px 32px;
+  }
+
+  .direita {
+    min-height: auto;
+    padding: 42px 28px 48px;
+  }
+
+  .logo {
+    font-size: 3rem;
+  }
+
+  .titulo {
+    font-size: clamp(3rem, 10vw, 4.4rem);
+    line-height: 1.05;
+  }
+
+  .esquerda p {
+    max-width: 420px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .ult {
+    font-size: 2.2rem;
+  }
+
+  .t1 {
+    margin-top: 0;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+
+  .t2 {
+    font-size: clamp(2.3rem, 8vw, 3.3rem);
+    line-height: 1.1;
+    margin-top: 8px;
+  }
+
+  .t3 {
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    margin-top: 12px;
+  }
+
+  .flex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .caixa {
+    padding: 18px;
+    padding-right: 2.2rem;
+  }
+
+  .caixa img {
+    width: 58px;
+    height: 58px;
+    padding: 0.7rem;
+  }
+
+  .t4 {
+    font-size: 1rem;
+  }
+
+  .t5 {
+    font-size: 0.85rem;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+   ========================================= */
+
+@media (max-width: 480px) {
+  .esquerda {
+    min-height: 340px;
+    padding: 32px 24px;
+  }
+
+  .direita {
+    padding: 32px 20px 40px;
+  }
+
+  .flex {
+    grid-template-columns: 1fr;
+  }
+
+  .caixa {
+    padding: 16px;
+    padding-right: 2.5rem;
+  }
+}

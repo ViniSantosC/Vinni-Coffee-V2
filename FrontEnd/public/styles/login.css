@@ -89,6 +89,7 @@ button {
   color: #eab054;
   font-weight: 600;
   letter-spacing: 4px;
+    text-align: center;
   font-size: 1rem;
   margin-top: 1rem;
 }
@@ -96,6 +97,7 @@ button {
 .t2 {
   font-family: "Playfair Display", serif;
   color: #2c1610;
+    text-align: center;
   font-size: 3.5rem;
 }
 
@@ -103,6 +105,7 @@ button {
   font-family: "Poppins", sans-serif;
   color: #77757a;
   font-weight: 500;
+    text-align: center;
   letter-spacing: 2px;
   font-size: 1rem;
 }
@@ -301,7 +304,9 @@ button {
 .formulario a,
 .t6 a {
   color: #c68b38;
+  font-family: "poppins";
   font-weight: 600;
+  font-size: 1rem;
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
@@ -310,8 +315,63 @@ button {
 .formulario a:hover,
 .t6 a:hover {
   color: #a87126;
-  border-bottom-color: #a87126;
+
 }
+.opcoes-login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  font-size: 13px;
+  color: #5c544e;
+}
+
+.lembrar-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lembrar-container input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #f4b41a;
+  cursor: pointer;
+  margin: 0;
+}
+
+.esqueci-senha {
+  color: #d99b16;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.2;
+}
+
+.esqueci-senha:hover {
+  text-decoration: underline;
+}
+
+#email,
+#senha {
+  background-repeat: no-repeat;
+  background-position: 14px center; 
+  background-size: 25px 25px;       
+  padding-left: 55px;               
+}
+
+
+#email {
+  background-image: url("../img/icon\ carta.png");
+}
+
+
+#senha {
+  background-image: url("../img/icon\ cadedo.png");
+}
+
+
 
 .buttonp {
   width: 100%;

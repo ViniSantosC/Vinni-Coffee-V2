@@ -36,7 +36,6 @@ export default function Empresa1() {
 
   return (
     <div className="dashboard-layout">
-     
       <aside className="sidebar">
         <div>
           <h1 className="logo" onClick={() => navigate("/")}>
@@ -48,7 +47,7 @@ export default function Empresa1() {
             <button
               type="button"
               className={abaAtiva === "visao" ? "menu-item ativo" : "menu-item"}
-              onClick={() => setAbaAtiva("visao")}
+              onClick={() => navigate("/loja1")}
             >
               <span>Visão geral</span>
             </button>
@@ -58,7 +57,7 @@ export default function Empresa1() {
               className={
                 abaAtiva === "pedidos" ? "menu-item ativo" : "menu-item"
               }
-              onClick={() => setAbaAtiva("pedidos")}
+              onClick={() => navigate("/loja2")}
             >
               <span>Pedidos</span>
               <span className="badge-count">3</span>
@@ -69,7 +68,7 @@ export default function Empresa1() {
               className={
                 abaAtiva === "produtos" ? "menu-item ativo" : "menu-item"
               }
-              onClick={() => setAbaAtiva("produtos")}
+             onClick={() => navigate("/loja3")}
             >
               <span>Produtos</span>
             </button>
@@ -79,7 +78,7 @@ export default function Empresa1() {
               className={
                 abaAtiva === "config" ? "menu-item ativo" : "menu-item"
               }
-              onClick={() => setAbaAtiva("config")}
+            onClick={() => navigate("/loja4")}
             >
               <span>Configurações</span>
             </button>
@@ -94,7 +93,6 @@ export default function Empresa1() {
         </div>
       </aside>
 
-     
       <main className="conteudo-principal">
         <div className="topo-header">
           <div>
@@ -102,11 +100,10 @@ export default function Empresa1() {
             <h1 className="p2">Bom dia, Casa Orfeu.</h1>
           </div>
           <button type="button" className="buttonp btn-novo">
-            + Novo produto
+            + Adicionar produto
           </button>
         </div>
 
-      
         <div className="grid-metricas">
           <div className="card-metrica">
             <p className="metrica-titulo">Pedidos hoje</p>
@@ -135,7 +132,6 @@ export default function Empresa1() {
           </div>
         </div>
 
-     
         <div className="grid-meio">
           <div className="card-painel">
             <div className="card-cabecalho">
@@ -178,7 +174,6 @@ export default function Empresa1() {
           </div>
         </div>
 
-        
         <div className="card-painel">
           <div className="card-cabecalho">
             <h3 className="card-titulo">Pedidos recentes</h3>

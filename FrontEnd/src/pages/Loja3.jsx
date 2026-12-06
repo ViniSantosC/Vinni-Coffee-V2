@@ -1,0 +1,444 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const produtosIniciais = [
+  {
+    id: 1,
+    nome: "Café americano",
+    categoria: "Cafés",
+    preco: "R$ 10,00",
+    status: "Ativo",
+    imagem: "../../img/Rectangle 7.png",
+  },
+  {
+    id: 2,
+    nome: "Latte da casa",
+    categoria: "Cafés",
+    preco: "R$ 16,90",
+    status: "Ativo",
+    imagem: "../../img/Rectangle 9.png",
+  },
+  {
+    id: 3,
+    nome: "Mocha Orfeu",
+    categoria: "Cafés",
+    preco: "R$ 18,90",
+    status: "Ativo",
+    imagem: "../../img/Rectangle 11.png",
+  },
+  {
+    id: 4,
+    nome: "Toast caprese",
+    categoria: "Comidas",
+    preco: "R$ 24,00",
+    status: "Rascunho",
+    imagem: "../../img/Rectangle 13.png",
+  },
+];
+
+export default function Empresa1() {
+  const navigate = useNavigate();
+  const [abaAtiva, setAbaAtiva] = useState("produtos");
+  const [listaProdutos, setListaProdutos] = useState(produtosIniciais);
+  const [busca, setBusca] = useState("");
+  const [categoriaSelecionada, setCategoriaSelecionada] = useState("todas");
+  const [modalAberto, setModalAberto] = useState(false);
+  const [produtoEditandoId, setProdutoEditandoId] = useState(null);
+  const [nomeForm, setNomeForm] = useState("");
+  const [categoriaForm, setCategoriaForm] = useState("Cafés");
+  const [precoForm, setPrecoForm] = useState("");
+  const [statusForm, setStatusForm] = useState("Ativo");
+  const [imagemForm, setImagemForm] = useState("");
+  function abrirModalNovo() {
+    setProdutoEditandoId(null);
+    setNomeForm("");
+    setCategoriaForm("Cafés");
+    setPrecoForm("");
+    setStatusForm("Ativo");
+    setImagemForm("");
+    setModalAberto(true);
+  }
+
+  function abrirModalEditar(produto) {
+    setProdutoEditandoId(produto.id);
+    setNomeForm(produto.nome);
+    setCategoriaForm(produto.categoria);
+    setPrecoForm(produto.preco.replace("R$ ", ""));
+    setStatusForm(produto.status);
+    setImagemForm(produto.imagem);
+    setMenuAbertoId(null);
+    setModalAberto(true);
+  }
+
+  function handleSalvarProduto(e) {
+    e.preventDefault();
+
+    const precoFormatado = precoForm.includes("R$")
+      ? precoForm
+      : `R$ ${precoForm}`;
+
+    if (produtoEditandoId) {
+      setListaProdutos((prev) =>
+        prev.map((item) =>
+          item.id === produtoEditandoId
+            ? {
+                ...item,
+                nome: nomeForm,
+                categoria: categoriaForm,
+                preco: precoFormatado,
+                status: statusForm,
+                imagem: imagemForm || item.imagem,
+              }
+            : item,
+        ),
+      );
+    } else {
+      const novoProduto = {
+        id: Date.now(),
+        nome: nomeForm,
+        categoria: categoriaForm,
+        preco: precoFormatado,
+        status: statusForm,
+        imagem: imagemForm || "../../img/Rectangle 7.png",
+      };
+      setListaProdutos([novoProduto, ...listaProdutos]);
+    }
+
+    setModalAberto(false);
+  }
+
+  // Guarda o ID do produto que está com o menu dos três pontinhos aberto
+  const [menuAbertoId, setMenuAbertoId] = useState(null);
+
+  const produtosFiltrados = listaProdutos.filter((item) => {
+    const bateNome = item.nome.toLowerCase().includes(busca.toLowerCase());
+    const bateCategoria =
+      categoriaSelecionada === "todas" ||
+      item.categoria === categoriaSelecionada;
+
+    return bateNome && bateCategoria;
+  });
+
+  const totalAtivos = listaProdutos.filter((p) => p.status === "Ativo").length;
+
+  // Alterna entre "Ativo" e "Rascunho"
+  function alternarStatus(id) {
+    setListaProdutos((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? { ...item, status: item.status === "Ativo" ? "Rascunho" : "Ativo" }
+          : item,
+      ),
+    );
+    setMenuAbertoId(null);
+  }
+
+  // Remove o produto da lista
+  function excluirProduto(id) {
+    setListaProdutos((prev) => prev.filter((item) => item.id !== id));
+    setMenuAbertoId(null);
+  }
+
+  return (
+    <div className="dashboard-layout" onClick={() => setMenuAbertoId(null)}>
+      <aside className="sidebar">
+        <div>
+          <h1 className="logo" onClick={() => navigate("/")}>
+            VinniCoffee
+          </h1>
+
+          <p className="menu-label">PAINEL DA LOJA</p>
+          <nav className="menu-nav">
+            <button
+              type="button"
+              className={abaAtiva === "visao" ? "menu-item ativo" : "menu-item"}
+              onClick={() => navigate("/loja1")}
+            >
+              <span>Visão geral</span>
+            </button>
+
+            <button
+              type="button"
+              className={
+                abaAtiva === "pedidos" ? "menu-item ativo" : "menu-item"
+              }
+              onClick={() => navigate("/loja2")}
+            >
+              <span>Pedidos</span>
+              <span className="badge-count">3</span>
+            </button>
+
+            <button
+              type="button"
+              className={
+                abaAtiva === "produtos" ? "menu-item ativo" : "menu-item"
+              }
+             onClick={() => navigate("/loja3")}
+            >
+              <span>Produtos</span>
+            </button>
+
+            <button
+              type="button"
+              className={
+                abaAtiva === "config" ? "menu-item ativo" : "menu-item"
+              }
+            onClick={() => navigate("/loja4")}
+            >
+              <span>Configurações</span>
+            </button>
+          </nav>
+        </div>
+
+        <div className="loja-status">
+          <p className="loja-nome">Casa Orfeu</p>
+          <p className="status-online">
+            <span className="ponto-verde"></span> Loja aberta
+          </p>
+        </div>
+      </aside>
+
+      <main className="conteudo-principal">
+        <div className="topo-header">
+          <div>
+            <p className="p1">CATÁLOGO</p>
+            <h1 className="p2">Produtos</h1>
+          </div>
+          <button
+            type="button"
+            onClick={abrirModalNovo}
+            className="buttonp btn-novo"
+          >
+            + Adicionar produto
+          </button>
+        </div>
+
+        <div className="barra-filtros">
+          <input
+            className="pesquisa"
+            type="text"
+            placeholder="Pesquisar produto"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+          />
+
+          <div className="filtros-direita">
+            <select
+              className="select-categoria"
+              value={categoriaSelecionada}
+              onChange={(e) => setCategoriaSelecionada(e.target.value)}
+            >
+              <option value="todas">Todas as categorias</option>
+              <option value="Cafés">Cafés</option>
+              <option value="Comidas">Comidas</option>
+            </select>
+
+            <span className="contagem-ativos">
+              {totalAtivos} produtos ativos
+            </span>
+          </div>
+        </div>
+
+        <div className="card-painel">
+          <div className="card-cabecalho">
+            <h3 className="card-titulo">Itens cadastrados</h3>
+            <a href="#relatorio" className="link-acao">
+              Exportar catálogo →
+            </a>
+          </div>
+
+          <div className="tabela-card">
+            <table className="tabela-produtos">
+              <thead>
+                <tr>
+                  <th>PRODUTO</th>
+                  <th>CATEGORIA</th>
+                  <th>PREÇO</th>
+                  <th>STATUS</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {produtosFiltrados.length > 0 ? (
+                  produtosFiltrados.map((item) => (
+                    <tr key={item.id}>
+                      <td>
+                        <div className="produto-info">
+                          <img
+                            src={item.imagem}
+                            alt={item.nome}
+                            className="produto-thumb"
+                          />
+                          <span className="produto-nome">{item.nome}</span>
+                        </div>
+                      </td>
+                      <td className="texto-secundario">{item.categoria}</td>
+                      <td className="texto-preco">{item.preco}</td>
+                      <td>
+                        <span
+                          className={`badge-produto ${
+                            item.status === "Ativo"
+                              ? "badge-ativo"
+                              : "badge-rascunho"
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                      </td>
+                      <td className="coluna-acoes">
+                        <div
+                          className="menu-acoes-wrapper"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <button
+                            type="button"
+                            className="btn-mais-opcoes"
+                            aria-label="Mais opções"
+                            onClick={() =>
+                              setMenuAbertoId(
+                                menuAbertoId === item.id ? null : item.id,
+                              )
+                            }
+                          >
+                            •••
+                          </button>
+
+                          {menuAbertoId === item.id && (
+                            <div className="dropdown-acoes">
+                              <button
+                                type="button"
+                                className="dropdown-item"
+                                onClick={abrirModalNovo}
+                              >
+                                Editar produto
+                              </button>
+
+                              <button
+                                type="button"
+                                className="dropdown-item"
+                                onClick={() => alternarStatus(item.id)}
+                              >
+                                {item.status === "Ativo"
+                                  ? "Mover para rascunho"
+                                  : "Ativar produto"}
+                              </button>
+
+                              <button
+                                type="button"
+                                className="dropdown-item excluir"
+                                onClick={() => excluirProduto(item.id)}
+                              >
+                                Excluir
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="5" className="tabela-vazia">
+                      Nenhum produto encontrado.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+      {modalAberto && (
+        <div className="modal-overlay" onClick={() => setModalAberto(false)}>
+          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>
+                {produtoEditandoId ? "Editar produto" : "Adicionar produto"}
+              </h2>
+              <button
+                type="button"
+                className="btn-fechar-modal"
+                onClick={() => setModalAberto(false)}
+              >
+                ✕
+              </button>
+            </div>
+
+            <form className="modal-form" onSubmit={handleSalvarProduto}>
+              <div className="modal-campo">
+                <label>Nome do produto</label>
+                <input
+                  type="text"
+                  placeholder="Ex: Cappuccino Italiano"
+                  value={nomeForm}
+                  onChange={(e) => setNomeForm(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="modal-linha-dupla">
+                <div className="modal-campo">
+                  <label>Categoria</label>
+                  <select
+                    value={categoriaForm}
+                    onChange={(e) => setCategoriaForm(e.target.value)}
+                  >
+                    <option value="Cafés">Cafés</option>
+                    <option value="Comidas">Comidas</option>
+                  </select>
+                </div>
+
+                <div className="modal-campo">
+                  <label>Preço</label>
+                  <input
+                    type="text"
+                    placeholder="Ex: 14,50"
+                    value={precoForm}
+                    onChange={(e) => setPrecoForm(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="modal-linha-dupla">
+                <div className="modal-campo">
+                  <label>Status</label>
+                  <select
+                    value={statusForm}
+                    onChange={(e) => setStatusForm(e.target.value)}
+                  >
+                    <option value="Ativo">Ativo</option>
+                    <option value="Rascunho">Rascunho</option>
+                  </select>
+                </div>
+
+                <div className="modal-campo">
+                  <label>Imagem (opcional)</label>
+                  <input
+                    type="text"
+                    placeholder="../../img/Rectangle 7.png"
+                    value={imagemForm}
+                    onChange={(e) => setImagemForm(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="modal-acoes">
+                <button
+                  type="button"
+                  className="btn-cancelar"
+                  onClick={() => setModalAberto(false)}
+                >
+                  Cancelar
+                </button>
+                <button type="submit" className="btn-salvar-produto">
+                  {produtoEditandoId ? "Salvar alterações" : "Adicionar"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
