@@ -818,3 +818,46 @@ body {
     gap: 1rem;
   }
 }
+
+
+/* RESPONSIVIDADE COMPLEMENTAR — dashboards e tabelas */
+@media (max-width: 900px) {
+  .dashboard-layout { flex-direction: column; min-width: 0; }
+  .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid #efeae4; padding: 1rem; gap: 1rem; }
+  .sidebar > div:first-child { min-width: 0; }
+  .sidebar .logo { margin-bottom: 1rem; }
+  .menu-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .menu-item { min-width: 0; min-height: 44px; padding: .7rem .75rem; font-size: .85rem; }
+  .loja-status { padding-top: .8rem; }
+  .conteudo-principal { width: 100%; max-width: none; min-width: 0; padding: 1.5rem; }
+  .topo-header { align-items: flex-start; gap: 1rem; }
+  .topo-header .buttonp, .btn-novo { width: 100%; }
+  .grid-metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .grid-meio { grid-template-columns: 1fr; gap: 1rem; }
+  .card-painel, .card-metrica { min-width: 0; padding: 1.25rem; }
+  .tabela-wrapper { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tabela-pedidos { min-width: 620px; }
+}
+
+@media (max-width: 600px) {
+  .sidebar { padding: .9rem; }
+  .sidebar .logo { font-size: 2.35rem; }
+  .menu-label { padding-left: .25rem; }
+  .menu-nav { grid-template-columns: 1fr 1fr; }
+  .menu-item { font-size: .78rem; padding-inline: .6rem; }
+  .conteudo-principal { padding: 1rem; }
+  .topo-header { margin-bottom: 1.25rem; }
+  .p2 { font-size: clamp(1.7rem, 8vw, 2.25rem); }
+  .grid-metricas { grid-template-columns: 1fr; }
+  .card-painel, .card-metrica { border-radius: 1rem; padding: 1rem; }
+  .card-cabecalho { align-items: flex-start; gap: .75rem; flex-wrap: wrap; }
+  .grafico-barras { gap: .45rem; height: 130px; }
+  .tabela-pedidos th, .tabela-pedidos td { padding: .75rem; font-size: .78rem; }
+}
+
+@media (max-width: 360px) {
+  .menu-nav { grid-template-columns: 1fr; }
+  .conteudo-principal { padding: .8rem; }
+  .metrica-valor { font-size: 1.5rem; }
+  .filtro-texto, .link-acao { font-size: .72rem; }
+}

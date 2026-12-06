@@ -573,3 +573,35 @@ button {
     padding-right: 2.5rem;
   }
 }
+
+
+/* RESPONSIVIDADE COMPLEMENTAR — formulários compactos */
+@media (max-width: 700px) {
+  main { flex-direction: column; min-height: 100vh; }
+  .esquerda, .direita { width: 100%; min-width: 0; }
+  .esquerda { min-height: 360px; height: auto; padding: 2rem 1.25rem; }
+  .direita { min-height: auto; padding: 2rem 1.25rem 2.5rem; }
+  .titulo { font-size: clamp(2.5rem, 11vw, 4rem); }
+  .flex { min-width: 0; }
+  .caixa { min-width: 0; }
+  .caixa .t5 { overflow-wrap: anywhere; }
+  .formulario { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .esquerda { min-height: 330px; padding: 1.5rem 1rem; }
+  .direita { padding: 1.75rem 1rem 2rem; }
+  .logo { font-size: 2.5rem; }
+  .titulo { font-size: 2.5rem; }
+  .flex { grid-template-columns: 1fr; }
+  .caixa { width: 100%; padding: 1rem; }
+  .t2 { font-size: 2rem; }
+  .t3, .t5, .t6 { font-size: .84rem; line-height: 1.45; }
+}
+
+@media (max-width: 360px) {
+  .esquerda { min-height: 300px; }
+  .logo { font-size: 2.2rem; }
+  .titulo { font-size: 2.25rem; }
+  .direita { padding-inline: .8rem; }
+}
