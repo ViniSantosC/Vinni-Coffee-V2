@@ -10,7 +10,7 @@ export default function Cadastro() {
   const [senha, setSenha] = useState("");
   const [confirmarSenha, setConfirmarSenha] = useState("");
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (senha !== confirmarSenha) {
@@ -18,14 +18,33 @@ export default function Cadastro() {
       return;
     }
 
-    // Aqui você enviará os dados para a sua API no futuro
     console.log({ tipoConta, nome, email, senha });
-
-    // Redireciona conforme o perfil escolhido
-    if (tipoConta === "cliente") {
-      navigate("/cliente1");
-    } else {
-      navigate("/loja1");
+    try {
+      const res = await fetch("http://localhost:3001/cadastro", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          tipoConta,
+          nome,
+          email,
+          senha
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Erro");
+      } else {
+        if (tipoConta === "cliente") {
+          navigate("/cliente1");
+        } else {
+          navigate("/loja1");
+        }
+      }
+    } catch (error) {
+      console.error(error);
+      console.log(error.message)
     }
   }
 
