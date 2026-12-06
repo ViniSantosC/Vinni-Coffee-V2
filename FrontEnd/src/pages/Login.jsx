@@ -1,50 +1,60 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-export default function Cadastro() {
+export default function Login() {
   const navigate = useNavigate();
 
-  const [tipoConta, setTipoConta] = useState("cliente");
-  const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
-  const [confirmarSenha, setConfirmarSenha] = useState("");
+  const [lembrar, setLembrar] = useState(false);
+
+  // Carrega o e-mail salvo caso o usuário tenha marcado "Lembrar de mim" antes
+  useEffect(() => {
+    const emailSalvo = localStorage.getItem("vinnicoffee_email");
+    if (emailSalvo) {
+      setEmail(emailSalvo);
+      setLembrar(true);
+    }
+  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (senha !== confirmarSenha) {
-      alert("As senhas não coincidem!");
-      return;
+    // Salva ou remove o e-mail do navegador
+    if (lembrar) {
+      localStorage.setItem("vinnicoffee_email", email);
+    } else {
+      localStorage.removeItem("vinnicoffee_email");
     }
 
-    console.log({ tipoConta, nome, email, senha });
     try {
-      const res = await fetch("http://localhost:3001/cadastro", {
+      const res = await fetch("http://localhost:3001/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          tipoConta,
-          nome,
           email,
-          senha
+          senha,
         }),
       });
+
       const data = await res.json();
+
       if (!res.ok) {
-        throw new Error(data.message || "Erro");
+        alert(data.message || "E-mail ou senha inválidos.");
+        return;
+      }
+
+      // Redireciona conforme o tipoConta retornado pelo seu backend
+      if (data.tipoConta === "loja") {
+        navigate("/loja1");
       } else {
-        if (tipoConta === "cliente") {
-          navigate("/cliente1");
-        } else {
-          navigate("/loja1");
-        }
+        navigate("/cliente1");
       }
     } catch (error) {
-      console.error(error);
-      console.log(error.message)
+      console.error("Erro ao conectar:", error);
+      alert("Erro ao conectar com o servidor.");
     }
   }
 
@@ -67,63 +77,11 @@ export default function Cadastro() {
       </div>
 
       <div className="direita">
-        <span className="t1">CRIAR SUA CONTA</span>
-        <h2 className="t2">Comece sua jornada.</h2>
-        <p className="t3">Escolha como você quer participar da VinniCoffee.</p>
+        <span className="t1">BEM-VINDO DE VOLTA</span>
+        <h2 className="t2">Acesse sua conta</h2>
+        <p className="t3">Continue sua jornada com VinniCoffee.</p>
 
         <form className="formulario" onSubmit={handleSubmit}>
-          <div className="flex">
-            <label className="caixa">
-              <img src="/img/cliente.png" alt="" aria-hidden="true" />
-              <div>
-                <h3 className="t4">Cliente</h3>
-                <p className="t5">
-                  Descubra cafeterias, explore cardápios e faça seu pedido.
-                </p>
-              </div>
-              <input
-                type="radio"
-                name="grupo"
-                value="cliente"
-                className="input-bola"
-                checked={tipoConta === "cliente"}
-                onChange={(e) => setTipoConta(e.target.value)}
-              />
-            </label>
-
-            <label className="caixa">
-              <img src="/img/empresa.png" alt="" aria-hidden="true" />
-              <div>
-                <h3 className="t4">Loja</h3>
-                <p className="t5">
-                  Cadastre seu negócio, gerencie produtos e receba pedidos.
-                </p>
-              </div>
-              <input
-                type="radio"
-                name="grupo"
-                value="loja"
-                className="input-bola"
-                checked={tipoConta === "loja"}
-                onChange={(e) => setTipoConta(e.target.value)}
-              />
-            </label>
-          </div>
-
-          <p className="t3">Você poderá alterar isso depois.</p>
-
-          <div className="campo">
-            <label htmlFor="nome">Nome</label>
-            <input
-              id="nome"
-              type="text"
-              placeholder="Digite seu nome"
-              value={nome}
-              onChange={(e) => setNome(e.target.value)}
-              required
-            />
-          </div>
-
           <div className="campo">
             <label htmlFor="email">E-mail</label>
             <input
@@ -148,31 +106,28 @@ export default function Cadastro() {
             />
           </div>
 
-          <div className="campo">
-            <input
-              id="confirmar-senha"
-              type="password"
-              placeholder="Confirmar sua senha"
-              aria-label="Confirmar sua senha"
-              value={confirmarSenha}
-              onChange={(e) => setConfirmarSenha(e.target.value)}
-              required
-            />
+          <div className="opcoes-login">
+            <label className="lembrar-container">
+              <input
+                type="checkbox"
+                checked={lembrar}
+                onChange={(e) => setLembrar(e.target.checked)}
+              />
+              <span>Lembrar de mim</span>
+            </label>
+
+            <Link to="/recuperar-senha" className="esqueci-senha">
+              Esqueceu a senha?
+            </Link>
           </div>
 
-          <p className="termos">
-            Ao criar uma conta, você concorda com nossos{" "}
-            <a href="#termos">Termos de Serviço</a> e{" "}
-            <a href="#politica">Política de Privacidade</a>.
-          </p>
-
           <button type="submit" className="buttonp">
-            Criar conta
+            Entrar
           </button>
         </form>
 
         <p className="t6">
-          Já tem uma conta? <Link to="/">Entrar</Link>
+          Não tem uma Conta? <Link to="/cadastro">Criar conta</Link>
         </p>
       </div>
     </main>

@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { Route, Routes, useLocation, Outlet } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Home from "./pages/Home";
-import Login from "./pages/Login";
+import Termos from "./pages/Termos";
+import Cadastro from "./pages/Cadastro";
 import Cliente1 from "./pages/Cliente1";
 import Cliente2 from "./pages/Cliente2";
 import Cliente3 from "./pages/Cliente3";
@@ -10,11 +11,16 @@ import Cliente4 from "./pages/Cliente4";
 import Cliente5 from "./pages/Cliente5";
 import Cliente6 from "./pages/Cliente6";
 import Cliente7 from "./pages/Cliente7";
+import Login from "./pages/Login";
 import Loja1 from "./pages/Loja1";
+import Loja2 from "./pages/Loja2";
+import Loja3 from "./pages/Loja3";
+import Loja4 from "./pages/Loja4";
 
 const styles = {
   "/": "style.css",
-  "/login": "login.css",
+  "/termos": "termos.css",
+  "/cadastro": "cadastro.css",
   "/cliente1": "cliente1.css",
   "/cliente2": "cliente2.css",
   "/cliente3": "cliente3.css",
@@ -22,7 +28,11 @@ const styles = {
   "/cliente5": "cliente5.css",
   "/cliente6": "cliente6.css",
   "/cliente7": "cliente7.css",
+  "/login": "login.css",
   "/loja1": "loja1.css",
+  "/loja2": "loja2.css",
+  "/loja3": "loja3.css",
+  "/loja4": "loja4.css",
 };
 
 let currentRequestId = 0;
@@ -95,18 +105,20 @@ export default function App() {
   const location = useLocation();
 
   useEffect(() => {
-    switchStyle(window.location.pathname);
     preloadAllStyles();
   }, []);
 
+  useEffect(() => {
+    switchStyle(location.pathname);
+  }, [location.pathname]);
+
   return (
-    <AnimatePresence
-      mode="wait"
-      onExitComplete={() => switchStyle(location.pathname)}
-    >
+    <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route element={<AnimatedLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/termos" element={<Termos />} />
+          <Route path="/cadastro" element={<Cadastro />} />
           <Route path="/login" element={<Login />} />
           <Route path="/cliente1" element={<Cliente1 />} />
           <Route path="/cliente2" element={<Cliente2 />} />
@@ -116,6 +128,9 @@ export default function App() {
           <Route path="/cliente6" element={<Cliente6 />} />
           <Route path="/cliente7" element={<Cliente7 />} />
           <Route path="/loja1" element={<Loja1 />} />
+          <Route path="/loja2" element={<Loja2 />} />
+          <Route path="/loja3" element={<Loja3 />} />
+          <Route path="/loja4" element={<Loja4 />} />
         </Route>
       </Routes>
     </AnimatePresence>
