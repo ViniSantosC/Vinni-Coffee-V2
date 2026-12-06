@@ -393,3 +393,26 @@ main {
   .etapa-titulo { max-width: 72px; font-size: 0.62rem; line-height: 1.2; }
   .linha-progresso-fundo { top: 17px; left: 1.1rem; right: 1.1rem; }
 }
+
+
+/* RESPONSIVIDADE COMPLEMENTAR — smartphones e telas compactas */
+@media (max-width: 600px) {
+  html, body { overflow-x: hidden; }
+  header { padding-inline: 1rem; gap: .75rem; }
+  header > .flex { min-width: 0; }
+  header > .flex:first-child { flex-wrap: wrap; justify-content: center; row-gap: .35rem; }
+  header > .flex:first-child .logo { flex-basis: 100%; text-align: center; }
+  header > .flex:first-child a:not(.logo) { margin-inline: .25rem; font-size: .78rem; }
+  header > .flex:last-child { justify-content: center; }
+  main { width: 100%; max-width: none; padding: 1.25rem 1rem 2.5rem; }
+  .p2, .t2 { font-size: clamp(1.7rem, 8vw, 2.35rem); line-height: 1.12; }
+  input, select, textarea, button { min-height: 44px; }
+  img { max-width: 100%; }
+}
+
+@media (max-width: 400px) {
+  header > .flex:first-child a:not(.logo) { font-size: .7rem; margin-inline: .15rem; }
+  main { padding-inline: .8rem; }
+  .p1, .t1 { letter-spacing: 1.1px; font-size: .62rem; }
+  .p2, .t2 { font-size: 1.6rem; }
+}
