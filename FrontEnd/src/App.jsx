@@ -25,14 +25,12 @@ const styles = {
   "/loja1": "loja1.css",
 };
 
-// Controle para evitar que um clique antigo sobrescreva um clique mais recente
 let currentRequestId = 0;
 
 function switchStyle(pathname) {
   const cleanPath = pathname.toLowerCase().replace(/\/$/, "") || "/";
   const targetFile = styles[cleanPath] || "style.css";
 
-  // Se o CSS correto já estiver ativo e for o único, não faz nada
   const allActive = Array.from(
     document.querySelectorAll("link[data-route-css]"),
   );
@@ -48,13 +46,11 @@ function switchStyle(pathname) {
   link.dataset.routeCss = targetFile;
 
   const cleanupOldLinks = () => {
-    // Se o usuário já clicou em outra rota depois desta, descarta este link
     if (requestId !== currentRequestId) {
       link.remove();
       return;
     }
 
-    // Remove todos os outros links, mantendo apenas o atual
     document.querySelectorAll("link[data-route-css]").forEach((el) => {
       if (el !== link) el.remove();
     });
@@ -66,7 +62,6 @@ function switchStyle(pathname) {
   document.head.appendChild(link);
 }
 
-// Pré-carrega todos os CSS em segundo plano para ficarem instantâneos no cache
 function preloadAllStyles() {
   Object.values(styles).forEach((file) => {
     const existingPreload = document.querySelector(
