@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /cadastro
+Disallow: /cliente1
+Disallow: /cliente2
+Disallow: /cliente3
+Disallow: /cliente4
+Disallow: /cliente5
+Disallow: /cliente6
+Disallow: /cliente7
 
 Sitemap: https://vinni-coffee.netlify.app/sitemap.xml
