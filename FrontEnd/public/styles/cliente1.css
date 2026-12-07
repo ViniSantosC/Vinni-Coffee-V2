@@ -359,13 +359,15 @@ header > .flex:last-child {
   }
 
   .categorias {
-    gap: 1rem;
+    gap: 2rem;
   }
 
   .categoria {
-    min-width: 115px;
+    min-width: 245px;
     padding: 1.25rem 1.5rem;
   }
+
+ 
 
   .destaques {
     display: grid;
@@ -660,13 +662,19 @@ header > .flex:last-child h1 {
     font-size: 0.65rem;
   }
 
+  .destaque {
+    align-items: center;
+    .p2 {
+      font-size: 1.1rem;
+    }
+  }
   .destaque img {
-    width: 72px;
-    height: 72px;
+    width: 60px;
+    height: 60px;
   }
 
   .p2 {
-    font-size: 0.82rem;
+    font-size: 0.72rem;
   }
 }
 
