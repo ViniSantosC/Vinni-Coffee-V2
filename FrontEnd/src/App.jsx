@@ -16,6 +16,7 @@ import Loja1 from "./pages/Loja1";
 import Loja2 from "./pages/Loja2";
 import Loja3 from "./pages/Loja3";
 import Loja4 from "./pages/Loja4";
+import RotaPrivada from "./components/rotaPrivada";
 
 const styles = {
   "/": "style.css",
@@ -120,17 +121,82 @@ export default function App() {
           <Route path="/termos" element={<Termos />} />
           <Route path="/cadastro" element={<Cadastro />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/cliente1" element={<Cliente1 />} />
-          <Route path="/cliente2" element={<Cliente2 />} />
-          <Route path="/cliente3" element={<Cliente3 />} />
-          <Route path="/cliente4" element={<Cliente4 />} />
-          <Route path="/cliente5" element={<Cliente5 />} />
-          <Route path="/cliente6" element={<Cliente6 />} />
-          <Route path="/cliente7" element={<Cliente7 />} />
-          <Route path="/loja1" element={<Loja1 />} />
-          <Route path="/loja2" element={<Loja2 />} />
-          <Route path="/loja3" element={<Loja3 />} />
-          <Route path="/loja4" element={<Loja4 />} />
+          <Route
+            path="/cliente1"
+            element={
+              <RotaPrivada>
+                <Cliente1 />
+              </RotaPrivada>
+            }
+          />
+          <Route path="/cliente2" element={
+              <RotaPrivada>
+                <Cliente2 />
+              </RotaPrivada>
+            }
+          />
+          <Route path="/cliente3" element={
+              <RotaPrivada>
+                <Cliente3 />
+              </RotaPrivada>
+            }
+          />
+          <Route path="/cliente4" element={
+              <RotaPrivada>
+                <Cliente4 />
+              </RotaPrivada>
+            }
+          />
+          <Route path="/cliente5" element={
+              <RotaPrivada>
+                <Cliente5 />
+              </RotaPrivada>
+            }
+          />
+          <Route path="/cliente6" element={
+              <RotaPrivada>
+                <Cliente6 />
+              </RotaPrivada>
+            }
+          />
+          <Route path="/cliente7" element={
+              <RotaPrivada>
+                <Cliente7 />
+              </RotaPrivada>
+            }
+          />
+          <Route
+            path="/loja1"
+            element={
+              <RotaPrivada tipoPermitido="loja">
+                <Loja1 />
+              </RotaPrivada>
+            }
+          />
+          <Route
+            path="/loja2"
+            element={
+              <RotaPrivada tipoPermitido="loja">
+                <Loja2 />
+              </RotaPrivada>
+            }
+          />
+          <Route
+            path="/loja3"
+            element={
+              <RotaPrivada tipoPermitido="loja">
+                <Loja3 />
+              </RotaPrivada>
+            }
+          />
+          <Route
+            path="/loja4"
+            element={
+              <RotaPrivada tipoPermitido="loja">
+                <Loja4 />
+              </RotaPrivada>
+            }
+          />
         </Route>
       </Routes>
     </AnimatePresence>

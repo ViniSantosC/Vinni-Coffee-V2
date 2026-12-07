@@ -20,7 +20,6 @@ export default function Login() {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    // Salva ou remove o e-mail do navegador
     if (lembrar) {
       localStorage.setItem("vinnicoffee_email", email);
     } else {
@@ -42,15 +41,14 @@ export default function Login() {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data.message || "E-mail ou senha inválidos.");
-        return;
+        throw new Error(data.message);
       }
+      localStorage.setItem("token", data.token);
 
-      // Redireciona conforme o tipoConta retornado pelo seu backend
-      if (data.tipoConta === "loja") {
-        navigate("/loja1");
-      } else {
+      if (data.tipoConta === "cliente") {
         navigate("/cliente1");
+      } else if (data.tipoConta === "loja") {
+        navigate("/loja1");
       }
     } catch (error) {
       console.error("Erro ao conectar:", error);
