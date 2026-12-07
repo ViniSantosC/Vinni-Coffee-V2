@@ -8,6 +8,7 @@ export default function Cadastro() {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [cnpj, setCnpj] = useState("");
   const [confirmarSenha, setConfirmarSenha] = useState("");
 
   async function handleSubmit(e) {
@@ -29,22 +30,26 @@ export default function Cadastro() {
           tipoConta,
           nome,
           email,
-          senha
+          senha,
+          cnpj: tipoConta === "loja" ? cnpj : null,
         }),
       });
       const data = await res.json();
+
       if (!res.ok) {
         throw new Error(data.message || "Erro");
-      } else {
-        if (tipoConta === "cliente") {
-          navigate("/cliente1");
-        } else {
-          navigate("/loja1");
-        }
+      }
+
+      localStorage.setItem("token", data.token);
+
+      if (data.tipoConta === "cliente") {
+        navigate("/cliente1");
+      } else if (data.tipoConta === "loja") {
+        navigate("/loja1");
       }
     } catch (error) {
       console.error(error);
-      console.log(error.message)
+      console.log(error.message);
     }
   }
 
@@ -135,6 +140,19 @@ export default function Cadastro() {
               required
             />
           </div>
+          {tipoConta === "loja" && (
+            <div className="campo">
+              <label htmlFor="cnpj">CNPJ</label>
+              <input
+                id="cnpj"
+                type="text"
+                placeholder="Digite o CNPJ da loja"
+                value={cnpj}
+                onChange={(e) => setCnpj(e.target.value)}
+                required
+              />
+            </div>
+          )}
 
           <div className="campo">
             <label htmlFor="senha">Senha</label>

@@ -27,7 +27,9 @@ export default function Home() {
         <p className="t3">Escolha seu caminho para continuar.</p>
 
         <div className="flex">
-          <button type="button" onClick={() => navigate("/login")}>
+          <button type="button" onClick={() => navigate("/login" , {
+            state: { tipoConta: "cliente" }
+          })}>
             <span className="caixa">
               <img src="/img/cliente.png" alt="" aria-hidden="true" />
               <span className="t4">Entrar como cliente</span>
@@ -40,7 +42,9 @@ export default function Home() {
             </span>
           </button>
 
-          <button type="button" onClick={() => navigate("/login")}>
+          <button type="button" onClick={() => navigate("/login", {
+            state: { tipoConta: "loja" }
+          })}>
             <span className="caixa">
               <img src="/img/empresa.png" alt="" aria-hidden="true" />
               <span className="t4">Entrar como loja</span>

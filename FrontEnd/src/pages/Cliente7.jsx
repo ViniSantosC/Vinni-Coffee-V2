@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 import Header from "../components/Header";
 
 export default function PerfilCliente() {
@@ -8,11 +9,14 @@ export default function PerfilCliente() {
   const [abaAtiva, setAbaAtiva] = useState("dados");
   const [salvo, setSalvo] = useState(false);
 
+  const secretdToken = localStorage.getItem("token");
+  const token = jwtDecode(secretdToken);
   const [usuario, setUsuario] = useState({
-    nome: "Vinicius Silva",
-    email: "vinicius.silva@email.com",
-    telefone: "(11) 99876-5432",
-    cpf: "123.456.789-00",
+    nome: token.nome || "",
+    email: token.email || "",
+    telefone: token.telefone || "",
+    cpf: token.cpf || "",
+    cnpj: token.cnpj || "",
   });
 
   const [enderecos, setEnderecos] = useState([
@@ -31,11 +35,40 @@ export default function PerfilCliente() {
       principal: false,
     },
   ]);
+  function handleChange(e) {
+    const { name, value } = e.target;
 
-  function handleSalvar(e) {
+    setUsuario((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  }
+
+  async function handleSalvar(e) {
     e.preventDefault();
-    setSalvo(true);
-    setTimeout(() => setSalvo(false), 2500);
+
+    try {
+      const response = await fetch("http://localhost:3001/perfil", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${secretdToken}`,
+        },
+        body: JSON.stringify(usuario),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message);
+      }
+
+      setSalvo(true);
+
+      setTimeout(() => setSalvo(false), 2500);
+    } catch (error) {
+      console.error("Erro ao atualizar perfil:", error);
+    }
   }
 
   function definirPrincipal(id) {
@@ -113,8 +146,10 @@ export default function PerfilCliente() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
           >
-            <div className="avatar-grande">VS</div>
+            <div className="avatar-grande">{usuario.nome?.[0]}</div>
+
             <h3>{usuario.nome}</h3>
+
             <p className="email-texto">{usuario.email}</p>
 
             <div className="divisor" />
@@ -137,7 +172,9 @@ export default function PerfilCliente() {
             <motion.button
               type="button"
               className="btn-sair"
-              onClick={() => navigate("/")}
+              onClick={() => {
+                localStorage.removeItem("token"); 
+                navigate("/")}}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
             >
@@ -175,10 +212,9 @@ export default function PerfilCliente() {
                       <label>Nome completo</label>
                       <input
                         type="text"
+                        name="nome"
                         value={usuario.nome}
-                        onChange={(e) =>
-                          setUsuario({ ...usuario, nome: e.target.value })
-                        }
+                        onChange={handleChange}
                       />
                     </div>
 
@@ -186,10 +222,9 @@ export default function PerfilCliente() {
                       <label>E-mail</label>
                       <input
                         type="email"
+                        name="email"
                         value={usuario.email}
-                        onChange={(e) =>
-                          setUsuario({ ...usuario, email: e.target.value })
-                        }
+                        onChange={handleChange}
                       />
                     </div>
 
@@ -197,17 +232,32 @@ export default function PerfilCliente() {
                       <label>Telefone / WhatsApp</label>
                       <input
                         type="text"
+                        name="telefone"
                         value={usuario.telefone}
-                        onChange={(e) =>
-                          setUsuario({ ...usuario, telefone: e.target.value })
-                        }
+                        onChange={handleChange}
                       />
                     </div>
-
-                    <div className="campo">
-                      <label>CPF (para nota fiscal)</label>
-                      <input type="text" value={usuario.cpf} disabled />
-                    </div>
+                    {token.tipoConta === "cliente" ? (
+                      <div className="campo">
+                        <label>CPF (para nota fiscal)</label>
+                        <input
+                          type="text"
+                          name="cpf"
+                          value={usuario.cpf}
+                          onChange={handleChange}
+                        />
+                      </div>
+                    ) : (
+                      <div className="campo">
+                        <label>CNPJ (para nota fiscal)</label>
+                        <input
+                          type="text"
+                          name="cnpj"
+                          value={usuario.cnpj}
+                          onChange={handleChange}
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <div className="acoes-form">

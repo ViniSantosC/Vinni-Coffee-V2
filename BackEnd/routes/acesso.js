@@ -1,77 +1,140 @@
 import express from "express";
 import bcrypt from "bcrypt";
-import jwt from 'jsonwebtoken'
+import jwt from "jsonwebtoken";
 import db from "../db.js";
 
 const roteador = express.Router();
 
 async function Login(req, res) {
-  const { tipoConta, email, senha } = req.body;
+  const { email, senha } = req.body;
 
-  if (!tipoConta || !senha || !email) {
-    res.status(400).json({ message: "Falta informações" });
+  if (!email || !senha) {
+    return res.status(400).json({
+      message: "Preencha todos os campos",
+    });
   }
 
   try {
-    
-    const [buscar] = await db.query(
-        "SELECT * FROM usuarios WHERE email = ?",
-        [email]
-    )
-    
-    if (buscar.length === 0) {
-        return res.status(400).json({ message: "Email ou senha invalidos"})
-    }
-    const usuario = buscar[0];
-    const senhaIgual = await bcrypt.compare(senha, usuario.senha)
+    const [buscar] = await db.query("SELECT * FROM usuarios WHERE email = ?", [
+      email,
+    ]);
 
-    if(!senhaIgual) {
-        return res.status(400).json({ message: "Email ou senha invalidos"})
+    if (buscar.length === 0) {
+      return res.status(401).json({
+        message: "Email ou senha inválidos",
+      });
     }
+
+    const usuario = buscar[0];
+
+    const senhaIgual = await bcrypt.compare(senha, usuario.senha);
+
+    if (!senhaIgual) {
+      return res.status(401).json({
+        message: "Email ou senha inválidos",
+      });
+    }
+
     const token = jwt.sign(
-        {
-            id: usuario.id,
-            nome: usuario.nome,
-            email: usuario.email,
-            tipoConta: usuario.tipoConta
-        },
-        process.env.JWT_SECRET,
-        {
-            expiresIn: "1h",
-        },
-    )
-    return res.status(200).json({ message: "Logado com sucesso", token: token})
+      {
+        id: usuario.id,
+        nome: usuario.nome,
+        email: usuario.email,
+        tipoConta: usuario.tipoConta,
+        telefone: usuario.telefone,
+        cpf: usuario.cpf
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "1h",
+      },
+    );
+
+    return res.status(200).json({
+      message: "Login realizado com sucesso",
+      token,
+      tipoConta: usuario.tipoConta,
+    });
   } catch (error) {
-    console.log(error)
-    return res.status(500).json({ message: "Erro interno"})    
+    console.log(error);
+
+    return res.status(500).json({
+      message: "Erro interno",
+    });
   }
 }
 async function Cadastro(req, res) {
-  const { tipoConta, nome, senha, email } = req.body;
+  const { tipoConta, nome, senha, email, cnpj } = req.body;
 
   if (!tipoConta || !nome || !senha || !email) {
-    return res.status(400).json({ message: "Falta informações" });
+    return res.status(400).json({
+      message: "Faltam informações",
+    });
+  }
+
+  if (!["cliente", "loja"].includes(tipoConta)) {
+    return res.status(400).json({
+      message: "Tipo de conta inválido",
+    });
+  }
+
+  if (tipoConta === "loja" && !cnpj) {
+    return res.status(400).json({
+      message: "CNPJ obrigatório para lojas",
+    });
   }
 
   try {
     const senhaCriptografada = await bcrypt.hash(senha, 10);
+
     const [criar] = await db.query(
-      "INSERT INTO usuarios(nome,senha,email,tipoConta) VALUES(?,?,?,?)",
-      [nome, senhaCriptografada, email, tipoConta],
+      `INSERT INTO usuarios
+    (nome, senha, email, tipoConta, cnpj)
+    VALUES (?, ?, ?, ?, ?)`,
+      [
+        nome,
+        senhaCriptografada,
+        email,
+        tipoConta,
+        tipoConta === "loja" ? cnpj : null,
+      ],
     );
-    if (criar.affectedRows > 0) {
-      return res.status(201).json({ message: "Usuario criado com sucesso" });
-    }
+
+    const token = jwt.sign(
+      {
+        id: criar.insertId,
+        nome,
+        email,
+        tipoConta,
+        telefone,
+        cpf
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "1h",
+      },
+    );
+
+    return res.status(201).json({
+      message: "Usuário criado com sucesso",
+      token,
+      tipoConta,
+    });
   } catch (error) {
-    if (error.code == "ER_DUP_ENTRY") {
-      return res.status(409).json({ message: "Usuario ja cadastrado" });
+    if (error.code === "ER_DUP_ENTRY") {
+      return res.status(409).json({
+        message: "Usuário ou CNPJ já cadastrado",
+      });
     }
+
     console.log(error);
-    return res.status(500).json({ message: "Erro insterno" });
+
+    return res.status(500).json({
+      message: "Erro interno",
+    });
   }
 }
-
 roteador.post("/cadastro", Cadastro);
-roteador.post("/login", Login)
+roteador.post("/login", Login);
 
 export default roteador;
