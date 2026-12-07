@@ -370,23 +370,27 @@ main > .flex3 {
     padding: 1.25rem;
   }
 
-  .flex3 img {
+  .flex3 {
+    .p5 {
+      font-size: 1.2rem;
+    }
+    .p6 {
+      font-size: 0.8rem;
+    }
+    .buttonad {
+      padding: 0.90rem 0.85rem;
+      font-size: 0.85rem;
+    }
+    .flex3 img {
     width: 76px;
     height: 76px;
   }
-
-  .p5 {
-    font-size: 1rem;
   }
+  
 
-  .p6 {
-    font-size: 0.8rem;
-  }
 
-  .buttonad {
-    padding: 0.55rem 0.8rem;
-    font-size: 0.78rem;
-  }
+
+
 }
 
 
@@ -684,17 +688,36 @@ main > .flex3 {
     font-size: 0.62rem;
   }
 
+  .flex3 {
+    align-items: center;
+    button {
+      margin: 1.5rem 0 0 0;
+    }
+  }
+
   .flex3 img {
-    width: 55px;
-    height: 55px;
+    width: 60px;
+    height: 60px;
   }
 
   .p5 {
-    font-size: 0.7rem;
+    font-size: 0.9rem;
   }
 
   .p6 {
-    font-size: 0.58rem;
+    font-size: 0.65rem;
+  }
+
+  .p10 {
+    font-size: 0.9rem;
+  }
+
+  .p11 {
+    font-size: 0.65rem;
+  }
+
+  .p12 {
+    font-size: 0.75rem;
   }
 
   .buttonad {
