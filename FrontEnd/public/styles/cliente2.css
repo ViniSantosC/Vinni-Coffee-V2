@@ -484,6 +484,12 @@ header > .flex:last-child {
     padding-right: 0.85rem;
   }
 
+  .loja {
+    .p2 {
+      font-size: 1.2rem;
+    }
+  }
+  
   .p {
     font-size: 0.95rem;
   }

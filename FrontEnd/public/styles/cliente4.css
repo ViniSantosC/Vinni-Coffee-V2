@@ -137,7 +137,6 @@ main {
   font-weight: 600;
   font-size: 1.35rem;
   color: #2c1610;
-  margin-bottom: 0.3rem;
 }
 
 .p4 {
@@ -349,11 +348,11 @@ input:focus {
 
   .p3,
   .p5 {
-    font-size: 1.05rem;
+    font-size: 1.15rem;
   }
 
   .p4 {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
   }
 
 
@@ -544,23 +543,23 @@ input:focus {
   }
 
   .p3 {
-    font-size: 0.8rem;
+    font-size: 1rem;
   }
 
   .p4 {
-    font-size: 0.68rem;
-    margin-bottom: 0.55rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
   }
 
   .p5 {
-    font-size: 0.82rem;
+    font-size: 0.95rem;
     white-space: nowrap;
   }
 
   .buttonq {
     gap: 0.7rem;
-    padding: 0.2rem 0.6rem;
-    font-size: 0.85rem;
+    padding: 0.03rem 0.25rem;
+    font-size: 0.6rem;
   }
 
   .buttonq button {
