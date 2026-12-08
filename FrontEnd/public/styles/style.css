@@ -18,9 +18,13 @@ button{
   border: none;
 }
 .direita {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
   width: 50%;
   min-height: 100vh;
-  padding: 48px 64px;
+  padding: 48px 64px 200px 64px;
   background-color: #fbf9f6;
 }
 .esquerda {

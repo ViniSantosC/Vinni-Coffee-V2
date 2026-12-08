@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 const produtosIniciais = [
@@ -39,6 +39,7 @@ const produtosIniciais = [
 export default function Empresa1() {
   const navigate = useNavigate();
   const [abaAtiva, setAbaAtiva] = useState("produtos");
+  const [dashboard, setDashboard] = useState(null);
   const [listaProdutos, setListaProdutos] = useState(produtosIniciais);
   const [busca, setBusca] = useState("");
   const [categoriaSelecionada, setCategoriaSelecionada] = useState("todas");
@@ -49,6 +50,7 @@ export default function Empresa1() {
   const [precoForm, setPrecoForm] = useState("");
   const [statusForm, setStatusForm] = useState("Ativo");
   const [imagemForm, setImagemForm] = useState("");
+
   function abrirModalNovo() {
     setProdutoEditandoId(null);
     setNomeForm("");
@@ -107,7 +109,6 @@ export default function Empresa1() {
     setModalAberto(false);
   }
 
-  // Guarda o ID do produto que está com o menu dos três pontinhos aberto
   const [menuAbertoId, setMenuAbertoId] = useState(null);
 
   const produtosFiltrados = listaProdutos.filter((item) => {
@@ -121,7 +122,6 @@ export default function Empresa1() {
 
   const totalAtivos = listaProdutos.filter((p) => p.status === "Ativo").length;
 
-  // Alterna entre "Ativo" e "Rascunho"
   function alternarStatus(id) {
     setListaProdutos((prev) =>
       prev.map((item) =>
@@ -133,11 +133,41 @@ export default function Empresa1() {
     setMenuAbertoId(null);
   }
 
-  // Remove o produto da lista
   function excluirProduto(id) {
     setListaProdutos((prev) => prev.filter((item) => item.id !== id));
     setMenuAbertoId(null);
   }
+
+  useEffect(() => {
+    async function BuscarDashboard() {
+      try {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+          throw new Error("Usuário não autenticado");
+        }
+
+        const resposta = await fetch("http://localhost:3001/dashboard", {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(dados.message || "Erro ao buscar dashboard");
+        }
+
+        setDashboard(dados);
+      } catch (error) {
+        console.error("Erro no Dashboard:", error);
+      }
+    }
+
+    BuscarDashboard();
+  }, []);
 
   return (
     <div className="dashboard-layout" onClick={() => setMenuAbertoId(null)}>
@@ -173,7 +203,7 @@ export default function Empresa1() {
               className={
                 abaAtiva === "produtos" ? "menu-item ativo" : "menu-item"
               }
-             onClick={() => navigate("/loja3")}
+              onClick={() => navigate("/loja3")}
             >
               <span>Produtos</span>
             </button>
@@ -183,7 +213,7 @@ export default function Empresa1() {
               className={
                 abaAtiva === "config" ? "menu-item ativo" : "menu-item"
               }
-            onClick={() => navigate("/loja4")}
+              onClick={() => navigate("/loja4")}
             >
               <span>Configurações</span>
             </button>
