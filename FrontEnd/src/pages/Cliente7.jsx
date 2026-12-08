@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import Header from "../components/Header";
 
@@ -10,13 +10,23 @@ export default function PerfilCliente() {
   const [salvo, setSalvo] = useState(false);
 
   const secretdToken = localStorage.getItem("token");
-  const token = jwtDecode(secretdToken);
+  let token = null;
+
+  if (secretdToken) {
+    try {
+      token = jwtDecode(secretdToken);
+    } catch (error) {
+      console.error("Token inválido:", error);
+      localStorage.removeItem("token");
+    }
+  }
+
   const [usuario, setUsuario] = useState({
-    nome: token.nome || "",
-    email: token.email || "",
-    telefone: token.telefone || "",
-    cpf: token.cpf || "",
-    cnpj: token.cnpj || "",
+    nome: token?.nome || "",
+    email: token?.email || "",
+    telefone: token?.telefone || "",
+    cpf: token?.cpf || "",
+    cnpj: token?.cnpj || "",
   });
 
   const [enderecos, setEnderecos] = useState([
@@ -78,6 +88,15 @@ export default function PerfilCliente() {
         principal: end.id === id,
       })),
     );
+  }
+
+  function handleLogout() {
+    localStorage.removeItem("token");
+    navigate("/", { replace: true });
+  }
+
+  if (!token) {
+    return <Navigate to="/" replace />;
   }
 
   return (
@@ -172,9 +191,7 @@ export default function PerfilCliente() {
             <motion.button
               type="button"
               className="btn-sair"
-              onClick={() => {
-                localStorage.removeItem("token"); 
-                navigate("/")}}
+              onClick={handleLogout}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
             >
@@ -237,7 +254,7 @@ export default function PerfilCliente() {
                         onChange={handleChange}
                       />
                     </div>
-                    {token.tipoConta === "cliente" ? (
+                    {token?.tipoConta === "cliente" ? (
                       <div className="campo">
                         <label>CPF (para nota fiscal)</label>
                         <input

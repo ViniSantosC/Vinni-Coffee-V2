@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -8,7 +9,6 @@ export default function Login() {
   const [senha, setSenha] = useState("");
   const [lembrar, setLembrar] = useState(false);
 
-  // Carrega o e-mail salvo caso o usuário tenha marcado "Lembrar de mim" antes
   useEffect(() => {
     const emailSalvo = localStorage.getItem("vinnicoffee_email");
     if (emailSalvo) {
@@ -41,9 +41,11 @@ export default function Login() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message);
+        throw new Error(data.message || "E-mail ou senha incorretos.");
       }
+
       localStorage.setItem("token", data.token);
+      toast.success("Login realizado com sucesso!");
 
       if (data.tipoConta === "cliente") {
         navigate("/cliente1");
@@ -52,7 +54,7 @@ export default function Login() {
       }
     } catch (error) {
       console.error("Erro ao conectar:", error);
-      alert("Erro ao conectar com o servidor.");
+      toast.error(error.message || "Erro ao conectar com o servidor.");
     }
   }
 

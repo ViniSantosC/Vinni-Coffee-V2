@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export default function Cadastro() {
   const navigate = useNavigate();
@@ -15,11 +16,10 @@ export default function Cadastro() {
     e.preventDefault();
 
     if (senha !== confirmarSenha) {
-      alert("As senhas não coincidem!");
+      toast.error("As senhas não coincidem!");
       return;
     }
 
-    console.log({ tipoConta, nome, email, senha });
     try {
       const res = await fetch("http://localhost:3001/cadastro", {
         method: "POST",
@@ -37,10 +37,11 @@ export default function Cadastro() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || "Erro");
+        throw new Error(data.message || "Erro ao realizar cadastro.");
       }
 
       localStorage.setItem("token", data.token);
+      toast.success("Conta criada com sucesso!");
 
       if (data.tipoConta === "cliente") {
         navigate("/cliente1");
@@ -49,7 +50,7 @@ export default function Cadastro() {
       }
     } catch (error) {
       console.error(error);
-      console.log(error.message);
+      toast.error(error.message || "Erro ao conectar com o servidor.");
     }
   }
 
@@ -180,8 +181,8 @@ export default function Cadastro() {
 
           <p className="termos">
             Ao criar uma conta, você concorda com nossos{" "}
-            <a href="/termos">Termos de Serviço</a> e{" "}
-            <a href="/termos">Política de Privacidade</a>.
+            <Link to="/termos">Termos de Serviço</Link> e{" "}
+            <Link to="/termos">Política de Privacidade</Link>.
           </p>
 
           <button type="submit" className="buttonp">
@@ -190,7 +191,7 @@ export default function Cadastro() {
         </form>
 
         <p className="t6">
-          Já tem uma conta? <Link to="/">Entrar</Link>
+          Já tem uma conta? <Link to="/login">Entrar</Link>
         </p>
       </div>
     </main>
