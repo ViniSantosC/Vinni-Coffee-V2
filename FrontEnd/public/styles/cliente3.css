@@ -205,14 +205,14 @@ main > .flex3 {
   font-weight: 600;
   font-size: 1.15rem;
   color: #2c1610;
-  margin: 0 0 0.25rem 0;
+  margin: 0 0 0.1rem 0;
 }
 
 .p6 {
   font-family: "Poppins", sans-serif;
   color: #8c7b75;
   font-size: 0.9rem;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.8rem 0;
 }
 
 .p7 {
@@ -376,15 +376,15 @@ main > .flex3 {
   }
 
   .p5 {
-    font-size: 1rem;
+    font-size: 1.2rem;
   }
 
   .p6 {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
   }
 
   .buttonad {
-    padding: 0.55rem 0.8rem;
+    padding: 0.7rem 0.8rem;
     font-size: 0.78rem;
   }
 }
@@ -618,20 +618,21 @@ main > .flex3 {
   }
 
   .p5 {
-    font-size: 0.78rem;
+    font-size: 1rem;
   }
 
   .p6 {
-    font-size: 0.65rem;
+    font-size: 0.8rem;
   }
 
   .p7 {
-    font-size: 0.82rem;
+    font-size: 0.9rem;
   }
 
   .buttonad {
     font-size: 0.62rem;
     padding: 0.5rem;
+    margin: 1.5rem 0 0 0;
   }
 
   .direita {
@@ -639,21 +640,25 @@ main > .flex3 {
   }
 
   .p8 {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
+  }
+
+  .p9 {
+    font-size: 0.8rem;
   }
 
   .p10 {
-    font-size: 0.72rem;
+    font-size: 0.90rem;
   }
 
   .p11,
   .p12 {
-    font-size: 0.65rem;
+    font-size: 0.85rem;
   }
 
   .itens img {
-    width: 44px;
-    height: 44px;
+    width: 50px;
+    height: 50px;
   }
 
   .flex4 h2 {
@@ -694,7 +699,7 @@ main > .flex3 {
   }
 
   .p6 {
-    font-size: 0.58rem;
+    font-size: 0.5rem;
   }
 
   .buttonad {
