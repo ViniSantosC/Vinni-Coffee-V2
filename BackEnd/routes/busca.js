@@ -1,56 +1,47 @@
 import express from "express";
-import db from "../db.js";
+import { supabase } from "../db.js";
 
 const roteador = express.Router();
 
 async function BuscarProdutos(req, res) {
   const { busca, tipo } = req.query;
 
-  try {
-    let sql = `
-      SELECT
-        p.id,
-        p.nome,
-        p.descricao,
-        p.preco,
-        p.imagem,
-        p.tipo,
-        c.nome AS categoria
-      FROM produtos p
-      LEFT JOIN categorias c
-        ON p.categoria_id = c.id
-      WHERE p.disponivel = TRUE
-    `;
+  if (tipo && !["quente", "gelado", "comida"].includes(tipo)) {
+    return res.status(400).json({ message: "Tipo de produto inválido" });
+  }
 
-    const valores = [];
+  try {
+    let consulta = supabase
+      .from("produtos")
+      .select("id, nome, descricao, preco, imagem, tipo, categorias(nome)")
+      .eq("disponivel", true);
 
     if (busca) {
-      sql += ` AND (p.nome LIKE ? OR p.descricao LIKE ?)`;
-
-      valores.push(`%${busca}%`, `%${busca}%`);
+      consulta = consulta.or(`nome.ilike.%${busca}%,descricao.ilike.%${busca}%`);
     }
 
     if (tipo) {
-      if (!["quente", "gelado", "comida"].includes(tipo)) {
-        return res.status(400).json({
-          message: "Tipo de produto inválido",
-        });
-      }
-
-      sql += ` AND p.tipo = ?`;
-      valores.push(tipo);
+      consulta = consulta.eq("tipo", tipo);
     }
 
-    const [produtos] = await db.query(sql, valores);
+    const { data, error } = await consulta;
+
+    if (error) throw error;
+
+    const produtos = (data ?? []).map((produto) => ({
+      id: produto.id,
+      nome: produto.nome,
+      descricao: produto.descricao,
+      preco: produto.preco,
+      imagem: produto.imagem,
+      tipo: produto.tipo,
+      categoria: produto.categorias?.nome ?? null,
+    }));
 
     return res.status(200).json(produtos);
-
   } catch (error) {
-    console.log(error);
-
-    return res.status(500).json({
-      message: "Erro ao buscar produtos",
-    });
+    console.error(error);
+    return res.status(500).json({ message: "Erro ao buscar produtos" });
   }
 }
 
