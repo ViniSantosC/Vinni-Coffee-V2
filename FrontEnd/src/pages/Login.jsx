@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { jwtDecode } from "jwt-decode";
+import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export default function Empresa1() {
   const navigate = useNavigate();
@@ -31,14 +31,34 @@ export default function Empresa1() {
 
         const dados = await resposta.json();
 
-        if (!resposta.ok) {
-          throw new Error(dados.message);
-        }
+    try {
+      const res = await fetch("http://localhost:3001/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          senha,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "E-mail ou senha incorretos.");
+      }
+
+      localStorage.setItem("token", data.token);
+      toast.success("Login realizado com sucesso!");
 
         setDashboard(dados);
       } catch (error) {
         console.error(error);
       }
+    } catch (error) {
+      console.error("Erro ao conectar:", error);
+      toast.error(error.message || "Erro ao conectar com o servidor.");
     }
 
     BuscarDashboard();

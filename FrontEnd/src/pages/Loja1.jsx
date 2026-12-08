@@ -23,7 +23,7 @@ export default function Empresa1() {
       try {
         const token = localStorage.getItem("token");
 
-        const resposta = await fetch("http://localhost:3001/loja/dashboard", {
+        const resposta = await fetch("http://localhost:3001/dashboard", {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -133,7 +133,7 @@ export default function Empresa1() {
             </div>
 
             <div className="grafico-barras">
-              {dadosSemana.map((item) => (
+              {(dashboard?.dadosSemana ?? []).map((item) => (
                 <div className="coluna-dia" key={item.dia}>
                   <div
                     className={item.destaque ? "barra destaque" : "barra"}
@@ -187,7 +187,7 @@ export default function Empresa1() {
                 </tr>
               </thead>
               <tbody>
-                {pedidosRecentes.map((pedido) => (
+                {(dashboard?.pedidosRecentes ?? []).map((pedido) => (
                   <tr key={pedido.id}>
                     <td className="td-id">{pedido.id}</td>
                     <td>{pedido.cliente}</td>
