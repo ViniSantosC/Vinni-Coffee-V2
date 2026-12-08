@@ -123,8 +123,6 @@ export default function Empresa1() {
             <p className="metrica-titulo">Faturamento</p>
             <h2 className="metrica-valor">{dashboard?.faturamento ?? 0}</h2>
           </div>
-
-
         </div>
 
         <div className="grid-meio">
