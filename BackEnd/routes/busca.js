@@ -1,10 +1,11 @@
+
 import express from "express";
 import db from "../db.js";
 
 const roteador = express.Router();
 
 async function BuscarProdutos(req, res) {
-  const { busca, tipo } = req.query;
+  const { busca, categoria } = req.query;
 
   try {
     let sql = `
@@ -14,11 +15,8 @@ async function BuscarProdutos(req, res) {
         p.descricao,
         p.preco,
         p.imagem,
-        p.tipo,
-        c.nome AS categoria
+        p.categoria
       FROM produtos p
-      LEFT JOIN categorias c
-        ON p.categoria_id = c.id
       WHERE p.disponivel = TRUE
     `;
 
@@ -30,15 +28,9 @@ async function BuscarProdutos(req, res) {
       valores.push(`%${busca}%`, `%${busca}%`);
     }
 
-    if (tipo) {
-      if (!["quente", "gelado", "comida"].includes(tipo)) {
-        return res.status(400).json({
-          message: "Tipo de produto inválido",
-        });
-      }
-
-      sql += ` AND p.tipo = ?`;
-      valores.push(tipo);
+    if (categoria) {
+      sql += ` AND p.categoria = ?`;
+      valores.push(categoria);
     }
 
     const [produtos] = await db.query(sql, valores);
@@ -53,6 +45,6 @@ async function BuscarProdutos(req, res) {
   }
 }
 
-roteador.get("/produtos", BuscarProdutos);
+roteador.get("/Bprodutos", BuscarProdutos);
 
 export default roteador;

@@ -7,6 +7,8 @@ import rotaAcesso from './routes/acesso.js'
 import rotaPerfil from './routes/perfil.js'
 import rotaBuscar from './routes/busca.js'
 import rotaBuscarCafeteria from './routes/buscarCaffee.js'
+import BC from './routes/buscarCafeterias.js'
+import rotaProduto from './routes/produtos.js'
 const app = express()
 
 app.use(express.json())
@@ -15,6 +17,8 @@ app.use(rotaAcesso)
 app.use(rotaPerfil)
 app.use(rotaBuscar)
 app.use(rotaBuscarCafeteria)
+app.use(BC)
+app.use("/produtos", rotaProduto);
 
 
 app.listen(3001, () => {

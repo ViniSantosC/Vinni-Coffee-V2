@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import Header from "../components/Header";
 
-const stores =[1, 2, 3];
+const stores = [1, 2, 3];
 
 const containerCascata = {
   hidden: { opacity: 0 },
@@ -27,6 +28,35 @@ const cardLoja = {
 const MotionLink = motion.create(Link);
 
 export default function Cliente2() {
+  const [cafeterias, setCafeterias] = useState([]);
+  const [especialidade, setEspecialidade] = useState("");
+
+  useEffect(() => {
+    async function BuscarCafeterias() {
+      try {
+        const parametros = new URLSearchParams();
+
+        if (especialidade) {
+          parametros.set("especialidade", especialidade);
+        }
+
+        const res = await fetch(
+          `http://localhost:3001/Bcafeterias?${parametros.toString()}`,
+        );
+
+        if (!res.ok) {
+          throw new Error("Erro ao buscar cafeterias");
+        }
+
+        const dados = await res.json();
+        setCafeterias(dados);
+      } catch (error) {
+        console.log(error);
+      }
+    }
+
+    BuscarCafeterias();
+  }, [especialidade]);
   return (
     <>
       <Header />
@@ -50,6 +80,7 @@ export default function Cliente2() {
           transition={{ duration: 0.35, delay: 0.1 }}
         >
           <motion.button
+            onClick={() => setEspecialidade("")}
             type="button"
             className="buttons"
             whileHover={{ scale: 1.04 }}
@@ -58,6 +89,7 @@ export default function Cliente2() {
             Todas
           </motion.button>
           <motion.button
+            onClick={() => setEspecialidade("Café especial")}
             type="button"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
@@ -65,6 +97,7 @@ export default function Cliente2() {
             Café especial
           </motion.button>
           <motion.button
+            onClick={() => setEspecialidade("Brunch")}
             type="button"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
@@ -72,6 +105,7 @@ export default function Cliente2() {
             Brunch
           </motion.button>
           <motion.button
+            onClick={() => setEspecialidade("Doces")}
             type="button"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
@@ -86,24 +120,33 @@ export default function Cliente2() {
           initial="hidden"
           animate="visible"
         >
-          {stores.map((item) => (
+          {cafeterias.map((item) => (
             <MotionLink
               to="/cliente3"
               className="loja"
-              key={item}
+              key={item.id}
               variants={cardLoja}
               whileHover={{ y: -6, transition: { duration: 0.2 } }}
               whileTap={{ scale: 0.98 }}
             >
-              <img src="/img/Rectangle 13.png" alt="" />
+              <img
+                src={item.imagem || "/img/Rectangle 13.png"}
+                alt={item.nome}
+              />
+
               <div className="flex3">
-                <h2 className="p">Casa orfeu</h2>
-                <p className="p1">4.9</p>
+                <h2 className="p">{item.nome}</h2>
               </div>
-              <p className="p2">Cafes especias * Centro</p>
+
+              <p className="p2">
+                {item.bairro} * {item.cidade}
+              </p>
+
               <div className="flex3">
-                <p className="p3">18-25 min</p>
-                <p className="p4">R$4,99</p>
+                <p className="p3">{item.tempo_entrega} min</p>
+                <p className="p4">
+                  R${Number(item.taxa_entrega).toFixed(2).replace(".", ",")}
+                </p>
               </div>
             </MotionLink>
           ))}

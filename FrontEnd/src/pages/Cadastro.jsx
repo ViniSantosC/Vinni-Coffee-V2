@@ -10,6 +10,8 @@ export default function Cadastro() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [cnpj, setCnpj] = useState("");
+  const [nomeCafeteria, setNomeCafeteria] = useState("");
+
   const [confirmarSenha, setConfirmarSenha] = useState("");
 
   async function handleSubmit(e) {
@@ -32,6 +34,7 @@ export default function Cadastro() {
           email,
           senha,
           cnpj: tipoConta === "loja" ? cnpj : null,
+          nomeCafeteria: tipoConta === "loja" ? nomeCafeteria : null,
         }),
       });
       const data = await res.json();
@@ -142,17 +145,30 @@ export default function Cadastro() {
             />
           </div>
           {tipoConta === "loja" && (
-            <div className="campo">
-              <label htmlFor="cnpj">CNPJ</label>
-              <input
-                id="cnpj"
-                type="text"
-                placeholder="Digite o CNPJ da loja"
-                value={cnpj}
-                onChange={(e) => setCnpj(e.target.value)}
-                required
-              />
-            </div>
+            <>
+              <div className="campo">
+                <label htmlFor="cnpj">CNPJ</label>
+                <input
+                  id="cnpj"
+                  type="text"
+                  placeholder="Digite o CNPJ da loja"
+                  value={cnpj}
+                  onChange={(e) => setCnpj(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="campo">
+                <label htmlFor="cafeteria">Nome da cafeteria</label>
+                <input
+                  id="cafeteria"
+                  type="text"
+                  placeholder="Digite o nome da cafeteria"
+                  value={nomeCafeteria}
+                  onChange={(e) => setNomeCafeteria(e.target.value)}
+                  required
+                />
+              </div>
+            </>
           )}
 
           <div className="campo">

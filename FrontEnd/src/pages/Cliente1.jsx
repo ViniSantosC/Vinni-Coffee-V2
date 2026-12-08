@@ -42,7 +42,7 @@ export default function Cliente1() {
   });
   const [produtos, setProdutos] = useState([]);
   const [busca, setBusca] = useState("");
-  const [tipo, setTipo] = useState("");
+  const [categoria, setCategoria] = useState("");
 
   useEffect(() => {
     async function BuscarProdutos() {
@@ -53,12 +53,12 @@ export default function Cliente1() {
           parametros.set("busca", busca);
         }
 
-        if (tipo) {
-          parametros.set("tipo", tipo);
+        if (categoria) {
+          parametros.set("categoria", categoria);
         }
 
         const res = await fetch(
-          `http://localhost:3001/produtos?${parametros.toString()}`,
+          `http://localhost:3001/Bprodutos?${parametros.toString()}`,
         );
 
         if (!res.ok) {
@@ -74,7 +74,7 @@ export default function Cliente1() {
     }
 
     BuscarProdutos();
-  }, [busca, tipo]);
+  }, [busca, categoria]);
   return (
     <>
       <Header />
@@ -104,7 +104,7 @@ export default function Cliente1() {
           <h2 className="sub">ESCOLHA SEU RITUAL</h2>
           <div className="flex2">
             <h1 className="titulo">Explorer por categoria</h1>
-            <a href="#categorias">Ver todas</a>
+            <a onClick={() => {setCategoria("")}}>Ver todas</a>
           </div>
         </motion.div>
 
@@ -116,29 +116,18 @@ export default function Cliente1() {
         >
           <motion.div
             className="categoria"
-            onClick={() => setTipo("quente")}
+            onClick={() => setCategoria("cafés")}
             variants={itemCascata}
             whileHover={{ y: -5, scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
           >
             <img src="/img/xicara-de-cafe (3).png" alt="" />
-            <h2>quente</h2>
+            <h2>Cafe</h2>
           </motion.div>
 
           <motion.div
             className="categoria"
-            onClick={() => setTipo("gelado")}
-            variants={itemCascata}
-            whileHover={{ y: -5, scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            <img src="/img/floco-de-neve.png" alt="" />
-            <h2>gelado</h2>
-          </motion.div>
-
-          <motion.div
-            className="categoria"
-            onClick={() => setTipo("comida")}
+            onClick={() => setCategoria("comidas")}
             variants={itemCascata}
             whileHover={{ y: -5, scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
