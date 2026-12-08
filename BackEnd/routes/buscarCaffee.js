@@ -1,8 +1,14 @@
+import express from 'express'
+import db from '../db.js'
+import autenticar from '../middleware/autenticar.js';
+
+const roteador = express.Router()
+
+
 async function Dashboard(req, res) {
   try {
     const usuarioId = req.usuario.id;
 
-    // Encontrar a cafeteria do usuário
     const [cafeterias] = await db.query(
       "SELECT id, nome FROM cafeterias WHERE usuario_id = ?",
       [usuarioId]
@@ -16,7 +22,6 @@ async function Dashboard(req, res) {
 
     const cafeteriaId = cafeterias[0].id;
 
-    // Buscar métricas do dia
     const [metricas] = await db.query(
       `SELECT
         COUNT(*) AS pedidosHoje,
@@ -29,20 +34,9 @@ async function Dashboard(req, res) {
       [cafeteriaId]
     );
 
-    // Buscar avaliação
-    const [avaliacoes] = await db.query(
-      `SELECT
-        COALESCE(AVG(nota), 0) AS avaliacao,
-        COUNT(*) AS totalAvaliacoes
-      FROM avaliacoes
-      WHERE cafeteria_id = ?`,
-      [cafeteriaId]
-    );
-
     return res.status(200).json({
       nome: cafeterias[0].nome,
-      ...metricas[0],
-      ...avaliacoes[0]
+      ...metricas[0]
     });
 
   } catch (error) {
@@ -53,3 +47,7 @@ async function Dashboard(req, res) {
     });
   }
 }
+
+roteador.get("/dashboard", autenticar, Dashboard)
+
+export default roteador
