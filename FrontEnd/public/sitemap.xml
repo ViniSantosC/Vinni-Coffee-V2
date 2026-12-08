@@ -1,70 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-    <url>
-        <loc>https://vinni-coffee.netlify.app/</loc>
-        <priority>1.0</priority>
-    </url>
-
-    <url>
-        <loc>https://vinni-coffee.netlify.app/termos</loc>
-        <priority>0.5</priority>
-    </url>
-
-    <url>
-        <loc>https://vinni-coffee.netlify.app/cadastro</loc>
-        <priority>0.8</priority>
-    </url>
-
-    <url>
-        <loc>https://vinni-coffee.netlify.app/login</loc>
-        <priority>0.8</priority>
-    </url>
-
-    <url>
-        <loc>https://vinni-coffee.netlify.app/cliente1</loc>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://vinni-coffee.netlify.app/cliente2</loc>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://vinni-coffee.netlify.app/cliente3</loc>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://vinni-coffee.netlify.app/cliente4</loc>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://vinni-coffee.netlify.app/cliente5</loc>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://vinni-coffee.netlify.app/cliente6</loc>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://vinni-coffee.netlify.app/cliente7</loc>
-        <priority>0.7</priority>
-    </url>
-
-    <url>
-        <loc>https://vinni-coffee.netlify.app/loja1</loc>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://vinni-coffee.netlify.app/loja2</loc>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://vinni-coffee.netlify.app/loja3</loc>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://vinni-coffee.netlify.app/loja4</loc>
-        <priority>0.7</priority>
-    </url>
-
+  <url>
+    <loc>https://vinni-coffee.netlify.app/</loc>
+    <priority>1.0</priority>
+  </url>
 </urlset>

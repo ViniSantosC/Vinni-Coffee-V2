@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { jwtDecode } from "jwt-decode";
 import Header from "../components/Header";
 
 const featured = [1, 2, 3];
@@ -27,6 +28,17 @@ const itemCascata = {
 const MotionLink = motion.create(Link);
 
 export default function Cliente1() {
+  const storedToken = localStorage.getItem("token");
+  const token = jwtDecode(storedToken);
+
+  const nome = token.nome;
+  const hoje = new Date();
+
+  const dataFormatada = hoje.toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+  });
   return (
     <>
       <Header />
@@ -37,8 +49,8 @@ export default function Cliente1() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
         >
-          <p>SEXTA-FEIRA, 28 DE NOVEMBRO</p>
-          <h1>Bom dia, Vinicius.</h1>
+          <p>{dataFormatada.toUpperCase()}</p>
+          <h1>Bom dia, {nome}.</h1>
           <input
             type="text"
             id="pesquisa"
