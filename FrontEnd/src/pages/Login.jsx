@@ -2,29 +2,34 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
-export default function Login() {
+export default function Empresa1() {
   const navigate = useNavigate();
+  const [abaAtiva, setAbaAtiva] = useState("visao");
 
-  const [email, setEmail] = useState("");
-  const [senha, setSenha] = useState("");
-  const [lembrar, setLembrar] = useState(false);
+  const hoje = new Date();
+
+  const dataFormatada = hoje.toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+  });
+  const secretToken = localStorage.getItem("token");
+  const token = jwtDecode(secretToken);
+
+  const [dashboard, setDashboard] = useState(null);
 
   useEffect(() => {
-    const emailSalvo = localStorage.getItem("vinnicoffee_email");
-    if (emailSalvo) {
-      setEmail(emailSalvo);
-      setLembrar(true);
-    }
-  }, []);
+    async function BuscarDashboard() {
+      try {
+        const token = localStorage.getItem("token");
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+        const resposta = await fetch("http://localhost:3001/loja/dashboard", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
-    if (lembrar) {
-      localStorage.setItem("vinnicoffee_email", email);
-    } else {
-      localStorage.removeItem("vinnicoffee_email");
-    }
+        const dados = await resposta.json();
 
     try {
       const res = await fetch("http://localhost:3001/login", {
@@ -47,89 +52,179 @@ export default function Login() {
       localStorage.setItem("token", data.token);
       toast.success("Login realizado com sucesso!");
 
-      if (data.tipoConta === "cliente") {
-        navigate("/cliente1");
-      } else if (data.tipoConta === "loja") {
-        navigate("/loja1");
+        setDashboard(dados);
+      } catch (error) {
+        console.error(error);
       }
     } catch (error) {
       console.error("Erro ao conectar:", error);
       toast.error(error.message || "Erro ao conectar com o servidor.");
     }
-  }
+
+    BuscarDashboard();
+  }, []);
+  const dadosSemana = dashboard?.dadosSemana || [];
+  const pedidosRecentes = dashboard?.pedidosRecentes || [];
 
   return (
-    <main>
-      <div className="esquerda">
-        <span className="logo">VinniCoffee</span>
+    <div className="dashboard-layout">
+      <aside className="sidebar">
         <div>
-          <h1 className="titulo">
-            Seu momento.
-            <br />
-            Seu café
+          <h1 className="logo" onClick={() => navigate("/")}>
+            VinniCoffee
           </h1>
-          <p>
-            Uma só plataforma para encontrar sabores, <br />
-            cafeterias e bons momentos perto de você.
+
+          <p className="menu-label">PAINEL DA LOJA</p>
+          <nav className="menu-nav">
+            <button
+              type="button"
+              className={abaAtiva === "visao" ? "menu-item ativo" : "menu-item"}
+              onClick={() => navigate("/loja1")}
+            >
+              <span>Visão geral</span>
+            </button>
+
+            <button
+              type="button"
+              className={
+                abaAtiva === "pedidos" ? "menu-item ativo" : "menu-item"
+              }
+              onClick={() => navigate("/loja2")}
+            >
+              <span>Pedidos</span>
+              <span className="badge-count">3</span>
+            </button>
+
+            <button
+              type="button"
+              className={
+                abaAtiva === "produtos" ? "menu-item ativo" : "menu-item"
+              }
+              onClick={() => navigate("/loja3")}
+            >
+              <span>Produtos</span>
+            </button>
+
+            <button
+              type="button"
+              className={
+                abaAtiva === "config" ? "menu-item ativo" : "menu-item"
+              }
+              onClick={() => navigate("/loja4")}
+            >
+              <span>Configurações</span>
+            </button>
+          </nav>
+        </div>
+
+        <div className="loja-status">
+          <p className="loja-nome">{token.nome}</p>
+          <p className="status-online">
+            <span className="ponto-verde"></span> Loja aberta
           </p>
         </div>
-        <p className="ult">Mais que café, bons momentos.</p>
-      </div>
+      </aside>
 
-      <div className="direita">
-        <span className="t1">BEM-VINDO DE VOLTA</span>
-        <h2 className="t2">Acesse sua conta</h2>
-        <p className="t3">Continue sua jornada com VinniCoffee.</p>
+      <main className="conteudo-principal">
+        <div className="topo-header">
+          <div>
+            <p className="p1">{dataFormatada.toUpperCase()}</p>
+            <h1 className="p2">Bom dia, {token.nome}.</h1>
+          </div>
+        </div>
 
-        <form className="formulario" onSubmit={handleSubmit}>
-          <div className="campo">
-            <label htmlFor="email">E-mail</label>
-            <input
-              id="email"
-              type="email"
-              placeholder="Digite seu e-mail"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+        <div className="grid-metricas">
+          <div className="card-metrica">
+            <p className="metrica-titulo">Pedidos hoje</p>
+            <h2 className="metrica-valor">{dashboard?.pedidosHoje ?? 0}</h2>
           </div>
 
-          <div className="campo">
-            <label htmlFor="senha">Senha</label>
-            <input
-              id="senha"
-              type="password"
-              placeholder="Digite sua senha"
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-              required
-            />
+          <div className="card-metrica">
+            <p className="metrica-titulo">Faturamento</p>
+            <h2 className="metrica-valor">{dashboard?.faturamento ?? 0}</h2>
+          </div>
+        </div>
+
+        <div className="grid-meio">
+          <div className="card-painel">
+            <div className="card-cabecalho">
+              <h3 className="card-titulo">Pedidos na semana</h3>
+              <span className="filtro-texto">Últimos 7 dias</span>
+            </div>
+
+            <div className="grafico-barras">
+              {dadosSemana.map((item) => (
+                <div className="coluna-dia" key={item.dia}>
+                  <div
+                    className={item.destaque ? "barra destaque" : "barra"}
+                    style={{ height: `${item.valor * 1.4}px` }}
+                    title={`${item.dia}: ${item.valor} pedidos`}
+                  ></div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="opcoes-login">
-            <label className="lembrar-container">
-              <input
-                type="checkbox"
-                checked={lembrar}
-                onChange={(e) => setLembrar(e.target.checked)}
-              />
-              <span>Lembrar de mim</span>
-            </label>
+          <div className="card-painel">
+            <div className="card-cabecalho">
+              <h3 className="card-titulo">Agora</h3>
+              <a href="#todos" className="link-acao">
+                Ver todos →
+              </a>
+            </div>
+            <p className="subtexto-agora">2 pedidos aguardando ação</p>
 
-            <Link to="/recuperar-senha" className="esqueci-senha">
-              Esqueceu a senha?
-            </Link>
+            <div className="lista-agora">
+              <div className="item-agora">
+                <strong>#2048</strong>
+                <span>Em preparo</span>
+              </div>
+              <div className="item-agora">
+                <strong>#2047</strong>
+                <span>Novo pedido</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="card-painel">
+          <div className="card-cabecalho">
+            <h3 className="card-titulo">Pedidos recentes</h3>
+            <a href="#relatorio" className="link-acao">
+              Exportar relatório →
+            </a>
           </div>
 
-          <button type="submit" className="buttonp">
-            Entrar
-          </button>
-        </form>
-
-        <p className="t6">
-          Não tem uma Conta? <Link to="/cadastro">Criar conta</Link>
-        </p>
-      </div>
-    </main>
+          <div className="tabela-wrapper">
+            <table className="tabela-pedidos">
+              <thead>
+                <tr>
+                  <th>PEDIDO</th>
+                  <th>CLIENTE</th>
+                  <th>ITENS</th>
+                  <th>TOTAL</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pedidosRecentes.map((pedido) => (
+                  <tr key={pedido.id}>
+                    <td className="td-id">{pedido.id}</td>
+                    <td>{pedido.cliente}</td>
+                    <td className="td-itens">{pedido.itens}</td>
+                    <td className="td-total">{pedido.total}</td>
+                    <td>
+                      <span className={`badge-status ${pedido.tipo}`}>
+                        {pedido.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
   );
 }

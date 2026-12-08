@@ -1,16 +1,16 @@
-import mysql from 'mysql2/promise'
+import mysql from "mysql2/promise";
 
 const db = mysql.createPool({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD,
-    port: process.env.DB_PORT,
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASSWORD,
+  port: process.env.DB_PORT,
 
-    waitForConnections: true,
-    connectionLimit: 10,
+  waitForConnections: true,
+  connectionLimit: 10,
 
-    allowPublicKeyRetrieval: true
-})
+  allowPublicKeyRetrieval: true,
+});
 
-export default db
+export default db;

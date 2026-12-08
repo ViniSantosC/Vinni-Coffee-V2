@@ -44,7 +44,6 @@ async function BuscarProdutos(req, res) {
     const [produtos] = await db.query(sql, valores);
 
     return res.status(200).json(produtos);
-
   } catch (error) {
     console.log(error);
 

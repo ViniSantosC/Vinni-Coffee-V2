@@ -57,15 +57,15 @@ export default function Cliente1() {
           parametros.set("tipo", tipo);
         }
 
-        const resposta = await fetch(
+        const res = await fetch(
           `http://localhost:3001/produtos?${parametros.toString()}`,
         );
 
-        if (!resposta.ok) {
+        if (!res.ok) {
           throw new Error("Erro ao buscar produtos");
         }
 
-        const dados = await resposta.json();
+        const dados = await res.json();
 
         setProdutos(dados);
       } catch (error) {

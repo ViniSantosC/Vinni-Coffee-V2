@@ -1,140 +1,140 @@
-  import express from "express";
-  import bcrypt from "bcrypt";
-  import jwt from "jsonwebtoken";
-  import db from "../db.js";
+import express from "express";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import db from "../db.js";
 
-  const roteador = express.Router();
+const roteador = express.Router();
 
-  async function Login(req, res) {
-    const { email, senha } = req.body;
+async function Login(req, res) {
+  const { email, senha } = req.body;
 
-    if (!email || !senha) {
-      return res.status(400).json({
-        message: "Preencha todos os campos",
-      });
-    }
-
-    try {
-      const [buscar] = await db.query("SELECT * FROM usuarios WHERE email = ?", [
-        email,
-      ]);
-
-      if (buscar.length === 0) {
-        return res.status(401).json({
-          message: "Email ou senha inválidos",
-        });
-      }
-
-      const usuario = buscar[0];
-
-      const senhaIgual = await bcrypt.compare(senha, usuario.senha);
-
-      if (!senhaIgual) {
-        return res.status(401).json({
-          message: "Email ou senha inválidos",
-        });
-      }
-
-      const token = jwt.sign(
-        {
-          id: usuario.id,
-          nome: usuario.nome,
-          email: usuario.email,
-          tipoConta: usuario.tipoConta,
-          telefone: usuario.telefone,
-          cpf: usuario.cpf
-        },
-        process.env.JWT_SECRET,
-        {
-          expiresIn: "1h",
-        },
-      );
-
-      return res.status(200).json({
-        message: "Login realizado com sucesso",
-        token,
-        tipoConta: usuario.tipoConta,
-      });
-    } catch (error) {
-      console.log(error);
-
-      return res.status(500).json({
-        message: "Erro interno",
-      });
-    }
+  if (!email || !senha) {
+    return res.status(400).json({
+      message: "Preencha todos os campos",
+    });
   }
-  async function Cadastro(req, res) {
-    const { tipoConta, nome, senha, email, cnpj } = req.body;
 
-    if (!tipoConta || !nome || !senha || !email) {
-      return res.status(400).json({
-        message: "Faltam informações",
+  try {
+    const [buscar] = await db.query("SELECT * FROM usuarios WHERE email = ?", [
+      email,
+    ]);
+
+    if (buscar.length === 0) {
+      return res.status(401).json({
+        message: "Email ou senha inválidos",
       });
     }
 
-    if (!["cliente", "loja"].includes(tipoConta)) {
-      return res.status(400).json({
-        message: "Tipo de conta inválido",
+    const usuario = buscar[0];
+
+    const senhaIgual = await bcrypt.compare(senha, usuario.senha);
+
+    if (!senhaIgual) {
+      return res.status(401).json({
+        message: "Email ou senha inválidos",
       });
     }
 
-    if (tipoConta === "loja" && !cnpj) {
-      return res.status(400).json({
-        message: "CNPJ obrigatório para lojas",
-      });
-    }
+    const token = jwt.sign(
+      {
+        id: usuario.id,
+        nome: usuario.nome,
+        email: usuario.email,
+        tipoConta: usuario.tipoConta,
+        telefone: usuario.telefone,
+        cpf: usuario.cpf,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "1h",
+      },
+    );
 
-    try {
-      const senhaCriptografada = await bcrypt.hash(senha, 10);
+    return res.status(200).json({
+      message: "Login realizado com sucesso",
+      token,
+      tipoConta: usuario.tipoConta,
+    });
+  } catch (error) {
+    console.log(error);
 
-      const [criar] = await db.query(
-        `INSERT INTO usuarios
+    return res.status(500).json({
+      message: "Erro interno",
+    });
+  }
+}
+async function Cadastro(req, res) {
+  const { tipoConta, nome, senha, email, cnpj } = req.body;
+
+  if (!tipoConta || !nome || !senha || !email) {
+    return res.status(400).json({
+      message: "Faltam informações",
+    });
+  }
+
+  if (!["cliente", "loja"].includes(tipoConta)) {
+    return res.status(400).json({
+      message: "Tipo de conta inválido",
+    });
+  }
+
+  if (tipoConta === "loja" && !cnpj) {
+    return res.status(400).json({
+      message: "CNPJ obrigatório para lojas",
+    });
+  }
+
+  try {
+    const senhaCriptografada = await bcrypt.hash(senha, 10);
+
+    const [criar] = await db.query(
+      `INSERT INTO usuarios
       (nome, senha, email, tipoConta, cnpj)
       VALUES (?, ?, ?, ?, ?)`,
-        [
-          nome,
-          senhaCriptografada,
-          email,
-          tipoConta,
-          tipoConta === "loja" ? cnpj : null,
-        ],
-      );
-
-      const token = jwt.sign(
-        {
-          id: criar.insertId,
-          nome,
-          email,
-          tipoConta,
-          telefone:null,
-          cpf:null
-        },
-        process.env.JWT_SECRET,
-        {
-          expiresIn: "1h",
-        },
-      );
-
-      return res.status(201).json({
-        message: "Usuário criado com sucesso",
-        token,
+      [
+        nome,
+        senhaCriptografada,
+        email,
         tipoConta,
-      });
-    } catch (error) {
-      if (error.code === "ER_DUP_ENTRY") {
-        return res.status(409).json({
-          message: "Usuário ou CNPJ já cadastrado",
-        });
-      }
+        tipoConta === "loja" ? cnpj : null,
+      ],
+    );
 
-      console.log(error);
+    const token = jwt.sign(
+      {
+        id: criar.insertId,
+        nome,
+        email,
+        tipoConta,
+        telefone: null,
+        cpf: null,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "1h",
+      },
+    );
 
-      return res.status(500).json({
-        message: "Erro interno",
+    return res.status(201).json({
+      message: "Usuário criado com sucesso",
+      token,
+      tipoConta,
+    });
+  } catch (error) {
+    if (error.code === "ER_DUP_ENTRY") {
+      return res.status(409).json({
+        message: "Usuário ou CNPJ já cadastrado",
       });
     }
-  }
-  roteador.post("/cadastro", Cadastro);
-  roteador.post("/login", Login);
 
-  export default roteador;
+    console.log(error);
+
+    return res.status(500).json({
+      message: "Erro interno",
+    });
+  }
+}
+roteador.post("/cadastro", Cadastro);
+roteador.post("/login", Login);
+
+export default roteador;
