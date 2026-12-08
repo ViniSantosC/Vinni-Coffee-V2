@@ -646,7 +646,7 @@ header > .flex:last-child h1 {
 
 @media (max-width: 360px) {
   header > .flex:first-child a {
-    font-size: 0.7rem;
+    font-size: 0.701rem;
   }
 
   .logo {
