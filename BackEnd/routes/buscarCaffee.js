@@ -1,9 +1,8 @@
-import express from 'express'
-import db from '../db.js'
-import autenticar from '../middleware/autenticar.js';
+import express from "express";
+import db from "../db.js";
+import autenticar from "../middleware/autenticar.js";
 
-const roteador = express.Router()
-
+const roteador = express.Router();
 
 async function Dashboard(req, res) {
   try {
@@ -11,12 +10,12 @@ async function Dashboard(req, res) {
 
     const [cafeterias] = await db.query(
       "SELECT id, nome FROM cafeterias WHERE usuario_id = ?",
-      [usuarioId]
+      [usuarioId],
     );
 
     if (cafeterias.length === 0) {
       return res.status(404).json({
-        message: "Cafeteria não encontrada"
+        message: "Cafeteria não encontrada",
       });
     }
 
@@ -31,23 +30,22 @@ async function Dashboard(req, res) {
       WHERE cafeteria_id = ?
       AND DATE(criado_em) = CURDATE()
       AND status != 'cancelado'`,
-      [cafeteriaId]
+      [cafeteriaId],
     );
 
     return res.status(200).json({
       nome: cafeterias[0].nome,
-      ...metricas[0]
+      ...metricas[0],
     });
-
   } catch (error) {
     console.error(error);
 
     return res.status(500).json({
-      message: "Erro ao carregar dashboard"
+      message: "Erro ao carregar dashboard",
     });
   }
 }
 
-roteador.get("/dashboard", autenticar, Dashboard)
+roteador.get("/dashboard", autenticar, Dashboard);
 
-export default roteador
+export default roteador;

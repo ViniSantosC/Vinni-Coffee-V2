@@ -99,7 +99,6 @@ export default function Empresa1() {
             <p className="p1">OPERAÇÃO EM TEMPO-REAL</p>
             <h1 className="p2">Pedidos recebidos</h1>
           </div>
-
         </div>
 
         <div className="buttoes">

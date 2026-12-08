@@ -1,29 +1,16 @@
-import { createClient } from "@supabase/supabase-js";
+import mysql from "mysql2/promise";
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
-const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const db = mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASSWORD,
+  port: process.env.DB_PORT,
 
-if (!supabaseUrl || !supabaseAnonKey || !supabaseServiceRoleKey) {
-  throw new Error(
-    "Configure SUPABASE_URL, SUPABASE_ANON_KEY e SUPABASE_SERVICE_ROLE_KEY no arquivo .env do backend.",
-  );
-}
+  waitForConnections: true,
+  connectionLimit: 10,
 
-// Cliente público: usado para login com e-mail e senha.
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+  allowPublicKeyRetrieval: true,
+});
 
-// Cliente administrativo: usado somente no backend para criar usuários e atualizar perfis.
-// Nunca exponha esta chave no frontend.
-export const supabaseAdmin = createClient(
-  supabaseUrl,
-  supabaseServiceRoleKey,
-  {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
-    },
-  },
-);
-
-export default supabase;
+export default db;
