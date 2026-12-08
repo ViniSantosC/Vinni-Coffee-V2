@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 
-
 export default function Empresa1() {
   const navigate = useNavigate();
   const [abaAtiva, setAbaAtiva] = useState("visao");
@@ -44,6 +43,8 @@ export default function Empresa1() {
 
     BuscarDashboard();
   }, []);
+  const dadosSemana = dashboard?.dadosSemana || [];
+  const pedidosRecentes = dashboard?.pedidosRecentes || [];
 
   return (
     <div className="dashboard-layout">
@@ -116,28 +117,14 @@ export default function Empresa1() {
           <div className="card-metrica">
             <p className="metrica-titulo">Pedidos hoje</p>
             <h2 className="metrica-valor">{dashboard?.pedidosHoje ?? 0}</h2>
-            <p className="metrica-variacao positivo">↑ 12% vs ontem</p>
           </div>
 
           <div className="card-metrica">
             <p className="metrica-titulo">Faturamento</p>
-            <h2 className="metrica-valor">R$ 1.284</h2>
-            <p className="metrica-variacao positivo">↑ 14% vs ontem</p>
+            <h2 className="metrica-valor">{dashboard?.faturamento ?? 0}</h2>
           </div>
 
-          <div className="card-metrica">
-            <p className="metrica-titulo">Ticket médio</p>
-            <h2 className="metrica-valor">R$ 26,75</h2>
-            <p className="metrica-variacao positivo">↑ 3% vs ontem</p>
-          </div>
 
-          <div className="card-metrica">
-            <p className="metrica-titulo">Avaliação</p>
-            <h2 className="metrica-valor">
-              4,9 <span className="estrela">★</span>
-            </h2>
-            <p className="metrica-variacao neutro">328 avaliações</p>
-          </div>
         </div>
 
         <div className="grid-meio">
