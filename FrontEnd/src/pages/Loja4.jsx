@@ -115,26 +115,6 @@ export default function Configuracoes() {
                   defaultValue="Café especial para qualquer ocasião."
                 />
               </div>
-
-              <div className="config-campo">
-                <label className="config-label">Categorias</label>
-                <div className="tags-container">
-                  <span className="tag-item">
-                    Cafés especiais <button type="button">×</button>
-                  </span>
-                  <span className="tag-item">
-                    Brunch <button type="button">×</button>
-                  </span>
-                  <span className="tag-item">
-                    Doces <button type="button">×</button>
-                  </span>
-                  <input
-                    type="text"
-                    className="tag-input"
-                    placeholder="Adicionar categoria..."
-                  />
-                </div>
-              </div>
             </div>
 
             <div className="config-card">
