@@ -99,9 +99,6 @@ export default function Empresa1() {
             <p className="p1">SEXTA-FEIRA, 28 NOV</p>
             <h1 className="p2">Bom dia, Casa Orfeu.</h1>
           </div>
-          <button type="button" className="buttonp btn-novo">
-            + Adicionar produto
-          </button>
         </div>
 
         <div className="grid-metricas">

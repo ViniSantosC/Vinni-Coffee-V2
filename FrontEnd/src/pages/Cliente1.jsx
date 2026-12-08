@@ -1,6 +1,7 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { jwtDecode } from "jwt-decode";
+import { useState, useEffect } from "react";
 import Header from "../components/Header";
 
 const featured = [1, 2, 3];
@@ -39,6 +40,41 @@ export default function Cliente1() {
     day: "2-digit",
     month: "long",
   });
+  const [produtos, setProdutos] = useState([]);
+  const [busca, setBusca] = useState("");
+  const [tipo, setTipo] = useState("");
+
+  useEffect(() => {
+    async function BuscarProdutos() {
+      try {
+        const parametros = new URLSearchParams();
+
+        if (busca.trim()) {
+          parametros.set("busca", busca);
+        }
+
+        if (tipo) {
+          parametros.set("tipo", tipo);
+        }
+
+        const resposta = await fetch(
+          `http://localhost:3001/produtos?${parametros.toString()}`,
+        );
+
+        if (!resposta.ok) {
+          throw new Error("Erro ao buscar produtos");
+        }
+
+        const dados = await resposta.json();
+
+        setProdutos(dados);
+      } catch (error) {
+        console.log(error);
+      }
+    }
+
+    BuscarProdutos();
+  }, [busca, tipo]);
   return (
     <>
       <Header />
@@ -54,7 +90,9 @@ export default function Cliente1() {
           <input
             type="text"
             id="pesquisa"
-            placeholder="Buscar cafeterias,cafés ou sabores..."
+            placeholder="Buscar cafés ou sabores..."
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
           />
         </motion.div>
 
@@ -78,6 +116,7 @@ export default function Cliente1() {
         >
           <motion.div
             className="categoria"
+            onClick={() => setTipo("quente")}
             variants={itemCascata}
             whileHover={{ y: -5, scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
@@ -88,6 +127,7 @@ export default function Cliente1() {
 
           <motion.div
             className="categoria"
+            onClick={() => setTipo("gelado")}
             variants={itemCascata}
             whileHover={{ y: -5, scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
@@ -98,6 +138,7 @@ export default function Cliente1() {
 
           <motion.div
             className="categoria"
+            onClick={() => setTipo("comida")}
             variants={itemCascata}
             whileHover={{ y: -5, scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
@@ -125,25 +166,23 @@ export default function Cliente1() {
           initial="hidden"
           animate="visible"
         >
-          {featured.map((item) => (
-            <MotionLink
+          {produtos.map((produto) => (
+            <motion.div
               className="destaque"
-              to="/cliente3"
-              key={item}
+              key={produto.id}
               variants={itemCascata}
-              whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              whileTap={{ scale: 0.98 }}
+              whileHover={{ y: -6 }}
             >
-              <img src="/img/Rectangle 9.png" alt="" />
+              <img src={produto.imagem} alt={produto.nome} />
+
               <div>
-                <p className="p1">aberta</p>
-                <h2 className="p2">Casa Orfeu</h2>
-                <p className="p3">
-                  <span>4.5</span> 18-25 min
-                </p>
-                <p className="p4">cafe especial * R$4,99</p>
+                <h2 className="p2">{produto.nome}</h2>
+
+                <p className="p3">{produto.categoria}</p>
+
+                <p className="p4">R$ {Number(produto.preco).toFixed(2)}</p>
               </div>
-            </MotionLink>
+            </motion.div>
           ))}
         </motion.div>
       </main>

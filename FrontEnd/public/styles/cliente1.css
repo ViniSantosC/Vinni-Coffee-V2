@@ -165,7 +165,7 @@ main {
     justify-content: center;
     align-items: center;
     gap: 0.75rem;
-    min-width: 130px; 
+    min-width: 575px; 
     padding: 1.5rem 2rem;
     border-radius: 1.25rem;
     background-color: #ffffff;
@@ -613,7 +613,10 @@ header > .flex:last-child h1 {
   }
 
   .destaque {
-    align-items: flex-start;
+    align-items: center;
+    .p2 {
+      font-size: 1.35rem;
+    }
   }
 
   .destaque img {
@@ -627,12 +630,12 @@ header > .flex:last-child h1 {
   }
 
   .p2 {
-    font-size: 0.9rem;
+    font-size: 0.55rem;
   }
 
   .p3,
   .p4 {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
   }
 }
 
