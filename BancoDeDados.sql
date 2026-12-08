@@ -5,7 +5,7 @@ COLLATE utf8mb4_unicode_ci;
 USE vinnicoffee;
 
 -- Usuários: clientes e proprietários de lojas
-CREATE TABLE usuarios (
+CREATE TABLE IF NOT EXISTS usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
@@ -19,7 +19,7 @@ CREATE TABLE usuarios (
         ON UPDATE CURRENT_TIMESTAMP
 );
 
-CREATE TABLE cafeterias (
+CREATE TABLE IF NOT EXISTS cafeterias (
     id INT AUTO_INCREMENT PRIMARY KEY,
     usuario_id INT NOT NULL UNIQUE,
     nome VARCHAR(150) NOT NULL,
@@ -43,12 +43,12 @@ CREATE TABLE cafeterias (
         REFERENCES usuarios(id)
 );
 
-CREATE TABLE categorias (
+CREATE TABLE IF NOT EXISTS categorias (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(80) NOT NULL UNIQUE
 );
 
-CREATE TABLE produtos (
+CREATE TABLE IF NOT EXISTS produtos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     loja_id INT NOT NULL,
     categoria_id INT,
@@ -80,7 +80,7 @@ INSERT INTO categorias (nome) VALUES
 ('Doces'),
 ('Acompanhamentos');
 
-CREATE TABLE enderecos (
+CREATE TABLE IF NOT EXISTS enderecos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     cliente_id INT NOT NULL,
     apelido VARCHAR(50),
@@ -98,7 +98,7 @@ CREATE TABLE enderecos (
         REFERENCES usuarios(id)
 );
 
-CREATE TABLE cafeterias_favoritas (
+CREATE TABLE IF NOT EXISTS cafeterias_favoritas (
     id INT AUTO_INCREMENT PRIMARY KEY,
     cliente_id INT NOT NULL,
     cafeteria_id INT NOT NULL,
@@ -113,7 +113,7 @@ CREATE TABLE cafeterias_favoritas (
     UNIQUE (cliente_id, cafeteria_id)
 );
 
-CREATE TABLE carrinhos (
+CREATE TABLE IF NOT EXISTS carrinhos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     cliente_id INT NOT NULL,
     cafeteria_id INT NOT NULL,
@@ -130,7 +130,7 @@ CREATE TABLE carrinhos (
     UNIQUE (cliente_id)
 );
 
-CREATE TABLE itens_carrinho (
+CREATE TABLE IF NOT EXISTS itens_carrinho (
     id INT AUTO_INCREMENT PRIMARY KEY,
     carrinho_id INT NOT NULL,
     produto_id INT NOT NULL,
@@ -149,7 +149,7 @@ CREATE TABLE itens_carrinho (
     CHECK (quantidade > 0)
 );
 
-CREATE TABLE cartoes (
+CREATE TABLE IF NOT EXISTS cartoes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     cliente_id INT NOT NULL,
     titular VARCHAR(100) NOT NULL,
@@ -167,7 +167,7 @@ CREATE TABLE cartoes (
     CHECK (validade_mes BETWEEN 1 AND 12)
 );
 
-CREATE TABLE pedidos (
+CREATE TABLE IF NOT EXISTS pedidos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     cliente_id INT NOT NULL,
     cafeteria_id INT NOT NULL,
@@ -214,7 +214,7 @@ CREATE TABLE pedidos (
     CHECK (valor_total >= 0)
 );
 
-CREATE TABLE itens_pedido (
+CREATE TABLE IF NOT EXISTS itens_pedido (
     id INT AUTO_INCREMENT PRIMARY KEY,
     pedido_id INT NOT NULL,
     produto_id INT,
@@ -235,7 +235,7 @@ CREATE TABLE itens_pedido (
     CHECK (preco_unitario >= 0)
 );
 
-CREATE TABLE pagamentos (
+CREATE TABLE IF NOT EXISTS pagamentos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     pedido_id INT NOT NULL,
     cartao_id INT,
@@ -270,7 +270,7 @@ CREATE TABLE pagamentos (
     CHECK (valor >= 0)
 );
 
-CREATE TABLE historico_pedidos (
+CREATE TABLE IF NOT EXISTS historico_pedidos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     pedido_id INT NOT NULL,
     status ENUM(
@@ -320,9 +320,3 @@ ON vinnicoffee.*
 TO 'vinni_app'@'localhost';
 
 FLUSH PRIVILEGES;
-
-
-
-talvez
-ALTER TABLE produtos
-RENAME COLUMN loja_id TO cafeteria_id;

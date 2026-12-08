@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Route, Routes, useLocation, Outlet } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { Toaster } from "react-hot-toast";
 import Home from "./pages/Home";
 import Termos from "./pages/Termos";
 import Cadastro from "./pages/Cadastro";
@@ -102,6 +103,38 @@ function AnimatedLayout() {
   );
 }
 
+function IconeXicara({ cor }) {
+  return (
+    <div
+      style={{
+        width: "34px",
+        height: "34px",
+        borderRadius: "10px",
+        background: "rgba(229, 169, 59, 0.16)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexShrink: 0,
+      }}
+    >
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke={cor}
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path className="vc-vapor" d="M8 3v2M12 2v3M16 3v2" />
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+      </svg>
+    </div>
+  );
+}
+
 export default function App() {
   const location = useLocation();
 
@@ -114,91 +147,179 @@ export default function App() {
   }, [location.pathname]);
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route element={<AnimatedLayout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/termos" element={<Termos />} />
-          <Route path="/cadastro" element={<Cadastro />} />
-          <Route path="/login" element={<Login />} />
-          <Route
-            path="/cliente1"
-            element={
-              <RotaPrivada>
-                <Cliente1 />
-              </RotaPrivada>
-            }
-          />
-          <Route path="/cliente2" element={
-              <RotaPrivada>
-                <Cliente2 />
-              </RotaPrivada>
-            }
-          />
-          <Route path="/cliente3" element={
-              <RotaPrivada>
-                <Cliente3 />
-              </RotaPrivada>
-            }
-          />
-          <Route path="/cliente4" element={
-              <RotaPrivada>
-                <Cliente4 />
-              </RotaPrivada>
-            }
-          />
-          <Route path="/cliente5" element={
-              <RotaPrivada>
-                <Cliente5 />
-              </RotaPrivada>
-            }
-          />
-          <Route path="/cliente6" element={
-              <RotaPrivada>
-                <Cliente6 />
-              </RotaPrivada>
-            }
-          />
-          <Route path="/cliente7" element={
-              <RotaPrivada>
-                <Cliente7 />
-              </RotaPrivada>
-            }
-          />
-          <Route
-            path="/loja1"
-            element={
-              <RotaPrivada tipoPermitido="loja">
-                <Loja1 />
-              </RotaPrivada>
-            }
-          />
-          <Route
-            path="/loja2"
-            element={
-              <RotaPrivada tipoPermitido="loja">
-                <Loja2 />
-              </RotaPrivada>
-            }
-          />
-          <Route
-            path="/loja3"
-            element={
-              <RotaPrivada tipoPermitido="loja">
-                <Loja3 />
-              </RotaPrivada>
-            }
-          />
-          <Route
-            path="/loja4"
-            element={
-              <RotaPrivada tipoPermitido="loja">
-                <Loja4 />
-              </RotaPrivada>
-            }
-          />
-        </Route>
-      </Routes>
-    </AnimatePresence>
+    <>
+      <style>{`
+        @keyframes vcToastSlide {
+          0% {
+            opacity: 0;
+            transform: translateY(-18px) scale(0.94);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        @keyframes vcVaporSubindo {
+          0%, 100% {
+            opacity: 0.35;
+            transform: translateY(0);
+          }
+          50% {
+            opacity: 1;
+            transform: translateY(-2px);
+          }
+        }
+        div[role="status"] {
+          animation: vcToastSlide 0.35s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+        }
+        .vc-vapor {
+          animation: vcVaporSubindo 2s ease-in-out infinite;
+        }
+      `}</style>
+
+      <Toaster
+        position="top-right"
+        gutter={12}
+        containerStyle={{
+          zIndex: 99999,
+          top: 24,
+          right: 24,
+        }}
+        toastOptions={{
+          duration: 3500,
+          style: {
+            fontFamily: "'Poppins', sans-serif",
+            background: "linear-gradient(135deg, #2C1B12 0%, #1A0F0A 100%)",
+            color: "#FAF6F0",
+            border: "1px solid rgba(229, 169, 59, 0.45)",
+            borderLeft: "4px solid #E5A93B",
+            borderRadius: "14px",
+            padding: "12px 16px",
+            fontSize: "13.5px",
+            fontWeight: "500",
+            boxShadow: "0 14px 30px -6px rgba(18, 10, 6, 0.55)",
+            maxWidth: "380px",
+            gap: "12px",
+          },
+          success: {
+            icon: <IconeXicara cor="#E5A93B" />,
+            style: {
+              background: "linear-gradient(135deg, #2C1B12 0%, #1A0F0A 100%)",
+              color: "#FAF6F0",
+              border: "1px solid rgba(229, 169, 59, 0.45)",
+              borderLeft: "4px solid #E5A93B",
+            },
+          },
+          error: {
+            icon: <IconeXicara cor="#E87A5D" />,
+            style: {
+              background: "linear-gradient(135deg, #331410 0%, #1F0B09 100%)",
+              color: "#FDECE8",
+              border: "1px solid rgba(232, 122, 93, 0.45)",
+              borderLeft: "4px solid #D9534F",
+            },
+          },
+        }}
+      />
+
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route element={<AnimatedLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/termos" element={<Termos />} />
+            <Route path="/cadastro" element={<Cadastro />} />
+            <Route path="/login" element={<Login />} />
+            <Route
+              path="/cliente1"
+              element={
+                <RotaPrivada>
+                  <Cliente1 />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/cliente2"
+              element={
+                <RotaPrivada>
+                  <Cliente2 />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/cliente3"
+              element={
+                <RotaPrivada>
+                  <Cliente3 />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/cliente4"
+              element={
+                <RotaPrivada>
+                  <Cliente4 />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/cliente5"
+              element={
+                <RotaPrivada>
+                  <Cliente5 />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/cliente6"
+              element={
+                <RotaPrivada>
+                  <Cliente6 />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/cliente7"
+              element={
+                <RotaPrivada>
+                  <Cliente7 />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/loja1"
+              element={
+                <RotaPrivada tipoPermitido="loja">
+                  <Loja1 />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/loja2"
+              element={
+                <RotaPrivada tipoPermitido="loja">
+                  <Loja2 />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/loja3"
+              element={
+                <RotaPrivada tipoPermitido="loja">
+                  <Loja3 />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/loja4"
+              element={
+                <RotaPrivada tipoPermitido="loja">
+                  <Loja4 />
+                </RotaPrivada>
+              }
+            />
+          </Route>
+        </Routes>
+      </AnimatePresence>
+    </>
   );
 }

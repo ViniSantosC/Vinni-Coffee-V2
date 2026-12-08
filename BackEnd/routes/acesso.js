@@ -41,7 +41,6 @@ async function Login(req, res) {
         nome: usuario.nome,
         email: usuario.email,
         tipoConta: usuario.tipoConta,
-        telefone: usuario.telefone,
         cpf: usuario.cpf
       },
       process.env.JWT_SECRET,
@@ -106,7 +105,6 @@ async function Cadastro(req, res) {
         nome,
         email,
         tipoConta,
-        telefone,
         cpf
       },
       process.env.JWT_SECRET,
