@@ -63,8 +63,9 @@ async function Login(req, res) {
     });
   }
 }
+
 async function Cadastro(req, res) {
-  const { tipoConta, nome, senha, email, cnpj } = req.body;
+  const { tipoConta, nome, senha, email, cnpj, nomeCafeteria } = req.body;
 
   if (!tipoConta || !nome || !senha || !email) {
     return res.status(400).json({
@@ -78,62 +79,97 @@ async function Cadastro(req, res) {
     });
   }
 
-  if (tipoConta === "loja" && !cnpj) {
+  if (tipoConta === "loja" && (!cnpj || !nomeCafeteria)) {
     return res.status(400).json({
-      message: "CNPJ obrigatório para lojas",
+      message: "CNPJ e nome da cafeteria são obrigatórios",
     });
   }
 
-  try {
-    const senhaCriptografada = await bcrypt.hash(senha, 10);
 
-    const [criar] = await db.query(
-      `INSERT INTO usuarios
-      (nome, senha, email, tipoConta, cnpj)
-      VALUES (?, ?, ?, ?, ?)`,
-      [
-        nome,
-        senhaCriptografada,
-        email,
-        tipoConta,
-        tipoConta === "loja" ? cnpj : null,
-      ],
-    );
+let conexao;
 
-    const token = jwt.sign(
-      {
-        id: criar.insertId,
-        nome,
-        email,
-        tipoConta,
-        telefone: null,
-        cpf: null,
-      },
-      process.env.JWT_SECRET,
-      {
-        expiresIn: "1h",
-      },
-    );
+try {
+  const senhaCriptografada = await bcrypt.hash(senha, 10);
 
-    return res.status(201).json({
-      message: "Usuário criado com sucesso",
-      token,
+  conexao = await db.getConnection();
+
+  await conexao.beginTransaction();
+
+  const [criar] = await conexao.query(
+    `INSERT INTO usuarios
+    (nome, senha, email, tipoConta, cnpj)
+    VALUES (?, ?, ?, ?, ?)`,
+    [
+      nome,
+      senhaCriptografada,
+      email,
       tipoConta,
-    });
-  } catch (error) {
-    if (error.code === "ER_DUP_ENTRY") {
-      return res.status(409).json({
-        message: "Usuário ou CNPJ já cadastrado",
-      });
-    }
+      tipoConta === "loja" ? cnpj : null,
+    ],
+  );
 
-    console.log(error);
+  const usuarioId = criar.insertId;
 
-    return res.status(500).json({
-      message: "Erro interno",
+  if (tipoConta === "loja") {
+    await conexao.query(
+      `INSERT INTO cafeterias
+      (usuario_id, nome)
+      VALUES (?, ?)`,
+      [usuarioId, nomeCafeteria],
+    );
+  }
+
+  await conexao.commit();
+
+  const token = jwt.sign(
+    {
+      id: usuarioId,
+      nome,
+      email,
+      tipoConta,
+      telefone: null,
+      cpf: null,
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: "1h",
+    },
+  );
+
+  return res.status(201).json({
+    message: "Usuário criado com sucesso",
+    token,
+    tipoConta,
+  });
+
+} catch (error) {
+
+  if (conexao) {
+    await conexao.rollback();
+  }
+
+  if (error.code === "ER_DUP_ENTRY") {
+    return res.status(409).json({
+      message: "Usuário ou CNPJ já cadastrado",
     });
   }
+
+  console.log(error);
+
+  return res.status(500).json({
+    message: "Erro interno",
+  });
+
+} finally {
+
+  if (conexao) {
+    conexao.release();
+  }
+
 }
+
+}
+
 roteador.post("/cadastro", Cadastro);
 roteador.post("/login", Login);
 

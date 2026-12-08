@@ -40,7 +40,7 @@ export default function Empresa1() {
   const navigate = useNavigate();
   const [abaAtiva, setAbaAtiva] = useState("produtos");
   const [dashboard, setDashboard] = useState(null);
-  const [listaProdutos, setListaProdutos] = useState(produtosIniciais);
+  const [listaProdutos, setListaProdutos] = useState([]);
   const [busca, setBusca] = useState("");
   const [categoriaSelecionada, setCategoriaSelecionada] = useState("todas");
   const [modalAberto, setModalAberto] = useState(false);
@@ -65,48 +65,58 @@ export default function Empresa1() {
     setProdutoEditandoId(produto.id);
     setNomeForm(produto.nome);
     setCategoriaForm(produto.categoria);
-    setPrecoForm(produto.preco.replace("R$ ", ""));
+    setPrecoForm(Number(produto.preco).toFixed(2).replace(".", ","));
     setStatusForm(produto.status);
     setImagemForm(produto.imagem);
     setMenuAbertoId(null);
     setModalAberto(true);
   }
 
-  function handleSalvarProduto(e) {
+  async function handleSalvarProduto(e) {
     e.preventDefault();
 
-    const precoFormatado = precoForm.includes("R$")
-      ? precoForm
-      : `R$ ${precoForm}`;
+    try {
+      const token = localStorage.getItem("token");
 
-    if (produtoEditandoId) {
-      setListaProdutos((prev) =>
-        prev.map((item) =>
-          item.id === produtoEditandoId
-            ? {
-                ...item,
-                nome: nomeForm,
-                categoria: categoriaForm,
-                preco: precoFormatado,
-                status: statusForm,
-                imagem: imagemForm || item.imagem,
-              }
-            : item,
-        ),
-      );
-    } else {
-      const novoProduto = {
-        id: Date.now(),
+      const produto = {
         nome: nomeForm,
         categoria: categoriaForm,
-        preco: precoFormatado,
+        preco: precoForm,
         status: statusForm,
-        imagem: imagemForm || "../../img/Rectangle 7.png",
+        imagem: imagemForm || null,
+        descricao: null,
+        estoque: 0,
       };
-      setListaProdutos([novoProduto, ...listaProdutos]);
-    }
 
-    setModalAberto(false);
+      const res = await fetch(
+        produtoEditandoId
+          ? `http://localhost:3001/produtos/${produtoEditandoId}`
+          : "http://localhost:3001/produtos",
+        {
+          method: produtoEditandoId ? "PUT" : "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(produto),
+        },
+      );
+
+      const dados = await res.json();
+
+      if (!res.ok) {
+        throw new Error(dados.message || "Erro ao salvar produto.");
+      }
+
+      await buscarProdutos();
+
+      setModalAberto(false);
+
+      alert(dados.message);
+    } catch (error) {
+      console.error("Erro ao salvar produto:", error);
+      alert(error.message);
+    }
   }
 
   const [menuAbertoId, setMenuAbertoId] = useState(null);
@@ -122,21 +132,90 @@ export default function Empresa1() {
 
   const totalAtivos = listaProdutos.filter((p) => p.status === "Ativo").length;
 
-  function alternarStatus(id) {
-    setListaProdutos((prev) =>
-      prev.map((item) =>
-        item.id === id
-          ? { ...item, status: item.status === "Ativo" ? "Rascunho" : "Ativo" }
-          : item,
-      ),
-    );
-    setMenuAbertoId(null);
+  async function alternarStatus(id) {
+    try {
+      const token = localStorage.getItem("token");
+
+      const produto = listaProdutos.find((item) => item.id === id);
+
+      const novoStatus = produto.status === "Ativo" ? "Rascunho" : "Ativo";
+
+      const resposta = await fetch(
+        `http://localhost:3001/produtos/${id}/status`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            status: novoStatus,
+          }),
+        },
+      );
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(dados.message || "Erro ao alterar status.");
+      }
+
+      await buscarProdutos();
+      setMenuAbertoId(null);
+    } catch (error) {
+      console.error(error);
+      alert(error.message);
+    }
   }
 
-  function excluirProduto(id) {
-    setListaProdutos((prev) => prev.filter((item) => item.id !== id));
-    setMenuAbertoId(null);
+  async function excluirProduto(id) {
+    try {
+      const token = localStorage.getItem("token");
+
+      const resposta = await fetch(`http://localhost:3001/produtos/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(dados.message || "Erro ao excluir produto.");
+      }
+
+      await buscarProdutos();
+      setMenuAbertoId(null);
+    } catch (error) {
+      console.error(error);
+      alert(error.message);
+    }
   }
+  async function buscarProdutos() {
+    try {
+      const token = localStorage.getItem("token");
+
+      const resposta = await fetch("http://localhost:3001/produtos", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(dados.message || "Erro ao buscar produtos.");
+      }
+
+      setListaProdutos(dados);
+    } catch (error) {
+      console.error("Erro ao buscar produtos:", error);
+    }
+  }
+  useEffect(() => {
+    buscarProdutos();
+  }, []);
 
   useEffect(() => {
     async function BuscarDashboard() {
@@ -303,7 +382,12 @@ export default function Empresa1() {
                         </div>
                       </td>
                       <td className="texto-secundario">{item.categoria}</td>
-                      <td className="texto-preco">{item.preco}</td>
+                      <td className="texto-preco">
+                        {Number(item.preco).toLocaleString("pt-BR", {
+                          style: "currency",
+                          currency: "BRL",
+                        })}
+                      </td>{" "}
                       <td>
                         <span
                           className={`badge-produto ${
@@ -338,7 +422,7 @@ export default function Empresa1() {
                               <button
                                 type="button"
                                 className="dropdown-item"
-                                onClick={abrirModalNovo}
+                                onClick={() => abrirModalEditar(item)}
                               >
                                 Editar produto
                               </button>
