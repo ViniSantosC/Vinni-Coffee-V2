@@ -1,38 +1,49 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
-const dadosSemana = [
-  { dia: "Seg", valor: 45, destaque: false },
-  { dia: "Ter", valor: 65, destaque: false },
-  { dia: "Qua", valor: 50, destaque: false },
-  { dia: "Qui", valor: 82, destaque: true },
-  { dia: "Sex", valor: 58, destaque: false },
-  { dia: "Sáb", valor: 95, destaque: false },
-  { dia: "Dom", valor: 72, destaque: false },
-];
-
-const pedidosRecentes = [
-  {
-    id: "#2048",
-    cliente: "Vinicius Santos",
-    itens: "2 itens",
-    total: "R$ 31,89",
-    status: "Em preparo",
-    tipo: "preparo",
-  },
-  {
-    id: "#2047",
-    cliente: "Mariana Costa",
-    itens: "3 itens",
-    total: "R$ 48,50",
-    status: "Pronto",
-    tipo: "pronto",
-  },
-];
 
 export default function Empresa1() {
   const navigate = useNavigate();
   const [abaAtiva, setAbaAtiva] = useState("visao");
+
+  const hoje = new Date();
+
+  const dataFormatada = hoje.toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+  });
+  const secretToken = localStorage.getItem("token");
+  const token = jwtDecode(secretToken);
+
+  const [dashboard, setDashboard] = useState(null);
+
+  useEffect(() => {
+    async function BuscarDashboard() {
+      try {
+        const token = localStorage.getItem("token");
+
+        const resposta = await fetch("http://localhost:3001/loja/dashboard", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(dados.message);
+        }
+
+        setDashboard(dados);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    BuscarDashboard();
+  }, []);
 
   return (
     <div className="dashboard-layout">
@@ -68,7 +79,7 @@ export default function Empresa1() {
               className={
                 abaAtiva === "produtos" ? "menu-item ativo" : "menu-item"
               }
-             onClick={() => navigate("/loja3")}
+              onClick={() => navigate("/loja3")}
             >
               <span>Produtos</span>
             </button>
@@ -78,7 +89,7 @@ export default function Empresa1() {
               className={
                 abaAtiva === "config" ? "menu-item ativo" : "menu-item"
               }
-            onClick={() => navigate("/loja4")}
+              onClick={() => navigate("/loja4")}
             >
               <span>Configurações</span>
             </button>
@@ -86,7 +97,7 @@ export default function Empresa1() {
         </div>
 
         <div className="loja-status">
-          <p className="loja-nome">Casa Orfeu</p>
+          <p className="loja-nome">{token.nome}</p>
           <p className="status-online">
             <span className="ponto-verde"></span> Loja aberta
           </p>
@@ -96,15 +107,15 @@ export default function Empresa1() {
       <main className="conteudo-principal">
         <div className="topo-header">
           <div>
-            <p className="p1">SEXTA-FEIRA, 28 NOV</p>
-            <h1 className="p2">Bom dia, Casa Orfeu.</h1>
+            <p className="p1">{dataFormatada.toUpperCase()}</p>
+            <h1 className="p2">Bom dia, {token.nome}.</h1>
           </div>
         </div>
 
         <div className="grid-metricas">
           <div className="card-metrica">
             <p className="metrica-titulo">Pedidos hoje</p>
-            <h2 className="metrica-valor">48</h2>
+            <h2 className="metrica-valor">{dashboard?.pedidosHoje ?? 0}</h2>
             <p className="metrica-variacao positivo">↑ 12% vs ontem</p>
           </div>
 
