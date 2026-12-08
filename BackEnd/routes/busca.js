@@ -45,6 +45,6 @@ async function BuscarProdutos(req, res) {
   }
 }
 
-roteador.get("/", BuscarProdutos);
+roteador.get("/produtos", BuscarProdutos);
 
 export default roteador;
