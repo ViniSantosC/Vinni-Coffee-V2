@@ -47,6 +47,33 @@ export default function Empresa1() {
   }, []);
   const dadosSemana = dashboard?.dadosSemana || [];
   const pedidosRecentes = dashboard?.pedidosRecentes || [];
+  const [cafeteria, setCafeteria] = useState(null);
+
+  useEffect(() => {
+    async function buscarCafeteria() {
+      try {
+        const token = localStorage.getItem("token");
+
+        const resposta = await fetch("http://localhost:3001/minhaCafeteria", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(dados.message);
+        }
+
+        setCafeteria(dados);
+      } catch (error) {
+        console.error("Erro ao buscar cafeteria:", error);
+      }
+    }
+
+    buscarCafeteria();
+  }, []);
 
   return (
     <div className="dashboard-layout">
@@ -100,9 +127,14 @@ export default function Empresa1() {
         </div>
 
         <div className="loja-status">
-          <p className="loja-nome">{token.nome}</p>
-          <p className="status-online">
-            <span className="ponto-verde"></span> Loja aberta
+          <p className="loja-nome">{cafeteria?.nome || "Carregando..."}</p>
+
+          <p className={cafeteria?.aberta ? "status-online" : "status-offline"}>
+            <span
+              className={cafeteria?.aberta ? "ponto-verde" : "ponto-vermelho"}
+            ></span>
+
+            {cafeteria?.aberta ? "Loja aberta" : "Loja fechada"}
           </p>
         </div>
       </aside>

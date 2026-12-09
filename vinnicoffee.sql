@@ -5,8 +5,7 @@
 -- Server version	8.0.45 
 
 
--- SE FALHAR NO MARIADB SUBSTITUIR utf8mb4_unicode_ci POR utf8mb4_unicode_ci!!!!!!!
-
+-- Se falhar no MariaDB, substituir utf8mb4_0900_ai_ci por utf8mb4_unicode_ci.
 
 -- SOURCE C:/Users/SeuUsuario/Desktop/vinnicoffee.sql;
 
@@ -291,3 +290,9 @@ CREATE TABLE cafeterias_especialidades (
     FOREIGN KEY (especialidade_id)
         REFERENCES especialidades(id)
 );
+
+INSERT INTO especialidades (nome)
+VALUES
+('Café especial'),
+('Brunch'),
+('Doces');

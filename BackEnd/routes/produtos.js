@@ -69,7 +69,6 @@ roteador.get("/", async (req, res) => {
   }
 });
 
-// ADICIONAR PRODUTO
 roteador.post("/", async (req, res) => {
   try {
     const {

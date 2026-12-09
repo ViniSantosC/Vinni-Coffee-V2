@@ -861,3 +861,11 @@ body {
   .metrica-valor { font-size: 1.5rem; }
   .filtro-texto, .link-acao { font-size: .72rem; }
 }
+
+.status-offline {
+  color: #888;
+}
+
+.ponto-vermelho {
+  background-color: #e74c3c;
+}

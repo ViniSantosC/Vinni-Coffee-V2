@@ -53,6 +53,68 @@ async function BuscarCafeterias(req, res) {
   }
 }
 
+async function BuscarCafeteria(req, res) {
+  try {
+    const cafeteriaId = Number(req.params.id);
+
+    if (!Number.isInteger(cafeteriaId) || cafeteriaId <= 0) {
+      return res.status(400).json({
+        message: "ID da cafeteria inválido",
+      });
+    }
+
+    const [cafeterias] = await db.query(
+      `SELECT
+        id,
+        nome,
+        descricao,
+        bairro,
+        cidade,
+        imagem,
+        aberta,
+        tempo_entrega,
+        taxa_entrega
+      FROM cafeterias
+      WHERE id = ? AND aberta = TRUE`,
+      [cafeteriaId]
+    );
+
+    if (cafeterias.length === 0) {
+      return res.status(404).json({
+        message: "Cafeteria não encontrada",
+      });
+    }
+
+    const [produtos] = await db.query(
+      `SELECT
+        id,
+        nome,
+        descricao,
+        preco,
+        imagem,
+        categoria
+      FROM produtos
+      WHERE loja_id = ?
+      AND disponivel = TRUE`,
+      [cafeteriaId]
+    );
+
+    return res.status(200).json({
+      cafeteria: cafeterias[0],
+      produtos,
+    });
+
+  } catch (error) {
+    console.log(error);
+
+    return res.status(500).json({
+      message: "Erro ao buscar cafeteria",
+    });
+  }
+}
+
+
 roteador.get("/Bcafeterias", BuscarCafeterias);
+roteador.get("/Bcafeterias/:id", BuscarCafeteria);
 
 export default roteador;

@@ -31,6 +31,15 @@ const MotionLink = motion.create(Link);
 export default function Cliente2() {
   const [cafeterias, setCafeterias] = useState([]);
   const [especialidade, setEspecialidade] = useState("");
+  const [pagina, setPagina] = useState(0);
+
+  const porPagina = 5;
+
+  const inicio = pagina * porPagina;
+
+  const cafeteriasExibidas = cafeterias.slice(inicio, inicio + porPagina);
+
+  const totalPaginas = Math.ceil(cafeterias.length / porPagina);
 
   useEffect(() => {
     async function BuscarCafeterias() {
@@ -49,6 +58,7 @@ export default function Cliente2() {
 
         const dados = await res.json();
         setCafeterias(dados);
+        setPagina(0);
       } catch (error) {
         console.log(error);
       }
@@ -56,6 +66,7 @@ export default function Cliente2() {
 
     BuscarCafeterias();
   }, [especialidade]);
+
   return (
     <>
       <Header />
@@ -113,43 +124,63 @@ export default function Cliente2() {
           </motion.button>
         </motion.div>
 
-        <motion.div
-          className="lojas"
-          variants={containerCascata}
-          initial="hidden"
-          animate="visible"
-        >
-          {cafeterias.map((item) => (
-            <MotionLink
-              to="/cliente3"
-              className="loja"
-              key={item.id}
-              variants={cardLoja}
-              whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <img
-                src={item.imagem || "/img/Rectangle 13.png"}
-                alt={item.nome}
-              />
+        <div className="container-lojas">
+          <button
+            type="button"
+            className="seta"
+            onClick={() => setPagina((anterior) => anterior - 1)}
+            disabled={pagina === 0}
+          >
+            &#10094;
+          </button>
 
-              <div className="flex3">
-                <h2 className="p">{item.nome}</h2>
-              </div>
+          <motion.div
+            className="lojas"
+            variants={containerCascata}
+            initial="hidden"
+            animate="visible"
+          >
+            {cafeteriasExibidas.map((item) => (
+              <MotionLink
+                to={`/cliente3/${item.id}`}
+                className="loja"
+                key={item.id}
+                variants={cardLoja}
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <img
+                  src={item.imagem || "/img/Rectangle 13.png"}
+                  alt={item.nome}
+                />
 
-              <p className="p2">
-                {item.bairro} * {item.cidade}
-              </p>
+                <div className="flex3">
+                  <h2 className="p">{item.nome}</h2>
+                </div>
 
-              <div className="flex3">
-                <p className="p3">{item.tempo_entrega} min</p>
-                <p className="p4">
-                  R${Number(item.taxa_entrega).toFixed(2).replace(".", ",")}
+                <p className="p2">
+                  {item.bairro} * {item.cidade}
                 </p>
-              </div>
-            </MotionLink>
-          ))}
-        </motion.div>
+
+                <div className="flex3">
+                  <p className="p3">{item.tempo_entrega} min</p>
+                  <p className="p4">
+                    R${Number(item.taxa_entrega).toFixed(2).replace(".", ",")}
+                  </p>
+                </div>
+              </MotionLink>
+            ))}
+          </motion.div>
+
+          <button
+            type="button"
+            className="seta"
+            onClick={() => setPagina((anterior) => anterior + 1)}
+            disabled={pagina >= totalPaginas - 1}
+          >
+            &#10095;
+          </button>
+        </div>
       </main>
     </>
   );
