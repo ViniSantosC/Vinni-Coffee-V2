@@ -10,6 +10,8 @@ import rotaBuscarCafeteria from './routes/buscarCaffee.js'
 import BC from './routes/buscarCafeterias.js'
 import rotaProduto from './routes/produtos.js'
 import rotaConfig from './routes/configuracoes.js'
+import rotaEnderecos from "./routes/endereco.js";
+
 const app = express()
 
 app.use(express.json())
@@ -21,6 +23,8 @@ app.use(rotaBuscarCafeteria)
 app.use(BC)
 app.use("/produtos", rotaProduto)
 app.use(rotaConfig)
+app.use(rotaEnderecos);
+
 
 
 

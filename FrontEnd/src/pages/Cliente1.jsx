@@ -47,7 +47,6 @@ export default function Cliente1() {
   const [pagina, setPagina] = useState(0);
   const { adicionarProduto } = useCart();
 
-  // Paginação
   const porPagina = 5;
   const inicio = pagina * porPagina;
 

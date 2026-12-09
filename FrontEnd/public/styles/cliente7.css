@@ -584,3 +584,140 @@ main {
   .p1, .t1 { letter-spacing: 1.1px; font-size: .62rem; }
   .p2, .t2 { font-size: 1.6rem; }
 }
+
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-endereco {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.modal-endereco-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.modal-endereco-topo h2 {
+  margin: 0;
+  color: #35251e;
+}
+
+.modal-endereco-topo button {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: #555;
+}
+
+.modal-endereco .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.modal-endereco .campo label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #49352b;
+}
+
+.modal-endereco .campo input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+}
+
+.modal-endereco .campo input:focus {
+  border-color: #9a6a4f;
+}
+
+.modal-endereco-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-endereco-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal-endereco-acoes button {
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-cancelar {
+  background: #eee;
+  color: #333;
+}
+
+.btn-salvar {
+  background: #65402d;
+  color: white;
+}
+
+.modal-erro {
+  color: #c0392b;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .modal-endereco {
+    padding: 20px;
+  }
+
+  .modal-endereco-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+.acoes-endereco {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.acoes-endereco button {
+  border: none;
+  background: #eee5df;
+  color: #65402d;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
