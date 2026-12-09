@@ -50,7 +50,10 @@ export default function Cliente4() {
             {products.map((item) => (
               <motion.div className="flex2" key={item} variants={itemCarrinho}>
                 <div className="flex4">
-                  <img src="/img/Rectangle 9.png" alt="" />
+                  <img
+                    src="/img/Rectangle 9.png"
+                    alt="Imagem ilustrativa do pedido"
+                  />
                   <div>
                     <h2 className="p3">Café Americano</h2>
                     <p className="p4">Tradicional sem açucar</p>

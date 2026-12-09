@@ -18,6 +18,7 @@ import Loja2 from "./pages/Loja2";
 import Loja3 from "./pages/Loja3";
 import Loja4 from "./pages/Loja4";
 import RotaPrivada from "./components/rotaPrivada";
+import Acessibilidade from "./components/Acessibilidade";
 
 const styles = {
   "/": "style.css",
@@ -146,8 +147,19 @@ export default function App() {
     switchStyle(location.pathname);
   }, [location.pathname]);
 
+  useEffect(() => {
+    document.querySelectorAll("main").forEach((main) => {
+      main.id = "conteudo-principal";
+      main.tabIndex = -1;
+    });
+  }, [location.pathname]);
+
   return (
     <>
+      <a className="skip-link" href="#conteudo-principal">
+        Pular para o conteúdo principal
+      </a>
+      <Acessibilidade />
       <style>{`
         @keyframes vcToastSlide {
           0% {

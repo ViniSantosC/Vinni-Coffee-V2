@@ -89,7 +89,10 @@ export default function Cliente3() {
                 whileHover={{ x: 4, transition: { duration: 0.2 } }}
               >
                 <div className="flex2">
-                  <img src="/img/Rectangle 7.png" alt="" />
+                  <img
+                    src="/img/Rectangle 7.png"
+                    alt="Imagem ilustrativa da cafeteria"
+                  />
                   <div>
                     <h1 className="p5">Café Americano</h1>
                     <p className="p6">cafe cuado + leite+ caramelo</p>
@@ -126,7 +129,10 @@ export default function Cliente3() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.25 + item * 0.08 }}
               >
-                <img src="/img/Rectangle 9.png" alt="" />
+                <img
+                  src="/img/Rectangle 9.png"
+                  alt="Imagem ilustrativa do pedido"
+                />
                 <div>
                   <h2 className="p10">café Americano</h2>
                   <p className="p11">1 x R$10.00</p>

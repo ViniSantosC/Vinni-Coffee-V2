@@ -84,7 +84,7 @@ export default function Cadastro() {
         <form className="formulario" onSubmit={handleSubmit}>
           <div className="flex">
             <label className="caixa">
-              <img src="/img/cliente.png" alt="" aria-hidden="true" />
+              <img src="/img/cliente.png" alt="Ícone de cliente" />
               <div>
                 <h3 className="t4">Cliente</h3>
                 <p className="t5">
@@ -102,7 +102,7 @@ export default function Cadastro() {
             </label>
 
             <label className="caixa">
-              <img src="/img/empresa.png" alt="" aria-hidden="true" />
+              <img src="/img/empresa.png" alt="Ícone de empresa" />
               <div>
                 <h3 className="t4">Loja</h3>
                 <p className="t5">
