@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
+import { apiUrl } from "../api";
 const produtosIniciais = [
   {
     id: 1,
@@ -140,19 +140,17 @@ export default function Empresa1() {
 
       const novoStatus = produto.status === "Ativo" ? "Rascunho" : "Ativo";
 
-      const resposta = await fetch(
-        `http://localhost:3001/produtos/${id}/status`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            status: novoStatus,
-          }),
-        },
-      );
+  const resposta = await fetch(apiUrl(`/produtos/${id}/status`), {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      status: novoStatus,
+    }),
+  });
+
 
       const dados = await resposta.json();
 

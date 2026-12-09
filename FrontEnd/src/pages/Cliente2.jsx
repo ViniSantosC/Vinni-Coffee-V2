@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { apiUrl } from "../api";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
@@ -40,13 +41,11 @@ export default function Cliente2() {
           parametros.set("especialidade", especialidade);
         }
 
-        const res = await fetch(
-          `http://localhost:3001/Bcafeterias?${parametros.toString()}`,
-        );
+      const res = await fetch(apiUrl(`/Bcafeterias?${parametros.toString()}`));
 
-        if (!res.ok) {
-          throw new Error("Erro ao buscar cafeterias");
-        }
+      if (!res.ok) {
+        throw new Error("Erro ao buscar cafeterias");
+      }
 
         const dados = await res.json();
         setCafeterias(dados);

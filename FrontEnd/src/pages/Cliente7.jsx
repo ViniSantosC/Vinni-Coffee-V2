@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Navigate, useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import Header from "../components/Header";
+import { apiUrl } from "../api";
 
 export default function PerfilCliente() {
   const navigate = useNavigate();
@@ -58,14 +59,15 @@ export default function PerfilCliente() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3001/perfil", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${secretdToken}`,
-        },
-        body: JSON.stringify(usuario),
-      });
+    const response = await fetch(apiUrl("/perfil"), {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${secretIdToken}`,
+      },
+      body: JSON.stringify(usuario),
+    });
+
 
       const data = await response.json();
 
