@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { apiUrl } from "../api";
 
 export default function Cadastro() {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ export default function Cadastro() {
     }
 
     try {
-      const res = await fetch("http://localhost:3001/cadastro", {
+      const res = await fetch(apiUrl("/cadastro"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -83,7 +84,7 @@ export default function Cadastro() {
         <form className="formulario" onSubmit={handleSubmit}>
           <div className="flex">
             <label className="caixa">
-              <img src="/img/cliente.png" alt="" aria-hidden="true" />
+              <img src="/img/cliente.png" alt="Ícone de cliente" />
               <div>
                 <h3 className="t4">Cliente</h3>
                 <p className="t5">
@@ -101,7 +102,7 @@ export default function Cadastro() {
             </label>
 
             <label className="caixa">
-              <img src="/img/empresa.png" alt="" aria-hidden="true" />
+              <img src="/img/empresa.png" alt="Ícone de empresa" />
               <div>
                 <h3 className="t4">Loja</h3>
                 <p className="t5">

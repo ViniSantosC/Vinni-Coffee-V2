@@ -155,10 +155,9 @@ export default function Cliente3() {
               >
                 <div className="flex2">
                   <img
-                    src={produto.imagem || "/img/Rectangle 7.png"}
-                    alt={produto.nome}
+                    src="/img/Rectangle 7.png"
+                    alt="Imagem ilustrativa da cafeteria"
                   />
-
                   <div>
                     <h1 className="p5">{produto.nome}</h1>
                     <p className="p6">{produto.descricao}</p>

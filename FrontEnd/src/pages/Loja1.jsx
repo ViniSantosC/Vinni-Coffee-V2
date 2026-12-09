@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
+import { apiUrl } from "../api";
 
 export default function Empresa1() {
   const navigate = useNavigate();
@@ -23,11 +24,12 @@ export default function Empresa1() {
       try {
         const token = localStorage.getItem("token");
 
-        const resposta = await fetch("http://localhost:3001/dashboard", {
+        const resposta = await fetch(apiUrl("/dashboard"), {
           headers: {
             Authorization: `Bearer ${token}`,
           },
         });
+
 
         const dados = await resposta.json();
 
