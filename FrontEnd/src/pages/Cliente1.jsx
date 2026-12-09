@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { apiUrl } from "../api";
 import { jwtDecode } from "jwt-decode";
 import { useState, useEffect } from "react";
 import Header from "../components/Header";
@@ -57,9 +58,8 @@ export default function Cliente1() {
           parametros.set("categoria", categoria);
         }
 
-        const res = await fetch(
-          `http://localhost:3001/Bprodutos?${parametros.toString()}`,
-        );
+        const res = await fetch(apiUrl(`/Bprodutos?${parametros.toString()}`));
+
 
         if (!res.ok) {
           throw new Error("Erro ao buscar produtos");
