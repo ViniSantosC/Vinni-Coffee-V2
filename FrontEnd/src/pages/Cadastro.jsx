@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { apiUrl } from "../api";
 
 export default function Cadastro() {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ export default function Cadastro() {
     }
 
     try {
-      const res = await fetch("http://localhost:3001/cadastro", {
+      const res = await fetch(apiUrl("/cadastro"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
