@@ -40,13 +40,22 @@ const styles = {
 let currentRequestId = 0;
 
 function switchStyle(pathname) {
-  const cleanPath = pathname.toLowerCase().replace(/\/$/, "") || "/";
+  let cleanPath = pathname.toLowerCase().replace(/\/$/, "") || "/";
+
+  if (/^\/cliente3\/\d+$/.test(cleanPath)) {
+    cleanPath = "/cliente3";
+  }
+
   const targetFile = styles[cleanPath] || "style.css";
 
   const allActive = Array.from(
-    document.querySelectorAll("link[data-route-css]"),
+    document.querySelectorAll("link[data-route-css]")
   );
-  if (allActive.length === 1 && allActive[0].dataset.routeCss === targetFile) {
+
+  if (
+    allActive.length === 1 &&
+    allActive[0].dataset.routeCss === targetFile
+  ) {
     return;
   }
 
@@ -246,7 +255,7 @@ export default function App() {
               }
             />
             <Route
-              path="/cliente3"
+              path="/cliente3/:id"
               element={
                 <RotaPrivada>
                   <Cliente3 />

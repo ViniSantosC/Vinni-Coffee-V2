@@ -569,3 +569,36 @@ header > .flex:last-child {
   .p1, .t1 { letter-spacing: 1.1px; font-size: .62rem; }
   .p2, .t2 { font-size: 1.6rem; }
 }
+.container-lojas {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.lojas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  flex: 1;
+}
+
+.seta {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+  transition: 0.2s;
+}
+
+.seta:hover {
+  color: #a66b42;
+  transform: scale(1.15);
+}
+
+.seta:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  transform: none;
+}

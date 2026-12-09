@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { jwtDecode } from "jwt-decode";
 import { useState, useEffect } from "react";
+import { useCart } from "../context/CartContext";
 import Header from "../components/Header";
 
 const featured = [1, 2, 3];
@@ -43,6 +44,16 @@ export default function Cliente1() {
   const [produtos, setProdutos] = useState([]);
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("");
+  const [pagina, setPagina] = useState(0);
+  const { adicionarProduto } = useCart();
+
+  // Paginação
+  const porPagina = 5;
+  const inicio = pagina * porPagina;
+
+  const produtosExibidos = produtos.slice(inicio, inicio + porPagina);
+
+  const totalPaginas = Math.ceil(produtos.length / porPagina);
 
   useEffect(() => {
     async function BuscarProdutos() {
@@ -68,6 +79,7 @@ export default function Cliente1() {
         const dados = await res.json();
 
         setProdutos(dados);
+        setPagina(0);
       } catch (error) {
         console.log(error);
       }
@@ -75,6 +87,25 @@ export default function Cliente1() {
 
     BuscarProdutos();
   }, [busca, categoria]);
+  function adicionarAoCarrinho(produto) {
+    const cafeteria = {
+      id: produto.loja_id,
+      nome: produto.cafeteria_nome,
+      taxa_entrega: produto.taxa_entrega,
+      tempo_entrega: produto.tempo_entrega,
+    };
+
+    const sucesso = adicionarProduto(produto, cafeteria);
+
+    if (!sucesso) {
+      alert(
+        "Seu carrinho já possui produtos de outra cafeteria. Finalize ou limpe o carrinho antes de escolher outra loja.",
+      );
+      return;
+    }
+
+    alert(`${produto.nome} adicionado ao carrinho!`);
+  }
   return (
     <>
       <Header />
@@ -104,7 +135,13 @@ export default function Cliente1() {
           <h2 className="sub">ESCOLHA SEU RITUAL</h2>
           <div className="flex2">
             <h1 className="titulo">Explorer por categoria</h1>
-            <a onClick={() => {setCategoria("")}}>Ver todas</a>
+            <a
+              onClick={() => {
+                setCategoria("");
+              }}
+            >
+              Ver todas
+            </a>
           </div>
         </motion.div>
 
@@ -149,31 +186,60 @@ export default function Cliente1() {
           </div>
         </motion.div>
 
-        <motion.div
-          className="destaques"
-          variants={containerCascata}
-          initial="hidden"
-          animate="visible"
-        >
-          {produtos.map((produto) => (
-            <motion.div
-              className="destaque"
-              key={produto.id}
-              variants={itemCascata}
-              whileHover={{ y: -6 }}
-            >
-              <img src={produto.imagem} alt={produto.nome} />
+        <div className="container-destaques">
+          <button
+            type="button"
+            className="seta"
+            onClick={() => setPagina((anterior) => anterior - 1)}
+            disabled={pagina === 0}
+          >
+            &#10094;
+          </button>
 
-              <div>
-                <h2 className="p2">{produto.nome}</h2>
+          <motion.div
+            className="destaques"
+            variants={containerCascata}
+            initial="hidden"
+            animate="visible"
+          >
+            {produtosExibidos.map((produto) => (
+              <motion.div
+                className="destaque"
+                key={produto.id}
+                variants={itemCascata}
+                whileHover={{ y: -6 }}
+              >
+                <img src={produto.imagem} alt={produto.nome} />
 
-                <p className="p3">{produto.categoria}</p>
+                <div>
+                  <h2 className="p2">{produto.nome}</h2>
 
-                <p className="p4">R$ {Number(produto.preco).toFixed(2)}</p>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+                  <p className="p3">{produto.categoria}</p>
+
+                  <p className="p4">R$ {Number(produto.preco).toFixed(2)}</p>
+
+                  <p>{produto.cafeteria_nome}</p>
+
+                  <button
+                    type="button"
+                    onClick={() => adicionarAoCarrinho(produto)}
+                  >
+                    Adicionar ao carrinho
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          <button
+            type="button"
+            className="seta"
+            onClick={() => setPagina((anterior) => anterior + 1)}
+            disabled={pagina >= totalPaginas - 1}
+          >
+            &#10095;
+          </button>
+        </div>
       </main>
     </>
   );

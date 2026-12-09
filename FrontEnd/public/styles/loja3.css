@@ -872,3 +872,10 @@ body {
     grid-template-columns: 1fr;
   }
 }
+.status-offline {
+  color: #888;
+}
+
+.ponto-vermelho {
+  background-color: #e74c3c;
+}
