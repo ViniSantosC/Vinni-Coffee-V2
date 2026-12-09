@@ -9,7 +9,6 @@ export default function Login() {
   const [senha, setSenha] = useState("");
   const [lembrar, setLembrar] = useState(false);
 
-  // Carrega o e-mail salvo caso o usuário tenha marcado "Lembrar de mim" antes
   useEffect(() => {
     const emailSalvo = localStorage.getItem("vinnicoffee_email");
     if (emailSalvo) {

@@ -117,7 +117,6 @@ async function atualizar(req, res) {
 
     const cafeteriaId = cafeterias[0].id;
 
-    // Atualiza os dados principais da cafeteria
     const campos = [];
     const valores = [];
 
@@ -147,7 +146,6 @@ async function atualizar(req, res) {
       );
     }
 
-    // Atualiza as especialidades
     if (especialidades !== undefined) {
       const nomesUnicos = [...new Set(especialidades)];
 

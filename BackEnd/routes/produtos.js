@@ -186,7 +186,6 @@ roteador.put("/:id", async (req, res) => {
       });
     }
 
-    // Confirma que o produto pertence à cafeteria.
     const [existentes] = await db.query(
       "SELECT id FROM produtos WHERE id = ? AND loja_id = ?",
       [id, cafeteriaId]

@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Navigate, useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import Header from "../components/Header";
+import ModalEndereco from "../components/ModalEndereço";
 import { apiUrl } from "../api";
 
 export default function PerfilCliente() {
+  const [modalAberto, setModalAberto] = useState(false);
   const navigate = useNavigate();
   const [abaAtiva, setAbaAtiva] = useState("dados");
   const [salvo, setSalvo] = useState(false);
@@ -30,22 +32,9 @@ export default function PerfilCliente() {
     cnpj: token?.cnpj || "",
   });
 
-  const [enderecos, setEnderecos] = useState([
-    {
-      id: 1,
-      apelido: "Casa",
-      rua: "Rua Harmonia, 410 - Apto 32",
-      bairro: "Vila Madalena, São Paulo - SP",
-      principal: true,
-    },
-    {
-      id: 2,
-      apelido: "Trabalho",
-      rua: "Av. Paulista, 1578 - 8º andar",
-      bairro: "Bela Vista, São Paulo - SP",
-      principal: false,
-    },
-  ]);
+  const [enderecos, setEnderecos] = useState([]);
+  const [carregandoEnderecos, setCarregandoEnderecos] = useState(true);
+  const [erroEndereco, setErroEndereco] = useState("");
   function handleChange(e) {
     const { name, value } = e.target;
 
@@ -100,6 +89,88 @@ export default function PerfilCliente() {
   if (!token) {
     return <Navigate to="/" replace />;
   }
+  useEffect(() => {
+    async function buscarEnderecos() {
+      try {
+        const response = await fetch("http://localhost:3001/enderecos", {
+          headers: {
+            Authorization: `Bearer ${secretdToken}`,
+          },
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Erro ao buscar endereços.");
+        }
+
+        setEnderecos(data.enderecos);
+      } catch (error) {
+        console.error(error);
+        setErroEndereco(error.message);
+      } finally {
+        setCarregandoEnderecos(false);
+      }
+    }
+
+    buscarEnderecos();
+  }, [secretdToken]);
+  async function definirPrincipal(id) {
+    try {
+      const response = await fetch(
+        `http://localhost:3001/enderecos/${id}/principal`,
+        {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${secretdToken}`,
+          },
+        },
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message);
+      }
+
+      setEnderecos((anteriores) =>
+        anteriores.map((endereco) => ({
+          ...endereco,
+          principal: endereco.id === id,
+        })),
+      );
+    } catch (error) {
+      console.error("Erro ao definir endereço principal:", error);
+      setErroEndereco(error.message);
+    }
+  }
+  async function excluirEndereco(id) {
+    const confirmar = window.confirm("Deseja realmente excluir este endereço?");
+
+    if (!confirmar) return;
+
+    try {
+      const response = await fetch(`http://localhost:3001/enderecos/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${secretdToken}`,
+        },
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message);
+      }
+
+      setEnderecos((anteriores) =>
+        anteriores.filter((endereco) => endereco.id !== id),
+      );
+    } catch (error) {
+      console.error("Erro ao excluir endereço:", error);
+      setErroEndereco(error.message);
+    }
+  }
 
   return (
     <>
@@ -124,7 +195,6 @@ export default function PerfilCliente() {
             <span>★</span> Membro Coffee Lover • 340 pts
           </motion.div>
         </motion.div>
-
         <motion.div
           className="perfil-tabs"
           initial={{ opacity: 0, x: -12 }}
@@ -149,17 +219,7 @@ export default function PerfilCliente() {
           >
             Endereços de Entrega
           </motion.button>
-          <motion.button
-            type="button"
-            className={`tab-pill ${abaAtiva === "favoritos" ? "ativa" : ""}`}
-            onClick={() => setAbaAtiva("favoritos")}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.96 }}
-          >
-            Cafeterias Favoritas
-          </motion.button>
         </motion.div>
-
         <div className="perfil-grid">
           <motion.aside
             className="card-resumo"
@@ -178,15 +238,15 @@ export default function PerfilCliente() {
             <div className="estatisticas-lista">
               <div className="estatistica-item">
                 <span>Pedidos realizados</span>
-                <strong>18</strong>
+                <strong></strong>
               </div>
               <div className="estatistica-item">
                 <span>Cafeteria favorita</span>
-                <strong>Casa Orfeu</strong>
+                <strong></strong>
               </div>
               <div className="estatistica-item">
                 <span>Bebida mais pedida</span>
-                <strong>Flat White</strong>
+                <strong></strong>
               </div>
             </div>
 
@@ -324,6 +384,7 @@ export default function PerfilCliente() {
                     <motion.button
                       type="button"
                       className="btn-secundario"
+                      onClick={() => setModalAberto(true)}
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.96 }}
                     >
@@ -332,34 +393,65 @@ export default function PerfilCliente() {
                   </div>
 
                   <div className="lista-enderecos">
-                    {enderecos.map((end) => (
-                      <motion.div
-                        key={end.id}
-                        onClick={() => definirPrincipal(end.id)}
-                        className={`card-endereco-item ${
-                          end.principal ? "selecionado" : ""
-                        }`}
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.99 }}
-                      >
-                        <div className="endereco-info">
-                          <div className="endereco-titulo">
-                            <strong>{end.apelido}</strong>
-                            {end.principal && (
-                              <span className="tag-principal">Padrão</span>
-                            )}
-                          </div>
-                          <p>{end.rua}</p>
-                          <span>{end.bairro}</span>
-                        </div>
-
-                        <div
-                          className={`bolinha-selecao ${
-                            end.principal ? "ativa" : ""
+                    {carregandoEnderecos ? (
+                      <p>Carregando endereços...</p>
+                    ) : erroEndereco ? (
+                      <p className="modal-erro">{erroEndereco}</p>
+                    ) : enderecos.length === 0 ? (
+                      <p>Você ainda não possui endereços cadastrados.</p>
+                    ) : (
+                      enderecos.map((end) => (
+                        <motion.div
+                          key={end.id}
+                          className={`card-endereco-item ${
+                            end.principal ? "selecionado" : ""
                           }`}
-                        />
-                      </motion.div>
-                    ))}
+                          whileHover={{ y: -2 }}
+                        >
+                          <div
+                            className="endereco-info"
+                            onClick={() => definirPrincipal(end.id)}
+                          >
+                            <div className="endereco-titulo">
+                              <strong>{end.apelido}</strong>
+
+                              {end.principal && (
+                                <span className="tag-principal">Padrão</span>
+                              )}
+                            </div>
+
+                            <p>
+                              {end.rua}, {end.numero}
+                              {end.complemento && ` - ${end.complemento}`}
+                            </p>
+
+                            <span>
+                              {end.bairro}, {end.cidade} - {end.estado}
+                            </span>
+
+                            <p>CEP: {end.cep}</p>
+                          </div>
+
+                          <div className="acoes-endereco">
+                            {!end.principal && (
+                              <button
+                                type="button"
+                                onClick={() => definirPrincipal(end.id)}
+                              >
+                                Definir como principal
+                              </button>
+                            )}
+
+                            <button
+                              type="button"
+                              onClick={() => excluirEndereco(end.id)}
+                            >
+                              Excluir
+                            </button>
+                          </div>
+                        </motion.div>
+                      ))
+                    )}
                   </div>
                 </motion.div>
               )}
@@ -426,6 +518,28 @@ export default function PerfilCliente() {
             </AnimatePresence>
           </motion.section>
         </div>
+        <ModalEndereco
+          aberto={modalAberto}
+          onFechar={() => setModalAberto(false)}
+          onSalvar={async (novoEndereco) => {
+            const response = await fetch("http://localhost:3001/enderecos", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${secretdToken}`,
+              },
+              body: JSON.stringify(novoEndereco),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.message || "Erro ao cadastrar endereço.");
+            }
+
+            setEnderecos((anteriores) => [data.endereco, ...anteriores]);
+          }}
+        />{" "}
       </main>
     </>
   );
