@@ -12,11 +12,15 @@ import rotaProduto from './routes/produtos.js'
 const app = express()
 
 app.use(express.json())
+app.get("/health", (_req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 app.use(
   cors({
     origin: process.env.FRONTEND_URL || "http://localhost:5173",
   }),
 );
+
 app.use(rotaAcesso)
 app.use(rotaPerfil)
 app.use(rotaBuscar)
