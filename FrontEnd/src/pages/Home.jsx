@@ -27,11 +27,16 @@ export default function Home() {
         <p className="t3">Escolha seu caminho para continuar.</p>
 
         <div className="flex">
-          <button type="button" onClick={() => navigate("/login" , {
-            state: { tipoConta: "cliente" }
-          })}>
+          <button
+            type="button"
+            onClick={() =>
+              navigate("/login", {
+                state: { tipoConta: "cliente" },
+              })
+            }
+          >
             <span className="caixa">
-              <img src="/img/cliente.png" alt="" aria-hidden="true" />
+              <img src="/img/cliente.png" alt="Ícone de cliente" />
               <span className="t4">Entrar como cliente</span>
               <span className="t5">
                 Descubra cafeterias, explore cardápios e faça seu pedido.
@@ -42,11 +47,16 @@ export default function Home() {
             </span>
           </button>
 
-          <button type="button" onClick={() => navigate("/login", {
-            state: { tipoConta: "loja" }
-          })}>
+          <button
+            type="button"
+            onClick={() =>
+              navigate("/login", {
+                state: { tipoConta: "loja" },
+              })
+            }
+          >
             <span className="caixa">
-              <img src="/img/empresa.png" alt="" aria-hidden="true" />
+              <img src="/img/empresa.png" alt="Ícone de empresa" />
               <span className="t4">Entrar como loja</span>
               <span className="t5">
                 Cadastre seu negócio, gerencie produtos e receba pedidos.

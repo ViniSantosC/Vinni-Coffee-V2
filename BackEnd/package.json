@@ -10,5 +10,8 @@
     "mariadb": "^3.5.5",
     "mysql2": "^3.26.1"
   },
-  "type": "module"
+  "type": "module",
+  "scripts": {
+  "start": "node server.js"
+}
 }
