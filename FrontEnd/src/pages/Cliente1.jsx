@@ -60,7 +60,6 @@ export default function Cliente1() {
 
         const res = await fetch(apiUrl(`/Bprodutos?${parametros.toString()}`));
 
-
         if (!res.ok) {
           throw new Error("Erro ao buscar produtos");
         }
@@ -104,7 +103,13 @@ export default function Cliente1() {
           <h2 className="sub">ESCOLHA SEU RITUAL</h2>
           <div className="flex2">
             <h1 className="titulo">Explorer por categoria</h1>
-            <a onClick={() => {setCategoria("")}}>Ver todas</a>
+            <a
+              onClick={() => {
+                setCategoria("");
+              }}
+            >
+              Ver todas
+            </a>
           </div>
         </motion.div>
 
@@ -121,7 +126,10 @@ export default function Cliente1() {
             whileHover={{ y: -5, scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
           >
-            <img src="/img/xicara-de-cafe (3).png" alt="" />
+            <img
+              src="/img/xicara-de-cafe (3).png"
+              alt="Xícara de café representando a categoria de cafés"
+            />
             <h2>Cafe</h2>
           </motion.div>
 
@@ -132,7 +140,10 @@ export default function Cliente1() {
             whileHover={{ y: -5, scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
           >
-            <img src="/img/restaurante.png" alt="" />
+            <img
+              src="/img/restaurante.png"
+              alt="Prato representando a categoria de comidas"
+            />
             <h2>comida</h2>
           </motion.div>
         </motion.div>

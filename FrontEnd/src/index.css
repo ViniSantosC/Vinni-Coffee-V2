@@ -9,6 +9,72 @@ body { margin: 0; overflow-x: hidden; }
 img { max-width: 100%; }
 button, input { font: inherit; }
 
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100001;
+  padding: 0.7rem 1rem;
+  border-radius: 0.45rem;
+  background: #21150F;
+  color: #FFF8E8;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #E5A93B;
+  outline-offset: 2px;
+}
+
+html.filtro-cinza {
+  filter: grayscale(1);
+}
+
+body.alto-contraste {
+  background: #000 !important;
+  color: #FFF !important;
+}
+
+body.alto-contraste main,
+body.alto-contraste header,
+body.alto-contraste section,
+body.alto-contraste article,
+body.alto-contraste aside,
+body.alto-contraste nav,
+body.alto-contraste div {
+  color: #FFF;
+}
+
+body.alto-contraste h1,
+body.alto-contraste h2,
+body.alto-contraste h3,
+body.alto-contraste h4,
+body.alto-contraste p,
+body.alto-contraste label,
+body.alto-contraste span,
+body.alto-contraste a {
+  color: #FFF !important;
+}
+
+body.alto-contraste button,
+body.alto-contraste input,
+body.alto-contraste select,
+body.alto-contraste textarea {
+  background: #000 !important;
+  color: #FFFF00 !important;
+  border: 2px solid #FFFF00 !important;
+}
+
+body.alto-contraste input::placeholder {
+  color: #FFF !important;
+  opacity: 0.9;
+}
+
 .avatar-link {
   display: flex;
   align-items: center;

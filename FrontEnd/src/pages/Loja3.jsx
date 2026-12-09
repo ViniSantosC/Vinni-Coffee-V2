@@ -140,17 +140,16 @@ export default function Empresa1() {
 
       const novoStatus = produto.status === "Ativo" ? "Rascunho" : "Ativo";
 
-  const resposta = await fetch(apiUrl(`/produtos/${id}/status`), {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify({
-      status: novoStatus,
-    }),
-  });
-
+      const resposta = await fetch(apiUrl(`/produtos/${id}/status`), {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          status: novoStatus,
+        }),
+      });
 
       const dados = await resposta.json();
 
@@ -470,6 +469,7 @@ export default function Empresa1() {
               <button
                 type="button"
                 className="btn-fechar-modal"
+                aria-label="Fechar modal"
                 onClick={() => setModalAberto(false)}
               >
                 ✕
