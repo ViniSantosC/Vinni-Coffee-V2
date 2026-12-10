@@ -509,6 +509,7 @@ main {
   color: #ffffff;
 }
 
+
 @media (max-width: 900px) {
   .perfil-main { width: 100%; padding: 2rem 1.5rem 3rem; }
   .perfil-topo { align-items: flex-start; gap: 1rem; }
@@ -522,7 +523,10 @@ main {
     flex-wrap: wrap;
     gap: 1rem;
   }
-
+header > .flex:first-child a {
+    font-size: 0.78rem;
+    margin: 0 0.25rem;
+  }
   header > .flex:first-child {
     width: 100%;
     justify-content: center;

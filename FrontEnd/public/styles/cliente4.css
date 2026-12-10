@@ -131,6 +131,78 @@ main {
   object-fit: cover;
   border-radius: 1rem;
 }
+.remover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px; 
+  padding: 0 12px;
+  margin-left: 8px;
+  background-color: transparent;
+  color: #b71c1c;
+  border: 1px solid #ef9a9a;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.remover:hover {
+  background-color: #ffebee;
+  border-color: #c62828;
+  color: #b71c1c;
+}
+
+.remover:active {
+  transform: scale(0.97);
+}
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 13px 28px;
+  background-color: #2c1610; 
+  color: #fcfaf7;
+  border: 1.5px solid #2c1610;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(44, 22, 16, 0.14);
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+
+.voltar::before {
+  content: "←";
+  font-size: 1.1rem;
+  color: #eab054; 
+  transition: transform 0.25s ease;
+}
+
+.voltar:hover {
+  background-color: #3e2017;
+  border-color: #eab054;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(44, 22, 16, 0.22);
+}
+
+.voltar:hover::before {
+  transform: translateX(-4px); 
+}
+
+.voltar:active {
+  transform: translateY(0);
+}
+
+
 
 .p3 {
   font-family: "Poppins", sans-serif;

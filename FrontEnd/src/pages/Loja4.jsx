@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export default function Configuracoes() {
   const navigate = useNavigate();
@@ -43,10 +44,10 @@ export default function Configuracoes() {
         throw new Error(resposta.message || "Erro ao salvar");
       }
 
-      alert("Configurações salvas com sucesso!");
+      toast.success("Configurações salvas com sucesso!");
     } catch (error) {
       console.log(error);
-      alert(error.message);
+      toast.error(error.message || "Erro ao salvar configurações.");
     } finally {
       setSalvando(false);
     }

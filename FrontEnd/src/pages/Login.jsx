@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiUrl } from "../api";
+import toast from "react-hot-toast";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -52,7 +53,7 @@ export default function Login() {
       }
     } catch (error) {
       console.error("Erro ao conectar:", error);
-      alert("Erro ao conectar com o servidor.");
+      toast.error(error.message || "Erro ao conectar com o servidor.");
     }
   }
 

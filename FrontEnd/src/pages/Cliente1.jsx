@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { apiUrl } from "../api";
 import { jwtDecode } from "jwt-decode";
+import toast from "react-hot-toast";
 import { useState, useEffect } from "react";
 import { useCart } from "../context/CartContext";
 import Header from "../components/Header";
@@ -95,14 +96,18 @@ export default function Cliente1() {
 
     const sucesso = adicionarProduto(produto, cafeteria);
 
-    if (!sucesso) {
-      alert(
-        "Seu carrinho já possui produtos de outra cafeteria. Finalize ou limpe o carrinho antes de escolher outra loja.",
-      );
-      return;
-    }
+  if (!sucesso) {
+    toast.error(
+      "Seu carrinho já possui produtos de outra cafeteria. Finalize ou limpe o carrinho antes de escolher outra loja.",
+      {
+        duration: 5000, 
+      },
+    );
+    return;
+  }
 
-    alert(`${produto.nome} adicionado ao carrinho!`);
+  toast.success(`${produto.nome} adicionado ao carrinho!`);
+
   }
   return (
     <>

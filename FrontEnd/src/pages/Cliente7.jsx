@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Navigate, useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import Header from "../components/Header";
-import ModalEndereco from "../components/ModalEndereço";
+import ModalEndereco from "../components/modalEndereco";
 import { apiUrl } from "../api";
 
 export default function PerfilCliente() {
