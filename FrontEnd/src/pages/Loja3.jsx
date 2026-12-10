@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import { apiUrl } from "../api";
 const produtosIniciais = [
   {
@@ -113,11 +114,15 @@ export default function Empresa1() {
 
       setModalAberto(false);
 
-      alert(dados.message);
+      // Certifique-se de ter o import no topo do arquivo:
+      // import toast from "react-hot-toast";
+
+      toast.success(dados.message || "Produto salvo com sucesso!");
     } catch (error) {
       console.error("Erro ao salvar produto:", error);
-      alert(error.message);
+      toast.error(error.message || "Erro ao salvar produto.");
     }
+
   }
 
   const [menuAbertoId, setMenuAbertoId] = useState(null);
@@ -162,7 +167,7 @@ export default function Empresa1() {
       setMenuAbertoId(null);
     } catch (error) {
       console.error(error);
-      alert(error.message);
+     toast.error(error.message || "Ocorreu um erro inesperado.");
     }
   }
 
@@ -187,7 +192,7 @@ export default function Empresa1() {
       setMenuAbertoId(null);
     } catch (error) {
       console.error(error);
-      alert(error.message);
+     toast.error(error.message || "Ocorreu um erro inesperado.");
     }
   }
   async function buscarProdutos() {

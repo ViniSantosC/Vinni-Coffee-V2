@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useCart } from "../context/CartContext";
 import Header from "../components/Header";
 
@@ -37,14 +38,37 @@ export default function Cliente3() {
   function adicionarAoCarrinho(produto) {
     const sucesso = adicionarProduto(produto, cafeteria);
 
-    if (!sucesso) {
-      alert(
-        "Seu carrinho já possui produtos de outra cafeteria. Finalize ou limpe o carrinho antes de escolher outra loja.",
-      );
-      return;
-    }
+  if (!sucesso) {
+    toast.error(
+      "Seu carrinho já possui produtos de outra cafeteria. Finalize ou limpe o carrinho antes de escolher outra loja.",
+      {
+        duration: 5000,
+        style: {
+          background: "#3E2723",
+          color: "#FFF8E7",
+          border: "1px solid #D4AF37",
+        },
+        iconTheme: {
+          primary: "#E57373",
+          secondary: "#3E2723",
+        },
+      },
+    );
+    return;
+  }
 
-    alert(`${produto.nome} adicionado ao carrinho!`);
+  toast.success(`${produto.nome} adicionado ao carrinho!`, {
+    duration: 3000,
+    style: {
+      background: "#3E2723",
+      color: "#FFF8E7",
+      border: "1px solid #D4AF37",
+    },
+    iconTheme: {
+      primary: "#D4AF37",
+      secondary: "#3E2723",
+    },
+  });
   }
   const subtotal = cart.itens.reduce(
     (total, item) => total + item.preco * item.quantidade,
@@ -155,9 +179,10 @@ export default function Cliente3() {
               >
                 <div className="flex2">
                   <img
-                    src="/img/Rectangle 7.png"
-                    alt="Imagem ilustrativa da cafeteria"
+                    src={produto.imagem || "/img/Rectangle 7.png"}
+                    alt={produto.nome}
                   />
+
                   <div>
                     <h1 className="p5">{produto.nome}</h1>
                     <p className="p6">{produto.descricao}</p>

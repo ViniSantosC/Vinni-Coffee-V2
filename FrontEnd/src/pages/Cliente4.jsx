@@ -28,7 +28,7 @@ export default function Cliente4() {
         <Header />
         <main>
           <h1>Seu carrinho está vazio.</h1>
-          <button type="button" onClick={() => navigate("/cliente1")}>
+          <button className="voltar" type="button" onClick={() => navigate("/cliente1")}>
             Voltar para as cafeterias
           </button>
         </main>
@@ -85,7 +85,7 @@ export default function Cliente4() {
                       </motion.button>
                     </div>
 
-                    <button
+                    <button className="remover"
                       type="button"
                       onClick={() => removerProduto(item.id)}
                     >
