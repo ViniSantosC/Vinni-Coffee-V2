@@ -8,227 +8,215 @@ a {
   margin: 0;
   padding: 0;
 }
-header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-     padding: 1.25rem 4rem;
-    border-bottom:  1px solid #efeae4;
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 4rem;
+  border-bottom: 1px solid #efeae4;
 
-    a{
-        text-decoration: none;
-        font-family: 'poppins';
-        color: #2c1610;
-        font-size: 1.2rem;
-        margin: 0 1rem;
-    }
+  a {
+    text-decoration: none;
+    font-family: "poppins";
+    color: #2c1610;
+    font-size: 1.2rem;
+    margin: 0 1rem;
+  }
 }
 main {
-     padding: 2.5rem 4rem;
+  padding: 2.5rem 4rem;
 }
 .flex {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  p {
+    font-family: "Poppins", sans-serif;
+    color: #78767a;
+    font-size: 0.95rem;
+  }
+
+  h1 {
     display: flex;
-    gap: 1rem;
     align-items: center;
-
-    p {
-        font-family: "Poppins", sans-serif;
-        color: #78767a;
-        font-size: 0.95rem;
-    }
-
-    h1 {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px; 
-        font-family: "Poppins", sans-serif;
-        color: #2c1610;
-        font-size: 1.1rem;
-        font-weight: 600;
-        border-radius: 50%;
-        background-color: #f0bc68;
-    }
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-family: "Poppins", sans-serif;
+    color: #2c1610;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50%;
+    background-color: #f0bc68;
+  }
 }
 
 .logo {
-    font-family: "Clicker Script", cursive;
-    font-size: 3rem;
-    font-weight: 400;
-    color: #2c1610;
+  font-family: "Clicker Script", cursive;
+  font-size: 3rem;
+  font-weight: 400;
+  color: #2c1610;
 }
 
-
 .flex1 {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end; 
-    margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
 }
 
 .t1 {
-    font-family: "Poppins", sans-serif;
-    color: #eab054;
-    font-weight: 600;
-    letter-spacing: 4px;
-    font-size: 0.9rem;
-    text-transform: uppercase;
+  font-family: "Poppins", sans-serif;
+  color: #eab054;
+  font-weight: 600;
+  letter-spacing: 4px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
 }
 
 .t2 {
-    font-family: "Playfair Display", serif;
-    color: #2c1610;
-    font-size: 2.8rem;
-    margin-top: 0.25rem;
+  font-family: "Playfair Display", serif;
+  color: #2c1610;
+  font-size: 2.8rem;
+  margin-top: 0.25rem;
 }
-
 
 .t3 {
-    background-color: #f7f0e6; 
-    border: 1px solid rgba(44, 22, 16, 0.12);
-    padding: 0.5rem 1rem;
-    height: fit-content;
-    border-radius: 2rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-    font-family: "Poppins", sans-serif;
-    color: #64524c;
+  background-color: #f7f0e6;
+  border: 1px solid rgba(44, 22, 16, 0.12);
+  padding: 0.5rem 1rem;
+  height: fit-content;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  color: #64524c;
 }
-
 
 .flex2 {
-    margin: 1.5rem 0 2rem 0;
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+  margin: 1.5rem 0 2rem 0;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
 
-    button {
-        font-size: 0.95rem;
-        font-weight: 500;
-        font-family: "Poppins", sans-serif;
-        color: #2c1610;
-        background-color: #ffffff;
-        padding: 0.65rem 1.5rem;
-        border-radius: 2rem;
-        border: 1px solid rgba(44, 22, 16, 0.15);
-        cursor: pointer;
-        transition: all 0.3s ease;
+  button {
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: "Poppins", sans-serif;
+    color: #2c1610;
+    background-color: #ffffff;
+    padding: 0.65rem 1.5rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(44, 22, 16, 0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
 
-        &:hover {
-            border-color: #eab054;
-            background-color: #fdf8f0;
-            transform: translateY(-2px);
-        }
-
-        
-        &:first-child {
-            background-color: #2c1610;
-            color: #ffffff;
-            border-color: #2c1610;
-        }
+    &:hover {
+      border-color: #eab054;
+      background-color: #fdf8f0;
+      transform: translateY(-2px);
     }
+
+    &:first-child {
+      background-color: #2c1610;
+      color: #ffffff;
+      border-color: #2c1610;
+    }
+  }
 }
 
-
 .lojas {
-    display: flex;
-    gap: 1.75rem;
-    flex-wrap: wrap;
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
 }
 
 .loja {
-    display: flex;
-    flex-direction: column;
-    flex: 1; 
-    min-width: 280px;
-    background-color: #ffffff;
-    border: 1px solid rgba(44, 22, 16, 0.12);
-    box-shadow: 0 4px 14px rgba(44, 22, 16, 0.05);
-    border-radius: 1.25rem;
-    overflow: hidden;
-    font-family: "Poppins", sans-serif;
-    cursor: pointer;
-    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 280px;
+  background-color: #ffffff;
+  border: 1px solid rgba(44, 22, 16, 0.12);
+  box-shadow: 0 4px 14px rgba(44, 22, 16, 0.05);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover {
+    border-color: #eab054;
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(158, 104, 28, 0.12);
 
     img {
-        width: 100%;
-        height: 200px;
-        object-fit: cover; 
-        transition: transform 0.4s ease;
+      transform: scale(1.04);
     }
-
-    &:hover {
-        border-color: #eab054;
-        transform: translateY(-6px);
-        box-shadow: 0 12px 24px rgba(158, 104, 28, 0.12);
-
-        img {
-            transform: scale(1.04);
-        }
-    }
+  }
 }
-
 
 .loja > div,
 .loja > p {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 .flex3 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 1rem;
-    padding-bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  padding-bottom: 1.25rem;
 }
-
 
 .p {
-    color: #2c1610;
-    font-size: 1.2rem;
-    font-weight: 600;
+  color: #2c1610;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
-
 
 .p1 {
-    color: #eab054;
-    font-weight: 700;
-    font-size: 1rem;
+  color: #eab054;
+  font-weight: 700;
+  font-size: 1rem;
 
-  
-    &::before {
-        content: "★ ";
-    }
+  &::before {
+    content: "★ ";
+  }
 }
-
 
 .p2 {
-    color: #78767a;
-    font-family: "Poppins", sans-serif;
-    font-size: 0.9rem;
-    font-weight: 400;
-    margin-top: -0.5rem;
+  color: #78767a;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  margin-top: -0.5rem;
 }
-
 
 .p3 {
-    background-color: #f7f0e6;
-    padding: 0.35rem 0.85rem;
-    height: fit-content;
-    border-radius: 2rem;
-    font-size: 0.85rem;
-    font-weight: 500;
-    font-family: "Poppins", sans-serif;
-    color: #64524c;
+  background-color: #f7f0e6;
+  padding: 0.35rem 0.85rem;
+  height: fit-content;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  color: #64524c;
 }
 
-
 .p4 {
-    color: #2c1610;
-    font-size: 1.2rem;
-    font-weight: 700;
+  color: #2c1610;
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 /* =========================================
@@ -260,345 +248,118 @@ header > .flex:first-child {
 header > .flex:last-child {
   flex-shrink: 0;
 }
-/* =========================================
-   CLIENTE 2 — TABLETS
-   ========================================= */
-
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
   main {
-    padding: 2rem 2.5rem;
+    padding-inline: 2.5rem;
   }
-
-  header {
-    padding: 1rem 1.5rem;
-  }
-
-  header a {
-    font-size: 1rem;
-    margin: 0 0.5rem;
-  }
-
-  .logo {
-    font-size: 2.5rem;
-  }
-
-  .t2 {
-    font-size: 2.4rem;
-  }
-
   .lojas {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
   }
-
   .loja {
     min-width: 0;
   }
-
-  .loja:last-child {
-    grid-column: span 2;
-  }
 }
-
-
-/* =========================================
-   CLIENTE 2 — TABLETS PEQUENOS
-   ========================================= */
 
 @media (max-width: 768px) {
   header {
     padding: 1rem 1.25rem;
-    align-items: center;
+    gap: 0.75rem;
   }
-
+  header > .flex {
+    min-width: 0;
+  }
   header > .flex:first-child {
     width: 100%;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    justify-content: center;
+    row-gap: 0.35rem;
   }
-
   header > .flex:first-child .logo {
+    flex-basis: 100%;
     width: 100%;
     text-align: center;
-    margin-bottom: 0.4rem;
   }
-
-  header > .flex:first-child a {
-    
-    margin: 0 0.45rem;
+  header > .flex:first-child a:not(.logo) {
+    margin-inline: 0.35rem;
+    font-size: 0.82rem;
   }
-
   header > .flex:last-child {
     width: 100%;
     justify-content: center;
   }
-
   main {
+    width: 100%;
     padding: 1.5rem 1.25rem 3rem;
   }
-
-  .t1 {
-    font-size: 0.72rem;
-    letter-spacing: 2px;
-    line-height: 1.5;
-  }
-
   .flex1 {
-    flex-direction: column;
     align-items: flex-start;
-    gap: 0.8rem;
-    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    flex-wrap: wrap;
   }
-
-  .t2 {
-    font-size: 2rem;
-    line-height: 1.15;
-  }
-
-  .t3 {
-    font-size: 0.78rem;
-  }
-
   .flex2 {
-    gap: 0.65rem;
-    margin: 1rem 0 1.5rem;
+    gap: 0.55rem;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    flex-wrap: nowrap;
   }
-
   .flex2 button {
-    padding: 0.6rem 1rem;
-    font-size: 0.8rem;
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
-
   .lojas {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
   }
-
-  .loja:last-child {
-    grid-column: auto;
+  .loja {
+    min-width: 0;
   }
-
   .loja img {
-    height: 180px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
   }
-
+  .flex3 {
+    align-items: flex-start;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
   .loja > div,
   .loja > p {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-
-  .flex3 {
-    padding-top: 0.85rem;
-    padding-bottom: 1rem;
-  }
-
-  .p {
-    font-size: 1.05rem;
-  }
-
-  .p1 {
-    font-size: 0.85rem;
-  }
-
-  .p2 {
-    font-size: 0.8rem;
-  }
-
-  .p3 {
-    font-size: 0.75rem;
-  }
-
-  .p4 {
-    font-size: 1rem;
+    padding-inline: 0.85rem;
   }
 }
-
-
-/* =========================================
-   CLIENTE 2 — CELULARES
-   ========================================= */
 
 @media (max-width: 480px) {
   header {
-    padding: 0.8rem 1rem;
+    padding: 0.75rem 1rem;
   }
-
-  .logo {
-    font-size: 2.35rem;
+  header > .flex:first-child a:not(.logo) {
+    font-size: 0.72rem;
+    margin-inline: 0.2rem;
   }
-
-  header > .flex:first-child a {
-    font-size: 0.78rem;
-    margin: 0 0.25rem;
-  }
-
-  header > .flex:last-child p {
-    font-size: 0.8rem;
-  }
-
-  header > .flex:last-child h1 {
-    font-size: 1.1rem;
-    width: 38px;
-    height: 38px;
-  }
-
   main {
-    padding: 1rem 1rem 2.5rem;
+    padding: 1rem 0.85rem 2.5rem;
   }
-
-  .t1 {
-    font-size: 0.62rem;
-    letter-spacing: 1.3px;
-  }
-
   .t2 {
     font-size: 1.75rem;
   }
-
-  .t3 {
-    font-size: 0.72rem;
-    padding: 0.45rem 0.75rem;
+  .lojas {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
-
-  .flex2 {
-    gap: 0.45rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .flex2 button {
-    padding: 0.5rem 0.8rem;
-    font-size: 0.72rem;
-  }
-
   .loja img {
-    height: 155px;
+    aspect-ratio: 16 / 9;
   }
-
-  .loja > div,
-  .loja > p {
-    padding-left: 0.85rem;
-    padding-right: 0.85rem;
+  .loja .p2 {
+    font-size: 1.15rem;
   }
-
-  .loja {
-    .p2 {
-      font-size: 1.2rem;
-    }
+  .loja .p3,
+  .loja .p4 {
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
   }
-  
-  .p {
-    font-size: 0.95rem;
-  }
-
-  .p1 {
-    font-size: 0.75rem;
-  }
-
-  .p2 {
-    font-size: 0.72rem;
-  }
-
-  .p3 {
-    font-size: 0.7rem;
-    padding: 0.3rem 0.65rem;
-  }
-
-  .p4 {
-    font-size: 0.9rem;
-  }
-}
-
-
-/* =========================================
-   CLIENTE 2 — CELULARES PEQUENOS
-   ========================================= */
-
-@media (max-width: 360px) {
-  header > .flex:first-child a {
-    font-size: 0.7rem;
-  }
-
-  .logo {
-    font-size: 2.1rem;
-  }
-
-  .t2 {
-    font-size: 1.55rem;
-  }
-
-  .flex2 button {
-    padding: 0.45rem 0.65rem;
-    font-size: 0.68rem;
-  }
-
-  .loja img {
-    height: 140px;
-  }
-
-  .p2 {
-    font-size: 0.68rem;
-  }
-
-  .p4 {
-    font-size: 0.82rem;
-  }
-}
-
-/* RESPONSIVIDADE COMPLEMENTAR — smartphones e telas compactas */
-@media (max-width: 600px) {
-  html, body { overflow-x: hidden; }
-  header { padding-inline: 1rem; gap: .75rem; }
-  header > .flex { min-width: 0; }
-  header > .flex:first-child { flex-wrap: wrap; justify-content: center; row-gap: .35rem; }
-  header > .flex:first-child .logo { flex-basis: 100%; text-align: center; }
-  header > .flex:first-child a:not(.logo) { margin-inline: .25rem; font-size: .78rem; }
-  header > .flex:last-child { justify-content: center; }
-  main { width: 100%; max-width: none; padding: 1.25rem 1rem 2.5rem; }
-  .p2, .t2 { font-size: clamp(1.7rem, 8vw, 2.35rem); line-height: 1.12; }
-  input, select, textarea, button { min-height: 44px; }
-  img { max-width: 100%; }
-}
-
-@media (max-width: 400px) {
-  header > .flex:first-child a:not(.logo) { font-size: .7rem; margin-inline: .15rem; }
-  main { padding-inline: .8rem; }
-  .p1, .t1 { letter-spacing: 1.1px; font-size: .62rem; }
-  .p2, .t2 { font-size: 1.6rem; }
-}
-.container-lojas {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  width: 100%;
-}
-
-.lojas {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 20px;
-  flex: 1;
-}
-
-.seta {
-  border: none;
-  background: transparent;
-  font-size: 28px;
-  cursor: pointer;
-  color: #333;
-  transition: 0.2s;
-}
-
-.seta:hover {
-  color: #a66b42;
-  transform: scale(1.15);
-}
-
-.seta:disabled {
-  opacity: 0.25;
-  cursor: not-allowed;
-  transform: none;
 }
