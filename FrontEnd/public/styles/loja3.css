@@ -736,146 +736,50 @@ body {
 
 .btn-salvar-produto:hover {
   background-color: #e0a312;
+}@media (max-width: 1200px) {
+  .conteudo-principal { padding-inline: 2.25rem; min-width: 0; }
+  .barra-filtros { align-items: stretch; }
+  .pesquisa { max-width: 22rem; }
+  .filtros-direita { min-width: 0; }
 }
-/* =========================================================
-   RESPONSIVIDADE CORRIGIDA — LOJA3 (CATÁLOGO / PRODUTOS)
-   ========================================================= */
 
-@media (max-width: 900px) {
-  .dashboard-layout {
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  /* Barra lateral empilhada no topo sem cortar */
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: static;
-    border-right: none;
-    border-bottom: 1px solid #efeae4;
-    padding: 1.25rem;
-    gap: 1rem;
-  }
-
-  .sidebar .logo {
-    font-size: 1.8rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .menu-nav {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.5rem;
-  }
-
-  .menu-item {
-    min-height: 42px;
-    padding: 0.65rem 0.85rem;
-    font-size: 0.85rem;
-    justify-content: space-between;
-  }
-
-  .loja-status {
-    padding-top: 0.75rem;
-    border-top: 1px solid #f2ede6;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  /* Conteúdo principal */
-  .conteudo-principal {
-    width: 100%;
-    max-width: 100%;
-    padding: 1.25rem;
-  }
-
-  .topo-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .topo-header .buttonp,
-  .btn-novo {
-    width: 100%;
-    text-align: center;
-    justify-content: center;
-  }
-
-  /* Barra de pesquisa e seletor de categorias */
-  .barra-filtros {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
-  }
-
-  .pesquisa {
-    max-width: 100%;
-    width: 100%;
-  }
-
-  .filtros-direita {
-    justify-content: space-between;
-    width: 100%;
-  }
-
-  .select-categoria {
-    flex: 1;
-  }
-
-  /* Correção da tabela para não espremer os textos */
-  .card-painel {
-    padding: 1rem;
-    border-radius: 14px;
-  }
-
-  .tabela-card {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 4px 8px;
-  }
-
-  .tabela-produtos {
-    min-width: 560px; /* Garante que nome, preço e 3 pontinhos não fiquem esmagados */
-  }
-
-  .produto-nome {
-    white-space: nowrap;
-  }
+@media (max-width: 768px) {
+  .dashboard-layout { flex-direction: column; min-width: 0; }
+  .sidebar { width: 100%; height: auto; position: static; border-right: 0; border-bottom: 1px solid #efeae4; padding: 1rem; gap: 1rem; }
+  .sidebar > div:first-child { min-width: 0; }
+  .sidebar .logo { margin-bottom: 1rem; font-size: 2.25rem; }
+  .menu-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .menu-item { min-width: 0; min-height: 44px; padding: .7rem .75rem; font-size: .82rem; }
+  .loja-status { padding-top: .8rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .conteudo-principal { width: 100%; max-width: none; padding: 1.25rem; }
+  .topo-header { align-items: stretch; gap: .85rem; }
+  .topo-header .btn-novo, .btn-novo { width: 100%; text-align: center; }
+  .p2 { font-size: clamp(1.75rem, 7vw, 2.35rem); }
+  .barra-filtros { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .pesquisa { width: 100%; max-width: none; min-width: 0; }
+  .filtros-direita { width: 100%; align-items: stretch; justify-content: space-between; gap: .65rem; }
+  .select-categoria { min-width: 0; flex: 1; }
+  .tabela-card { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 4px 8px; }
+  .tabela-produtos { min-width: 560px; }
+  .produto-nome { white-space: nowrap; }
+  .modal-overlay { align-items: flex-start; overflow-y: auto; padding: 1rem; }
+  .modal-box { max-width: 100%; margin: auto 0; padding: 1.25rem; }
 }
 
 @media (max-width: 480px) {
-  .p2 {
-    font-size: 1.75rem;
-  }
-
-  .menu-nav {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .filtros-direita {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-  }
-
-  .contagem-ativos {
-    text-align: right;
-  }
-
-  /* Ajuste do modal no celular */
-  .modal-linha-dupla {
-    grid-template-columns: 1fr;
-  }
-}
-.status-offline {
-  color: #888;
-}
-
-.ponto-vermelho {
-  background-color: #e74c3c;
+  .sidebar { padding: .85rem; }
+  .sidebar .logo { font-size: 2.15rem; }
+  .menu-nav { grid-template-columns: 1fr 1fr; }
+  .menu-item { font-size: .76rem; padding-inline: .55rem; }
+  .loja-status { align-items: flex-start; flex-direction: column; }
+  .conteudo-principal { padding: .9rem; }
+  .p2 { font-size: 1.7rem; }
+  .filtros-direita { flex-direction: column; align-items: stretch; }
+  .contagem-ativos { text-align: left; }
+  .tabela-card { padding-inline: 4px; }
+  .modal-overlay { padding: .75rem; }
+  .modal-box { padding: 1rem; border-radius: 1rem; }
+  .modal-linha-dupla { grid-template-columns: 1fr; gap: .75rem; }
+  .modal-acoes { flex-direction: column-reverse; align-items: stretch; }
+  .modal-acoes button { width: 100%; }
 }

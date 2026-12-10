@@ -116,16 +116,27 @@
   font-size: 13px;
   color: #8c827a;
 }
-
-
-/* RESPONSIVIDADE COMPLEMENTAR — termos */
-@media (max-width: 700px) {
-  .termos-container, .container, main { width: 100%; max-width: none; padding: 1.5rem 1rem; }
-  h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); line-height: 1.15; overflow-wrap: anywhere; }
-  h2 { font-size: clamp(1.3rem, 6vw, 1.8rem); }
-  p, li { font-size: .92rem; line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 1200px) {
+  .termos-topbar, .termos-container { width: 100%; }
 }
-@media (max-width: 400px) {
-  .termos-container, .container, main { padding-inline: .8rem; }
-  p, li { font-size: .86rem; }
+
+@media (max-width: 768px) {
+  .termos-topbar { padding: 1.25rem 1rem; gap: 1rem; }
+  .termos-logo { font-size: 2.5rem; }
+  .termos-container { margin-top: 0; padding: 0 1rem 2rem; }
+  .termos-titulo { font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.15; overflow-wrap: anywhere; }
+  .termos-card { padding: 1.5rem; border-radius: 1rem; }
+  .termos-secao p { font-size: .92rem; line-height: 1.6; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 480px) {
+  .termos-topbar { align-items: flex-start; padding: 1rem .85rem; }
+  .termos-logo { font-size: 2.2rem; }
+  .btn-voltar { padding: .55rem .8rem; font-size: .8rem; }
+  .termos-container { padding-inline: .85rem; }
+  .termos-card { padding: 1rem; }
+  .termos-tag { font-size: .7rem; }
+  .termos-titulo { font-size: 1.75rem; }
+  .termos-secao h2 { font-size: 1.2rem; }
+  .termos-secao p { font-size: .86rem; }
 }
