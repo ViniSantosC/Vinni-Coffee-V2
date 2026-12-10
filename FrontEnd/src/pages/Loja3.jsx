@@ -90,19 +90,20 @@ export default function Empresa1() {
         estoque: 0,
       };
 
-      const res = await fetch(
-        produtoEditandoId
-          ? `http://localhost:3001/produtos/${produtoEditandoId}`
-          : "http://localhost:3001/produtos",
-        {
-          method: produtoEditandoId ? "PUT" : "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(produto),
-        },
-      );
+            const res = await fetch(
+              produtoEditandoId
+                ? apiUrl(`/produtos/${produtoEditandoId}`)
+                : apiUrl("/produtos"),
+              {
+                method: produtoEditandoId ? "PUT" : "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify(produto),
+              },
+            );
+
 
       const dados = await res.json();
 
@@ -175,7 +176,7 @@ export default function Empresa1() {
     try {
       const token = localStorage.getItem("token");
 
-      const resposta = await fetch(`http://localhost:3001/produtos/${id}`, {
+      const resposta = await fetch(apiUrl(`/produtos/${id}`), {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -199,7 +200,7 @@ export default function Empresa1() {
     try {
       const token = localStorage.getItem("token");
 
-      const resposta = await fetch("http://localhost:3001/produtos", {
+      const resposta = await fetch(apiUrl("/produtos"), {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -221,7 +222,7 @@ export default function Empresa1() {
       try {
         const token = localStorage.getItem("token");
 
-        const resposta = await fetch("http://localhost:3001/minhaCafeteria", {
+        const resposta = await fetch(apiUrl("/minhaCafeteria"), {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -254,7 +255,7 @@ export default function Empresa1() {
           throw new Error("Usuário não autenticado");
         }
 
-        const resposta = await fetch("http://localhost:3001/dashboard", {
+        const resposta = await fetch(apiUrl("/dashboard"), {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { apiUrl } from "../api";
 
 export default function Configuracoes() {
   const navigate = useNavigate();
@@ -29,14 +30,14 @@ export default function Configuracoes() {
 
       const token = localStorage.getItem("token");
 
-      const res = await fetch("http://localhost:3001/minhaCafeteria", {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(dados),
-      });
+     const res = await fetch(apiUrl("/minhaCafeteria"), {
+       method: "PATCH",
+       headers: {
+         "Content-Type": "application/json",
+         Authorization: `Bearer ${token}`,
+       },
+       body: JSON.stringify(dados),
+     });
 
       const resposta = await res.json();
 
@@ -58,7 +59,7 @@ export default function Configuracoes() {
       try {
         const token = localStorage.getItem("token");
 
-        const res = await fetch("http://localhost:3001/minhaCafeteria", {
+        const res = await fetch(apiUrl("/minhaCafeteria"), {
           headers: {
             Authorization: `Bearer ${token}`,
           },

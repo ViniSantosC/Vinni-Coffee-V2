@@ -54,11 +54,11 @@ export default function Empresa1() {
       try {
         const token = localStorage.getItem("token");
 
-        const resposta = await fetch("http://localhost:3001/minhaCafeteria", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+       const resposta = await fetch(apiUrl("/minhaCafeteria"), {
+         headers: {
+           Authorization: `Bearer ${token}`,
+         },
+       });
 
         const dados = await resposta.json();
 
