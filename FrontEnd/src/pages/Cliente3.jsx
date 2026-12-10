@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { apiUrl } from "../api";
 import { useCart } from "../context/CartContext";
 import Header from "../components/Header";
 
@@ -83,7 +84,8 @@ export default function Cliente3() {
         setCarregando(true);
         setErro("");
 
-        const res = await fetch(`http://localhost:3001/Bcafeterias/${id}`);
+      const res = await fetch(apiUrl(`/Bcafeterias/${id}`));
+
 
         const dados = await res.json();
 
