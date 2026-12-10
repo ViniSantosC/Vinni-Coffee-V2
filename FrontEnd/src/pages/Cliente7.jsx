@@ -48,15 +48,14 @@ export default function PerfilCliente() {
     e.preventDefault();
 
     try {
-    const response = await fetch(apiUrl("/perfil"), {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${secretIdToken}`,
-      },
-      body: JSON.stringify(usuario),
-    });
-
+      const response = await fetch(apiUrl("/perfil"), {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${secretIdToken}`,
+        },
+        body: JSON.stringify(usuario),
+      });
 
       const data = await response.json();
 
@@ -92,7 +91,7 @@ export default function PerfilCliente() {
   useEffect(() => {
     async function buscarEnderecos() {
       try {
-        const response = await fetch("http://localhost:3001/enderecos", {
+        const response = await fetch(apiUrl("/enderecos"), {
           headers: {
             Authorization: `Bearer ${secretdToken}`,
           },
@@ -117,15 +116,12 @@ export default function PerfilCliente() {
   }, [secretdToken]);
   async function definirPrincipal(id) {
     try {
-      const response = await fetch(
-        `http://localhost:3001/enderecos/${id}/principal`,
-        {
-          method: "PATCH",
-          headers: {
-            Authorization: `Bearer ${secretdToken}`,
-          },
+      const response = await fetch(apiUrl(`/enderecos/${id}/principal`), {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${secretdToken}`,
         },
-      );
+      });
 
       const data = await response.json();
 
@@ -150,7 +146,7 @@ export default function PerfilCliente() {
     if (!confirmar) return;
 
     try {
-      const response = await fetch(`http://localhost:3001/enderecos/${id}`, {
+      const response = await fetch(apiUrl(`/enderecos/${id}`), {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${secretdToken}`,
@@ -522,7 +518,7 @@ export default function PerfilCliente() {
           aberto={modalAberto}
           onFechar={() => setModalAberto(false)}
           onSalvar={async (novoEndereco) => {
-            const response = await fetch("http://localhost:3001/enderecos", {
+            const response = await fetch(apiUrl("/enderecos"), {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
@@ -544,3 +540,4 @@ export default function PerfilCliente() {
     </>
   );
 }
+
