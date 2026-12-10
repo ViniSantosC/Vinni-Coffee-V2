@@ -741,7 +741,10 @@ body {
   transform: translateX(20px);
 }
 
-
+.conteudo-principal,
+.card-painel,
+.card-metrica,
+.config-card { min-width: 0; }
 .config-rodape-acoes {
   display: flex;
   justify-content: flex-end;

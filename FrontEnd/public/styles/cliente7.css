@@ -508,49 +508,216 @@ main {
   background-color: #2c1610;
   color: #ffffff;
 }
-@media (max-width: 1200px) {
-  .perfil-main { width: 100%; padding-inline: 2.5rem; }
-  .perfil-grid { grid-template-columns: 280px minmax(0, 1fr); gap: 1.25rem; }
-  .card-resumo, .card-conteudo { min-width: 0; }
+
+@media (max-width: 900px) {
+  .perfil-main { width: 100%; padding: 2rem 1.5rem 3rem; }
+  .perfil-topo { align-items: flex-start; gap: 1rem; }
+  .perfil-grid { grid-template-columns: 1fr; }
+  .card-resumo { max-width: none; }
 }
 
 @media (max-width: 768px) {
-  header { padding: 1rem 1.25rem; gap: .75rem; }
-  header > .flex { min-width: 0; }
-  header > .flex:first-child { width: 100%; flex-wrap: wrap; justify-content: center; row-gap: .35rem; }
-  header > .flex:first-child .logo { flex-basis: 100%; width: 100%; text-align: center; }
-  header > .flex:first-child a:not(.logo) { margin-inline: .35rem; font-size: .82rem; }
+  header {
+    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  header > .flex:first-child {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  header > .flex:first-child .logo { width: 100%; text-align: center; }
+  header > .flex:first-child a:not(.logo) {  margin: 0 0.4rem; }
   header > .flex:last-child { width: 100%; justify-content: center; }
-  .perfil-main { width: 100%; padding: 1.5rem 1.25rem 3rem; }
-  .perfil-topo { flex-direction: column; align-items: stretch; gap: 1rem; }
-  .perfil-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .perfil-tabs { width: 100%; overflow-x: auto; padding-bottom: .4rem; }
-  .tab-pill { flex: 0 0 auto; white-space: nowrap; }
-  .card-conteudo { padding: 1.35rem; }
+  .perfil-main { padding: 1.5rem 1.25rem 3rem; }
+  .perfil-topo { flex-direction: column; align-items: stretch; }
+  .perfil-tabs { overflow-x: auto; padding-bottom: 0.4rem; margin-bottom: 1.5rem; }
+  .tab-pill { flex: 0 0 auto; font-size: 0.82rem; padding: 0.55rem 1rem; }
+  .card-conteudo { padding: 1.5rem; }
   .inputs-grid { grid-template-columns: 1fr; }
-  .flex-between { align-items: stretch; gap: 1rem; }
+  .flex-between { align-items: flex-start; gap: 1rem; }
   .card-fav { align-items: flex-start; flex-wrap: wrap; }
-  .fav-info { min-width: 0; flex: 1 1 12rem; }
-  .btn-ver-loja { width: 100%; margin-left: 0; }
-  .modal-endereco { max-width: min(520px, 100%); }
+  .btn-ver-loja { margin-left: 4rem; }
 }
 
 @media (max-width: 480px) {
-  header { padding: .75rem 1rem; }
-  header > .flex:first-child a:not(.logo) { font-size: .72rem; margin-inline: .2rem; }
-  .perfil-main { padding: 1rem .85rem 2.5rem; }
-  .p2 { font-size: 1.75rem; }
-  .badge-clube { width: 100%; font-size: .76rem; padding: .55rem .7rem; }
-  .card-resumo, .card-conteudo { padding: 1rem; border-radius: 1rem; }
-  .secao-cabecalho h3 { font-size: 1.25rem; }
-  .acoes-form { align-items: stretch; flex-direction: column; gap: .75rem; }
-  .btn-primario, .btn-secundario { width: 100%; }
-  .card-endereco-item { padding: .9rem; }
-  .acoes-endereco { flex-direction: column; align-items: stretch; }
-  .acoes-endereco button { width: 100%; }
-  .modal-fundo { padding: .75rem; }
-  .modal-endereco { max-height: calc(100vh - 1.5rem); padding: 1rem; border-radius: 1rem; }
-  .modal-endereco-grid { grid-template-columns: 1fr; gap: 0; }
-  .modal-endereco-acoes { flex-direction: column-reverse; align-items: stretch; }
-  .modal-endereco-acoes button { width: 100%; }
+  header { padding: 0.8rem 1rem; }
+  header > .flex:first-child a:not(.logo) { font-size: 0.75rem; margin: 0 0.22rem; }
+  .perfil-main { padding: 1rem 1rem 2.5rem; }
+  .p1 { font-size: 0.62rem; letter-spacing: 1.3px; }
+  .p2 { font-size: 1.85rem; margin-bottom: 1.25rem; }
+  .badge-clube { font-size: 0.76rem; padding: 0.55rem 0.8rem; }
+  .card-resumo, .card-conteudo { padding: 1.1rem; border-radius: 1.1rem; }
+  .secao-cabecalho h3 { font-size: 1.35rem; }
+  .flex-between { flex-direction: column; }
+  .btn-secundario { width: 100%; }
+  .acoes-form { align-items: stretch; flex-direction: column; gap: 0.8rem; }
+  .msg-sucesso { font-size: 0.76rem; }
+  .card-endereco-item { padding: 1rem; }
+  .fav-info span { font-size: 0.72rem; }
+  .btn-ver-loja { margin-left: 0; width: 100%; }
+}
+
+
+/* RESPONSIVIDADE COMPLEMENTAR — smartphones e telas compactas */
+@media (max-width: 600px) {
+  html, body { overflow-x: hidden; }
+  header { padding-inline: 1rem; gap: .75rem; }
+  header > .flex { min-width: 0; }
+  header > .flex:first-child { flex-wrap: wrap; justify-content: center; row-gap: .35rem; }
+  header > .flex:first-child .logo { flex-basis: 100%; text-align: center; }
+  header > .flex:first-child a:not(.logo) { margin-inline: .25rem; font-size: .78rem; }
+  header > .flex:last-child { justify-content: center; }
+  main { width: 100%; max-width: none; padding: 1.25rem 1rem 2.5rem; }
+  .p2, .t2 { font-size: clamp(1.7rem, 8vw, 2.35rem); line-height: 1.12; }
+  input, select, textarea, button { min-height: 44px; }
+  img { max-width: 100%; }
+}
+
+@media (max-width: 400px) {
+  header > .flex:first-child a:not(.logo) { font-size: .7rem; margin-inline: .15rem; }
+  main { padding-inline: .8rem; }
+  .p1, .t1 { letter-spacing: 1.1px; font-size: .62rem; }
+  .p2, .t2 { font-size: 1.6rem; }
+}
+
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-endereco {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.modal-endereco-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.modal-endereco-topo h2 {
+  margin: 0;
+  color: #35251e;
+}
+
+.modal-endereco-topo button {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: #555;
+}
+
+.modal-endereco .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.modal-endereco .campo label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #49352b;
+}
+
+.modal-endereco .campo input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+}
+
+.modal-endereco .campo input:focus {
+  border-color: #9a6a4f;
+}
+
+.modal-endereco-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-endereco-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal-endereco-acoes button {
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-cancelar {
+  background: #eee;
+  color: #333;
+}
+
+.btn-salvar {
+  background: #65402d;
+  color: white;
+}
+
+.modal-erro {
+  color: #c0392b;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .modal-endereco {
+    padding: 20px;
+  }
+
+  .modal-endereco-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+.acoes-endereco {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.acoes-endereco button {
+  border: none;
+  background: #eee5df;
+  color: #65402d;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
 }
