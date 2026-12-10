@@ -733,7 +733,10 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
-
+.conteudo-principal,
+.card-painel,
+.card-metrica,
+.config-card { min-width: 0; }
 .btn-salvar-produto:hover {
   background-color: #e0a312;
 }@media (max-width: 1200px) {

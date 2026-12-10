@@ -264,6 +264,10 @@ main {
   color: #78767a;
   font-size: 1.05rem;
 }
+.flex2,
+.flex3,
+.esquerda,
+.direita { min-width: 0; }
 
 .buttons {
   width: 100%;

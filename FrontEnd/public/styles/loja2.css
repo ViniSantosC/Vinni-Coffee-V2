@@ -354,7 +354,10 @@ body {
   background-color: #fdf1d6;
   color: #b7791f;
 }
-
+.conteudo-principal,
+.card-painel,
+.card-metrica,
+.config-card { min-width: 0; }
 .badge-status.pronto {
   background-color: #dcfce7;
   color: #15803d;

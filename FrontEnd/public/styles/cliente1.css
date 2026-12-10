@@ -136,6 +136,45 @@ main {
         }
     }
 }
+.seta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  background-color: #ffffff;
+  color: #2c1610;
+  border: 1.5px solid rgba(44, 22, 16, 0.16);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(44, 22, 16, 0.08);
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  user-select: none;
+}
+
+.seta:hover:not(:disabled) {
+  background-color: #2c1610;
+  color: #eab054;
+  border-color: #2c1610;
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(44, 22, 16, 0.18);
+}
+
+.seta:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+
+.seta:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background-color: #f7f4ef;
+  box-shadow: none;
+}
+
 
 .sub {
     font-family: "Poppins", sans-serif;

@@ -353,7 +353,10 @@ body {
   font-size: 0.8rem;
   font-weight: 600;
 }
-
+.conteudo-principal,
+.card-painel,
+.card-metrica,
+.config-card { min-width: 0; }
 .badge-status.preparo {
   background-color: #fdf1d6;
   color: #b7791f;
